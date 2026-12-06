@@ -159,12 +159,11 @@ img.ph{object-fit:cover}
 .hero{position:relative;height:260px}
 .hero .ph{height:260px}
 .hero .back{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:22px;background:var(--bg);border:0;display:flex;align-items:center;justify-content:center}
-/* detail top bar: back and more stay pinned; once the page moves, a soft progressive blur with a warm tint sits behind them */
+/* detail top bar: back and more stay pinned; on the photo they're white, past it they turn Field beige */
 .dbar{position:sticky;top:0;z-index:30;height:0}
-.dbar-in{position:absolute;left:0;right:0;top:0;height:calc(76px + env(safe-area-inset-top));display:flex;align-items:flex-start;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px 0;box-sizing:border-box;isolation:isolate}
-.dbar-in::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(102,93,81,.4),rgba(102,93,81,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 25%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 25%,transparent 100%);opacity:0;transition:opacity .3s ease}
-.dbar.solid .dbar-in::before{opacity:1}
-.dbar .back{position:relative;flex-shrink:0;width:44px;height:44px;border-radius:22px;background:var(--bg);border:0;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0;transition:transform .22s var(--spring)}
+.dbar-in{position:absolute;left:0;right:0;top:0;height:calc(76px + env(safe-area-inset-top));display:flex;align-items:flex-start;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 16px 0;box-sizing:border-box;pointer-events:none}
+.dbar.solid .back{background:var(--field)}
+.dbar .back{pointer-events:auto;position:relative;flex-shrink:0;width:44px;height:44px;border-radius:22px;background:var(--bg);border:0;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0;transition:transform .22s var(--spring),background-color .25s ease}
 .dbar .back:active{transform:scale(.95)}
 .hero .more{left:auto;right:16px}
 .hero .watch{position:absolute;right:16px;bottom:16px;height:34px;padding:0 13px 0 11px;display:inline-flex;align-items:center;gap:6px;border-radius:17px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:var(--ink);font-size:13px;text-decoration:none;transition:transform .22s var(--spring)}
@@ -1051,7 +1050,7 @@ let rafP = 0;
 function headerProgress() {
   app.querySelectorAll('.chiprow').forEach((el) => el.classList.toggle('stuck', el.getBoundingClientRect().top <= 0.5));
   const bar = app.querySelector('.dbar'), hero = app.querySelector('.hero');
-  if (bar && hero) { const inner = bar.firstElementChild; bar.classList.toggle('solid', window.scrollY > 6); }
+  if (bar && hero) { const inner = bar.firstElementChild; bar.classList.toggle('solid', hero.getBoundingClientRect().bottom <= (inner ? inner.offsetHeight : 76)); }
 }
 window.addEventListener('scroll', () => { if (rafP) return; rafP = requestAnimationFrame(() => { rafP = 0; parallax(); headerProgress(); }); }, { passive: true });
 
