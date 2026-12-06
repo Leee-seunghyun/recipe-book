@@ -604,6 +604,13 @@ select.inp{appearance:none;-webkit-appearance:none}
 #intro .in-sub.swap{opacity:0}
 #intro.out{box-shadow:none;transform:translateY(-100%);transition:transform .75s cubic-bezier(.7,0,.2,1)}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- title font preview: Doto (Google Fonts, OFL) on big English headlines; ?title=doto / ?title=0 ---------- */
+html.t-doto .hl:not(.md),html.t-doto .cd-h,html.t-doto #intro .in-head{font-family:'Doto','Figtree','Noto Sans KR',sans-serif;font-weight:800;font-variation-settings:'ROND' 100;letter-spacing:-0.02em}
+html.t-doto .hl:not(.md){line-height:.98}
+.tf-switch{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(58,42,33,.9);font:500 12px/1 Figtree,sans-serif}
+.tf-switch button{border:0;background:none;color:#F2EEE7;opacity:.6;height:28px;padding:0 12px;border-radius:999px;font:inherit}
+.tf-switch button.on{background:#F2EEE7;color:#3A2A21;opacity:1}
 </style>
 </head>
 <body>
@@ -779,6 +786,18 @@ function runIntro(force) {
   at(13000, finish);
 }
 
+/* title font preview switch (Figtree vs Doto) */
+(function () {
+  var m = location.search.match(/[?&]title=(\w+)/), v;
+  try { if (m) localStorage.setItem('loeffel_title', m[1]); v = localStorage.getItem('loeffel_title'); } catch (e) { v = m && m[1]; }
+  if (!v || v === '0') return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&display=swap'; document.head.appendChild(l);
+  var sw = document.createElement('div'); sw.className = 'tf-switch';
+  sw.innerHTML = '<button type="button">Figtree</button><button type="button">Doto</button>';
+  var set = function (on) { document.documentElement.classList.toggle('t-doto', on); sw.children[0].classList.toggle('on', !on); sw.children[1].classList.toggle('on', on); };
+  sw.children[0].onclick = function () { set(false); }; sw.children[1].onclick = function () { set(true); };
+  document.body.appendChild(sw); set(true);
+})();
 window.__introWanted = /[?&]intro=1/.test(location.search);
 window.__splashT0 = performance.now();
 setTimeout(function () { window.__splash && window.__splash(); }, 6000);
