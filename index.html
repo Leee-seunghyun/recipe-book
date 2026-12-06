@@ -598,14 +598,6 @@ select.inp{appearance:none;-webkit-appearance:none}
 #intro .in-sub.swap{opacity:0}
 #intro.out{box-shadow:none;transform:translateY(-100%);transition:transform .75s cubic-bezier(.7,0,.2,1)}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-/* ---------- paper archive: recipe photos look like printed, crumpled clippings ---------- */
-.thumbw,.row .ph,.hero{position:relative;isolation:isolate}
-.thumbw::after,.row .ph::after,.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:url(paper/crumple.jpg) center/460px 460px;mix-blend-mode:overlay;opacity:.6}
-.thumbw::before,.row .ph::before,.hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 40%,rgba(58,42,33,.05))}
-.hero .back,.hero .watch{z-index:2}
-.thumbw{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V96.32L98.9 96.47 96.3 98.38 95.0 97.7 93.9 96.58 91.2 98.46 88.8 96.8 86.8 98.2 84.2 96.53 82.1 97.62 80.3 96.53 77.8 97.72 75.2 97.79 72.7 97.62 70.7 97.42 69.3 96.04 67.2 97.03 65.5 97.19 64.3 97.37 62.2 97.02 59.9 97.13 57.3 96.18 55.0 97.9 53.5 96.76 52.6 98.11 49.9 98.21 49.1 97.05 46.7 97.37 44.7 98.43 43.5 96.31 40.8 96.04 39.6 98.34 38.3 96.55 36.6 96.04 35.5 96.03 33.7 96.95 32.6 97.68 31.0 98.87 29.7 96.34 28.4 98.61 26.6 96.38 25.4 96.84 22.8 96.74 20.9 98.88 18.3 98.0 16.0 96.17 13.5 98.64 12.0 98.01 9.9 98.42 7.8 98.08 5.1 96.78 2.4 96.72 1.4 98.82 0.4 96.73 0 97.4Z' fill='black'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V96.32L98.9 96.47 96.3 98.38 95.0 97.7 93.9 96.58 91.2 98.46 88.8 96.8 86.8 98.2 84.2 96.53 82.1 97.62 80.3 96.53 77.8 97.72 75.2 97.79 72.7 97.62 70.7 97.42 69.3 96.04 67.2 97.03 65.5 97.19 64.3 97.37 62.2 97.02 59.9 97.13 57.3 96.18 55.0 97.9 53.5 96.76 52.6 98.11 49.9 98.21 49.1 97.05 46.7 97.37 44.7 98.43 43.5 96.31 40.8 96.04 39.6 98.34 38.3 96.55 36.6 96.04 35.5 96.03 33.7 96.95 32.6 97.68 31.0 98.87 29.7 96.34 28.4 98.61 26.6 96.38 25.4 96.84 22.8 96.74 20.9 98.88 18.3 98.0 16.0 96.17 13.5 98.64 12.0 98.01 9.9 98.42 7.8 98.08 5.1 96.78 2.4 96.72 1.4 98.82 0.4 96.73 0 97.4Z' fill='black'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.thumbw .ph,.row .ph img,.hero .ph{filter:sepia(.07) saturate(.95) contrast(1.02)}
 </style>
 </head>
 <body>
