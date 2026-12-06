@@ -149,49 +149,6 @@ img.ph{object-fit:cover}
 .badge{position:absolute;left:6px;bottom:6px;font-size:11px;background:var(--bg);padding:2px 5px}
 .empty{padding:48px 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .empty p{margin:0;color:var(--sub);font-size:15px;line-height:1.5}
-/* state screens: the spoon character keeps every empty, missing or broken screen on-brand */
-.state{padding:44px 0 24px;display:flex;flex-direction:column;align-items:flex-start;animation:stIn .5s var(--spring) both}
-.state .mz{width:84px;height:84px;margin:0 0 22px -6px;color:var(--ink);overflow:visible}
-.state h2{margin:0;font-size:24px;line-height:1.15;font-weight:500;letter-spacing:-0.04em;text-transform:lowercase}
-.state p{margin:10px 0 0;max-width:300px;color:var(--sub);font-size:15px;line-height:1.5}
-.state .acts{display:flex;gap:8px;margin-top:22px}
-.state .cta{min-width:0}
-.state q{quotes:'\201C' '\201D';color:var(--ink)}
-.state.sm{padding:32px 0 8px}
-.state.sm .mz{width:64px;height:64px;margin-bottom:16px}
-.state.sm h2{font-size:20px}
-@keyframes stIn{from{opacity:0;transform:translateY(10px)}}
-.mz .mz-face{transform-box:fill-box;transform-origin:50% 100%}
-.mz .mz-eye{transform-box:fill-box;transform-origin:center}
-.mz.m-idle .mz-eye{animation:mzBlink 3.6s 1.2s infinite}
-.mz.m-look .mz-eyes{animation:mzLook 3.2s .4s ease-in-out infinite}
-.mz.m-sleep .mz-z{animation:mzZ 2.6s ease-in-out infinite}
-.mz.m-sleep .mz-z.z2{animation-delay:1.3s}
-.mz.m-sad .mz-face{animation:mzSad 3.4s .6s ease-in-out infinite}
-@keyframes mzBlink{0%,92%,100%{transform:none}95%{transform:scaleY(.12)}}
-@keyframes mzLook{0%,12%,100%{transform:none}24%,46%{transform:translateX(3px)}58%,80%{transform:translateX(-3px)}}
-@keyframes mzZ{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(5px,-9px) scale(1)}}
-@keyframes mzSad{0%,100%{transform:none}50%{transform:translateY(1.2px) rotate(-3deg)}}
-/* loading: skeletons in the shape of what's coming */
-.sk{background:var(--chip);border-radius:6px;position:relative;overflow:hidden}
-.sk::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:skShine 1.4s ease-in-out infinite}
-@keyframes skShine{to{transform:translateX(100%)}}
-.skgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:26px;margin-top:10px}
-.skgrid .sk.ph{aspect-ratio:1/1;border-radius:0}
-.skgrid .sk.l1{height:16px;width:78%;margin-top:12px}
-.skgrid .sk.l2{height:20px;width:44%;margin-top:10px;border-radius:10px}
-.sklist .skrow{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.sklist .skrow:first-child{border-top:0}
-.sklist .sk.ph{width:96px;height:96px;border-radius:0;flex-shrink:0}
-.sklist .t{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:4px}
-.sklist .sk.l1{height:18px;width:70%}.sklist .sk.l2{height:12px;width:40%}
-.skdetail .sk.hero{height:260px;border-radius:0}
-.skdetail .page .sk{margin-top:12px}
-.note{display:flex;gap:12px;align-items:flex-start}
-.note .ni{flex-shrink:0;width:28px;height:28px;margin-top:-2px;color:var(--ink)}
-.note .nt{flex:1}
-.note .nt b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
-.note .txtbtn{margin-top:6px;padding:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .cta{height:52px;border:0;border-radius:0;background:var(--ink);color:#fff;font-size:15px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap;min-width:0}
 .cta.alt{background:var(--chip);color:var(--ink)}
 .cta:disabled{opacity:.45;cursor:default}
@@ -1097,26 +1054,9 @@ function headerProgress() {
 }
 window.addEventListener('scroll', () => { if (rafP) return; rafP = requestAnimationFrame(() => { rafP = 0; parallax(); headerProgress(); }); }, { passive: true });
 
-// the spoon character in a few moods: idle (blinks), look (searching), sleep (nothing to do yet), sad (gone or broken)
-function mascot(mood) {
-  const M = 'M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z';
-  let eyes = '<g class="mz-eyes"><circle class="mz-eye" cx="17" cy="15" r="3.4" fill="currentColor"/><circle class="mz-eye" cx="31" cy="15" r="3.4" fill="currentColor"/></g>', extra = '';
-  if (mood === 'sleep') { eyes = '<path d="M13.6 15.6q3.4 2.6 6.8 0M27.6 15.6q3.4 2.6 6.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'; extra = '<text class="mz-z" x="37" y="9" font-size="7" font-weight="600" fill="currentColor" font-family="Figtree,sans-serif">z</text><text class="mz-z z2" x="41" y="5" font-size="5.5" font-weight="600" fill="currentColor" font-family="Figtree,sans-serif">z</text>'; }
-  if (mood === 'sad') eyes = '<path d="M13.8 12.6l5.2-2M34.2 12.6l-5.2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="17.2" cy="17.4" r="2.2" fill="currentColor"/><circle cx="30.8" cy="17.4" r="2.2" fill="currentColor"/>';
-  return '<svg class="mz m-' + (mood || 'idle') + '" viewBox="0 0 48 48" aria-hidden="true"><g class="mz-face">' + eyes + '<path transform="translate(-1.2 0)" d="' + M + '" fill="currentColor"/></g>' + extra + '</svg>';
-}
-function stateHTML(o) {
-  return '<div class="state' + (o.sm ? ' sm' : '') + '">' + mascot(o.mood) + '<h2>' + o.title + '</h2>' + (o.text ? '<p>' + o.text + '</p>' : '') + (o.acts ? '<div class="acts">' + o.acts + '</div>' : '') + '</div>';
-}
-function skeletonHTML(kind) {
-  if (kind === 'list') return '<div class="sklist">' + [0, 1, 2, 3].map(() => '<div class="skrow"><div class="sk ph"></div><div class="t"><div class="sk l1"></div><div class="sk l2"></div></div></div>').join('') + '</div>';
-  if (kind === 'detail') return '<div class="skdetail"><div class="sk hero"></div><div class="page" style="padding-top:20px"><div class="sk" style="height:12px;width:60px"></div><div class="sk" style="height:32px;width:70%"></div><div class="sk" style="height:30px;width:40%;border-radius:15px"></div><div class="sk" style="height:72px;border-radius:16px;margin-top:18px"></div>' + [0, 1, 2, 3].map(() => '<div class="sk" style="height:18px;margin-top:22px"></div>').join('') + '</div></div>';
-  return '<div class="skgrid">' + [0, 1, 2, 3].map(() => '<div><div class="sk ph"></div><div class="sk l1"></div><div class="sk l2"></div></div>').join('') + '</div>';
-}
-const NOTE_IC = '<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.2v.3" stroke-linecap="round"/></svg>';
 function statusHTML() {
-  if (S.dbState === 'off') return stateHTML({ mood: 'sad', title: 'can\'t reach your recipes', text: 'Check your connection, then try again. Nothing you saved is lost.', acts: '<button class="cta" data-act="reload">Try again</button>' });
-  if (S.dbErr) return stateHTML({ mood: 'sad', title: 'something went wrong', text: 'Your recipes couldn\'t be loaded this time. They\'re still safe.', acts: '<button class="cta" data-act="reload">Reload</button>' });
+  if (S.dbState === 'off') return '<div class="note">Couldn\'t connect to your recipe book. Check your connection and reload the page.</div>';
+  if (S.dbErr) return '<div class="note">Your recipes couldn\'t be loaded. Close and reopen the page to try again.</div>';
   if (!S.loaded && S.slow) return '<div class="note">Still connecting to your recipe storage…</div>';
   return '';
 }
@@ -1243,9 +1183,9 @@ function renderResults() {
   const el = document.getElementById('results'); if (!el) return;
   { const rc = document.getElementById('rcount'); if (rc) rc.textContent = S.loaded && S.recipes.length ? filtered().length + (filtered().length === 1 ? ' recipe' : ' recipes') : ''; }
   if (S.dbState === 'off' || S.dbErr) { el.innerHTML = ''; return; }
-  if (!S.loaded) { el.innerHTML = skeletonHTML(S.layout === 'list' ? 'list' : 'grid'); return; }
+  if (!S.loaded) { el.innerHTML = '<div class="empty"><p>Loading your recipes…</p></div>'; return; }
   if (!S.recipes.length) {
-    el.innerHTML = stateHTML({ mood: 'idle', title: 'your first recipe goes here', text: 'Paste a reel or YouTube link with its caption, and the ingredients get sorted out for you.', acts: '<button class="cta" data-act="new">Add a recipe</button>' });
+    el.innerHTML = '<div class="empty"><p>No recipes yet. Paste a reel or YouTube link with its caption, and the ingredients get sorted out for you.</p><button class="cta" data-act="new">Add your first recipe</button></div>';
     return;
   }
   const list = filtered();
@@ -1254,7 +1194,7 @@ function renderResults() {
   homeSig = sig;
   const stg = S.stagger, swp = S.swap; S.stagger = false; S.swap = false;
   const st = (i) => stg ? ' st" style="animation-delay:' + Math.min(i, 8) * 45 + 'ms' : '';
-  if (!list.length) { el.innerHTML = stateHTML({ sm: true, mood: 'look', title: 'no recipes match', text: S.q.trim() ? 'Nothing for <q>' + esc(S.q.trim()) + '</q>' + (S.tag !== 'All' ? ' in ' + esc(S.tag) : '') + '. Try another word or an ingredient.' : 'Nothing tagged ' + esc(S.tag) + ' yet.', acts: '<button class="cta alt" data-act="clear-filter">Show all recipes</button>' }); return; }
+  if (!list.length) { el.innerHTML = '<div class="empty a-swap"><p>No recipes match.</p></div>'; return; }
   if (S.layout === 'list') {
     el.innerHTML = '<div class="list' + (swp && !stg ? ' a-swap' : '') + '">' + list.map((r, ix) => {
       const src = sourceOf(r.url).label;
@@ -1300,7 +1240,7 @@ function scaled(r, servings) {
 }
 function detailHTML() {
   const r = currentRecipe();
-  if (!r) return S.loaded ? '<div class="page"><div class="topbar"><button class="iconbtn" data-act="go-home" aria-label="Back">' + I.back + '</button></div>' + stateHTML({ mood: 'sad', title: 'this recipe is gone', text: 'It may have been deleted on another device.', acts: '<button class="cta" data-act="go-home">Back to recipes</button>' }) + '</div>' : skeletonHTML('detail');
+  if (!r) return '<div class="page"><div class="topbar"><button class="iconbtn" data-act="go-home" aria-label="Back">' + I.back + '</button></div><div class="empty"><p>' + (S.loaded ? 'This recipe isn\'t available any more.' : 'Loading…') + '</p></div></div>';
   const s = S.servings || r.servings || 1;
   const c = cost(r, s);
   const src = sourceOf(r.url);
@@ -1456,7 +1396,7 @@ function shopHTML() {
       return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + esc(g || 'No store set') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
         groups[g].map(([i, idx]) => row(i, idx)).join('') + '</div>';
     }).join('') + '</div>'
-      : stateHTML({ mood: 'sleep', title: 'nothing to buy yet', text: 'Open a recipe and tap \u201cAdd to list\u201d. Ingredients are grouped by store, with German names first.', acts: '<button class="cta alt" data-act="go-home">Browse recipes</button>' })) +
+      : '<div class="empty"><p>Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.</p></div>') +
     '</div>' + (E ? selBarHTML() : navHTML());
 }
 function selBarHTML() {
@@ -1814,8 +1754,6 @@ document.addEventListener('click', (ev) => {
   switch (a) {
     case 'go-home': { const from = S.view; S.servings = null; nav('home', from === 'shop' ? 'fade' : from === 'home' ? null : 'pop'); break; }
     case 'go-shop': nav('shop', S.view === 'home' ? 'fade' : 'push'); break;
-    case 'clear-filter': { S.q = ''; S.tag = 'All'; const qi = document.getElementById('q'); if (qi) qi.value = ''; S.swap = true; soft(); break; }
-    case 'reload': location.reload(); break;
     case 'layout': if (S.layout === t.dataset.l) break; S.layout = t.dataset.l; lsSet('layout', S.layout); app.querySelectorAll('[data-act=layout]').forEach((b) => b.classList.toggle('dim', b.dataset.l !== S.layout)); S.stagger = true; renderResults(); break;
     case 'tag': if (S.tag === t.dataset.tag) break; S.tag = t.dataset.tag; S.swap = true; soft(); break;
     case 'new': S.draft = newDraft(); nav('add', 'push'); break;
