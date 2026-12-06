@@ -601,7 +601,7 @@ select.inp{appearance:none;-webkit-appearance:none}
 
 /* ---------- paper archive (preview: ?paper=1 light, ?paper=2 strong, ?paper=0 off) ---------- */
 html.paper .thumbw,html.paper .row .ph,html.paper .hero{position:relative;isolation:isolate}
-html.paper .thumbw::after,html.paper .row .ph::after,html.paper .hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:url(paper/crumple.jpg) center/460px 460px;mix-blend-mode:soft-light;opacity:var(--pp,.75)}
+html.paper .thumbw::after,html.paper .row .ph::after,html.paper .hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:url(paper/crumple.jpg) center/460px 460px;mix-blend-mode:soft-light;opacity:var(--pp,1)}
 html.paper .hero .back,html.paper .hero .watch{z-index:2}
 html.paper.p2 .thumbw::after,html.paper.p2 .row .ph::after,html.paper.p2 .hero::after{--pp:1;mix-blend-mode:overlay}
 html.paper.p2 .thumbw::before,html.paper.p2 .row .ph::before,html.paper.p2 .hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 40%,rgba(58,42,33,.08))}
