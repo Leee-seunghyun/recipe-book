@@ -159,6 +159,15 @@ img.ph{object-fit:cover}
 .hero{position:relative;height:260px}
 .hero .ph{height:260px}
 .hero .back{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:22px;background:var(--bg);border:0;display:flex;align-items:center;justify-content:center}
+/* detail top bar: back and more stay pinned while the recipe scrolls; it turns solid with the title once the photo has gone */
+.dbar{position:sticky;top:0;z-index:30;height:0}
+.dbar-in{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(16px + env(safe-area-inset-top)) 16px 10px;transition:background-color .25s ease,box-shadow .25s ease;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dbar .back{flex-shrink:0;width:44px;height:44px;border-radius:22px;background:var(--bg);border:0;display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0;transition:transform .22s var(--spring),background-color .25s ease}
+.dbar .back:active{transform:scale(.95)}
+.dbar .dbt{flex:1;min-width:0;text-align:center;font-size:16px;font-weight:500;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .3s var(--spring)}
+.dbar.solid .dbar-in{background:rgba(250,250,250,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.dbar.solid .back{background:transparent}
+.dbar.solid .dbt{opacity:1;transform:none}
 .hero .more{left:auto;right:16px}
 .hero .watch{position:absolute;right:16px;bottom:16px;height:34px;padding:0 13px 0 11px;display:inline-flex;align-items:center;gap:6px;border-radius:17px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:var(--ink);font-size:13px;text-decoration:none;transition:transform .22s var(--spring)}
 .hero .watch:active{transform:scale(.95)}
@@ -1041,7 +1050,11 @@ function parallax() {
   im.style.transform = y < 0 ? 'scale(' + (1 - y / 260) + ')' : 'translateY(' + (y * 0.35) + 'px)';
 }
 let rafP = 0;
-function headerProgress() { app.querySelectorAll('.chiprow').forEach((el) => el.classList.toggle('stuck', el.getBoundingClientRect().top <= 0.5)); }
+function headerProgress() {
+  app.querySelectorAll('.chiprow').forEach((el) => el.classList.toggle('stuck', el.getBoundingClientRect().top <= 0.5));
+  const bar = app.querySelector('.dbar'), hero = app.querySelector('.hero');
+  if (bar && hero) { const inner = bar.firstElementChild; bar.classList.toggle('solid', hero.getBoundingClientRect().bottom <= (inner ? inner.offsetHeight : 70)); }
+}
 window.addEventListener('scroll', () => { if (rafP) return; rafP = requestAnimationFrame(() => { rafP = 0; parallax(); headerProgress(); }); }, { passive: true });
 
 function statusHTML() {
@@ -1238,10 +1251,13 @@ function detailHTML() {
   const meta = r.timeMin ? r.timeMin + ' min' : '';
   const tagRow = (r.tags || []).length ? '<div class="tagrow">' + r.tags.map((t) => '<span class="tagchip">' + esc(t) + '</span>').join('') + '</div>' : '';
   const ings = scaled(r, s);
-  return '<div class="hero">' +
-      (r.cover ? '<img class="ph" src="' + esc(r.cover) + '" alt="">' : '<div class="ph" style="background:' + tone(r.name) + '"></div>') +
+  return '<div class="dbar"><div class="dbar-in">' +
       '<button class="back" data-act="go-home" aria-label="Back">' + I.back + '</button>' +
+      '<div class="dbt" aria-hidden="true">' + esc(r.name) + '</div>' +
       '<button class="back more" data-act="menu" aria-label="More options">' + I.more + '</button>' +
+    '</div></div>' +
+    '<div class="hero">' +
+      (r.cover ? '<img class="ph" src="' + esc(r.cover) + '" alt="">' : '<div class="ph" style="background:' + tone(r.name) + '"></div>') +
       (url ? '<a class="watch" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + I.play + ' Watch on ' + esc(src.name) + '</a>' : '') +
     '</div>' +
     '<div class="page" style="padding-top:20px">' +
