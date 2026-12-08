@@ -1566,10 +1566,11 @@ function menuHTML(fresh) {
   if (S.menu === 'settings') {
     const opts = [['both', '한국어 + DE'], ['ko', '한국어'], ['de', 'Deutsch']];
     const n = nameParts({ ko: '두부', de: 'Tofu' });
-    return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog" aria-label="Settings"><h2>Settings</h2><div class="eyebrow" style="margin-bottom:8px">Ingredient names</div>' +
+    return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog" aria-label="Settings"><h2>Settings</h2>' +
+      '<div class="eyebrow" style="margin-bottom:8px">App language</div><div class="seg" role="radiogroup">' + [['en', 'English'], ['ko', '한국어']].map(([v, l]) => '<button role="radio" aria-checked="' + (window.__lang() === v) + '" class="' + (window.__lang() === v ? 'on' : '') + '" data-act="set-lang" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
+      '<div class="eyebrow" style="margin:22px 0 8px">Ingredient names</div>' +
       '<div class="seg" role="radiogroup">' + opts.map(([v, l]) => '<button role="radio" aria-checked="' + (S.settings.names === v) + '" class="' + (S.settings.names === v ? 'on' : '') + '" data-act="set-name" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
       '<p class="hint" style="margin-top:10px">Used in recipes and the shopping list. Preview: <span style="color:var(--ink)">' + esc(n.p) + '</span>' + (n.s ? ' ' + esc(n.s) : '') + '</p>' +
-      '<div class="eyebrow" style="margin:22px 0 8px">App language</div><div class="seg" role="radiogroup">' + [['en', 'English'], ['ko', '한국어']].map(([v, l]) => '<button role="radio" aria-checked="' + (window.__lang() === v) + '" class="' + (window.__lang() === v ? 'on' : '') + '" data-act="set-lang" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
       (S.user ? '<div class="eyebrow" style="margin:22px 0 4px">Account</div><div class="acct"><span>' + esc(S.user.email || 'Signed in') + '</span><button class="txtbtn" data-act="sign-out">Sign out</button></div>' : '') +
       '<div class="acts"><button class="cta" data-act="menu-close">Done</button></div></div>';
   }
