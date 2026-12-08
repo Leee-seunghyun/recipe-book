@@ -968,12 +968,60 @@ function fmtNum(n) {
   if (w === 0) return frac || '0';
   return String(w) + frac;
 }
+function isKo() { return !!(window.__lang && window.__lang() === 'ko'); }
+/* amounts follow the app language: Korean units and notes when the app is in Korean */
+const AMT_KO_UNIT = { tbsp: ' 큰술', tsp: ' 작은술', cup: ' 컵', pc: '개', clove: '쪽', stalk: '대', slice: '장', pinch: ' 꼬집', '': '' };
+const NOTE_KO = {
+  'to taste': '약간', 'a little': '조금', 'a bit': '조금', 'little': '조금', 'some': '조금', 'a few': '조금', 'a dash': '약간', 'dash': '약간', 'a pinch': '한 꼬집', 'pinch': '한 꼬집',
+  'as needed': '적당량', 'as required': '적당량', 'enough': '적당량', 'appropriate amount': '적당량', 'adequate amount': '적당량', 'proper amount': '적당량', 'suitable amount': '적당량',
+  'as much as you like': '원하는 만큼', 'as you like': '원하는 만큼', 'as desired': '원하는 만큼', 'to preference': '취향껏', 'to your liking': '취향껏', 'according to taste': '취향껏',
+  'optional': '선택', 'plenty': '넉넉히', 'generous': '넉넉히', 'generously': '넉넉히', 'a lot': '넉넉히', 'lots': '넉넉히', 'a handful': '한 줌', 'handful': '한 줌', 'half': '반',
+  'for finishing': '마무리용', 'to finish': '마무리용', 'for garnish': '고명용', 'to garnish': '고명용', 'garnish': '고명용', 'for topping': '토핑용', 'topping': '토핑용',
+  'for serving': '곁들임용', 'to serve': '곁들임용', 'for frying': '부침용', 'for deep frying': '튀김용', 'for deep-frying': '튀김용', 'for cooking': '요리용', 'for the pan': '팬용',
+  'for fried eggs': '달걀프라이용', 'for fried egg': '달걀프라이용', 'for the sauce': '소스용', 'for sauce': '소스용', 'for marinade': '양념용', 'for the marinade': '양념용', 'for seasoning': '간 맞추기용',
+  'for blanching': '데치기용', 'for boiling': '삶기용', 'for dipping': '찍어 먹기용', 'for coating': '튀김옷용', 'for greasing': '기름칠용', 'for drizzling': '마무리용', 'for sprinkling': '뿌리기용', 'for decoration': '장식용',
+  'for rice': '밥용', 'for soup': '국물용', 'for broth': '육수용', 'for the broth': '육수용', 'for dough': '반죽용', 'for the dough': '반죽용', 'for batter': '반죽용'
+};
+const NOTE_FOR = { eggs: '달걀', egg: '달걀', noodles: '면', rice: '밥', meat: '고기', vegetables: '채소', salad: '샐러드', dressing: '드레싱', sauce: '소스', soup: '국물', pasta: '파스타', tofu: '두부', pork: '돼지고기', beef: '소고기', chicken: '닭고기', fish: '생선', kimchi: '김치' };
+function noteText(note) {
+  note = String(note || '').trim();
+  if (!note || !isKo() || /[\uAC00-\uD7A3]/.test(note)) return note;
+  const k = note.toLowerCase().replace(/[.!]+$/, '').replace(/\s+/g, ' ');
+  if (NOTE_KO[k]) return NOTE_KO[k];
+  const m = k.match(/^(?:for|to) (?:the )?(.+)$/);
+  if (m && NOTE_FOR[m[1]]) return NOTE_FOR[m[1]] + '용';
+  const c = noteKoCache[k];
+  if (c) return c;
+  if (c === undefined) queueNoteKo(k);
+  return note;
+}
+/* notes the table doesn't cover are translated once in the background and cached on this device */
+const noteKoCache = (() => { try { return JSON.parse(localStorage.getItem('rb_noteko') || '{}') || {}; } catch (e) { return {}; } })();
+const noteKoQueue = new Set(); let noteKoTimer = 0, noteKoBusy = false;
+function queueNoteKo(k) {
+  if (!sample || noteKoBusy || noteKoQueue.has(k) || k.length > 60) return;
+  noteKoQueue.add(k); clearTimeout(noteKoTimer); noteKoTimer = setTimeout(flushNoteKo, 600);
+}
+async function flushNoteKo() {
+  const list = [...noteKoQueue].slice(0, 40); noteKoQueue.clear(); if (!list.length || !sample) return;
+  noteKoBusy = true;
+  try {
+    const out = await sample.json('Translate these short ingredient amount notes from a recipe into natural, short Korean as written in Korean recipes (e.g. "to taste" = "약간", "as needed" = "적당량", "for finishing" = "마무리용"). Return only JSON: {"items":[{"en":"","ko":""}]} with en copied exactly.\n\n' + JSON.stringify(list), { modelTier: 'quick' });
+    const items = (out && out.items) || [];
+    items.forEach((x) => { const en = String(x.en || '').toLowerCase().trim(); if (list.includes(en) && /[\uAC00-\uD7A3]/.test(x.ko || '')) noteKoCache[en] = String(x.ko).trim().slice(0, 30); });
+    list.forEach((k) => { if (!noteKoCache[k]) noteKoCache[k] = ''; });
+    try { localStorage.setItem('rb_noteko', JSON.stringify(noteKoCache)); } catch (e) {}
+    if (items.length) soft();
+  } catch (e) {}
+  noteKoBusy = false;
+}
 function fmtAmount(qty, unit, note) {
-  if (qty === null || qty === undefined) return note || '';
+  if (qty === null || qty === undefined) return noteText(note);
   if (unit === 'g' || unit === 'ml') {
     const r = qty >= 50 ? Math.round(qty / 5) * 5 : Math.round(qty);
     return r + ' ' + unit;
   }
+  if (isKo()) return fmtNum(qty) + (AMT_KO_UNIT[unit || ''] !== undefined ? AMT_KO_UNIT[unit || ''] : ' ' + unit);
   if (unit === 'pc' || !unit) return fmtNum(qty);
   if (unit === 'clove' || unit === 'stalk' || unit === 'slice') return fmtNum(qty) + ' ' + unit + (qty > 1 ? 's' : '');
   return fmtNum(qty) + ' ' + unit;
@@ -1583,7 +1631,7 @@ function sheetHTML(fresh) {
     '<div class="stack"><div class="g2"><label class="field"><span>Korean</span><input class="inp" id="sh-ko" value="' + esc(it.ko) + '" autocomplete="off"></label>' +
       '<label class="field"><span>German</span><input class="inp" id="sh-de" value="' + esc(it.de) + '" autocomplete="off"></label></div>' +
       '<div class="g2"><label class="field"><span>Amount</span><input class="inp" id="sh-qty" inputmode="decimal" value="' + (it.qty === null || it.qty === undefined ? '' : esc(+(+it.qty).toFixed(3))) + '" placeholder="e.g. 300"></label>' +
-      '<label class="field"><span>Unit</span><select class="inp" id="sh-unit">' + UNITS.map((u) => '<option value="' + u + '"' + ((it.unit || '') === u ? ' selected' : '') + '>' + UNIT_LABEL[u] + '</option>').join('') + '</select></label></div>' +
+      '<label class="field"><span>Unit</span><select class="inp" id="sh-unit">' + UNITS.map((u) => '<option value="' + u + '"' + ((it.unit || '') === u ? ' selected' : '') + '>' + (isKo() && u && u !== 'g' && u !== 'ml' ? AMT_KO_UNIT[u].trim() : UNIT_LABEL[u]) + '</option>').join('') + '</select></label></div>' +
       '<div class="g2"><label class="field"><span>Price for this amount (€)</span><input class="inp" id="sh-price" inputmode="decimal" value="' + (typeof it.price === 'number' ? it.price.toFixed(2) : '') + '" placeholder="Leave empty to use a saved price"></label>' +
       '<label class="field"><span>Store</span><input class="inp" id="sh-store" list="stores" value="' + esc(it.store) + '" autocomplete="off"><datalist id="stores">' + STORES.map((s) => '<option value="' + s + '">').join('') + '</datalist></label></div>' +
       '<label class="field"><span>Note</span><input class="inp" id="sh-note" value="' + esc(it.note) + '" placeholder="e.g. to taste" autocomplete="off"></label></div>' +
@@ -2389,7 +2437,6 @@ function makeSample(client) {
 /* first-time setup, right after signing in: app language (dropdown) and an optional second language for ingredients */
 /* language choices shared by setup and Settings */
 const EXTRA_LANGS = [['none', null], ['de', 'Deutsch'], ['en', 'English', 1], ['fr', 'Français', 1], ['es', 'Español', 1]];
-const isKo = () => window.__lang() === 'ko';
 const LT = (en, ko) => isKo() ? ko : en;
 const CHEV = '<svg class="su-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
 const extraOf = (names) => names === 'ko' ? 'none' : 'de';
