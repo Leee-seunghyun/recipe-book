@@ -683,11 +683,8 @@ select.inp{appearance:none;-webkit-appearance:none}
   var NOKR = 'head,title,script,style,textarea,input,select,option,svg,.kr';
   var wrapText = function (t) {
     var p = t.parentElement; if (!p || p.closest(NOKR)) return;
-    var v = t.nodeValue, m = v && v.match(HG); if (!m) return;
-    var frag = document.createDocumentFragment(), rest = v, re = new RegExp(HG.source + '(?:[\\s\\d.,!?·:()~%-]*' + HG.source + ')*', 'g'), last = 0, x;
-    while ((x = re.exec(v))) { if (x.index > last) frag.appendChild(document.createTextNode(v.slice(last, x.index))); var sp = document.createElement('span'); sp.className = 'kr'; sp.textContent = x[0]; frag.appendChild(sp); last = x.index + x[0].length; }
-    if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
-    p.replaceChild(frag, t);
+    if (!HG.test(t.nodeValue || '')) return;
+    var sp = document.createElement('span'); sp.className = 'kr'; p.replaceChild(sp, t); sp.appendChild(t);
   };
   var wrapKR = function (n) {
     if (n.nodeType === 3) { wrapText(n); return; }
