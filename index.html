@@ -1182,13 +1182,20 @@ function openAddMorph(btn) {
   const D = 720;
   ov.animate([
     { clipPath: 'circle(' + r0 + 'px at ' + cx + 'px ' + cy + 'px)' },
-    { clipPath: 'circle(' + (r0 * 1.4) + 'px at ' + cx + 'px ' + cy + 'px)', offset: .16 },
     { clipPath: 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)' }
   ], { duration: D, easing: MORPH_EASE, fill: 'forwards' });
+  /* when does the spreading colour reach a point? each element rises the moment the colour gets to it */
+  const bz = (p) => { const x1 = .66, y1 = 0, x2 = .2, y2 = 1; let lo = 0, hi = 1, u = p; for (let n = 0; n < 24; n++) { u = (lo + hi) / 2; const x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u; if (x < p) lo = u; else hi = u; } return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u; };
+  const reach = (d) => { for (let k = 0; k <= 60; k++) { const p = k / 60; if (r0 + (R - r0) * bz(p) >= d) return p * D; } return D; };
   ic.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.7)' }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
   let end = D;
   const page = ov.querySelector('.page');
-  if (page) [...page.children].forEach((el, k) => { const delay = 110 + k * 50; end = Math.max(end, delay + 520); el.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+  if (page) [...page.children].flatMap((el) => el.classList.contains('stack') ? [...el.children] : [el]).forEach((el) => {
+    const b = el.getBoundingClientRect(); if (!b.height) return;
+    const px = Math.max(b.left, Math.min(cx, b.right)), py = Math.max(b.top, Math.min(cy, b.bottom + 22));
+    const delay = Math.max(0, reach(Math.hypot(px - cx, py - cy)) - 40); end = Math.max(end, delay + 560);
+    el.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  });
   ov.querySelectorAll('.hl .ic').forEach((el) => el.classList.add('ic-in'));
   const bar = ov.querySelector('.bar'); if (bar) { end = Math.max(end, 640); bar.animate([{ transform: 'translateX(-50%) translateY(100%)' }, { transform: 'translateX(-50%)' }], { duration: 480, delay: 160, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }
   setTimeout(() => {
