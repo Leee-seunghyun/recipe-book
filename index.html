@@ -438,6 +438,7 @@ html.dk #app .err{color:#FFB4A9}
 html.dk #app .cover .chg{color:#3A2A21}
 html.dk #app .cover.dflt{background-color:rgba(250,250,250,.07)}
 html.dk #app .spin{border-color:rgba(58,42,33,.25);border-top-color:#3A2A21}
+.add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
 .morph-ic svg{display:block}
@@ -683,7 +684,7 @@ html.dk #app .spin{border-color:rgba(58,42,33,.25);border-top-color:#3A2A21}
     'Cooking finished':'요리 완료','Cooking mode':'요리 모드','Go to next step':'다음 단계로','Take a photo':'사진 찍기','Saving photo…':'사진 저장 중…','Take a photo of your dish':'완성한 요리 사진 찍기','Close without a photo':'사진 없이 닫기','Photo saved as the recipe cover':'사진을 레시피 커버로 저장했어요','Enjoy your meal!':'맛있게 드세요!','Added':'담았어요','Continue':'계속',
     'Video link':'영상 링크','Paste an Instagram or YouTube link':'인스타그램이나 유튜브 링크 붙여 넣기','Caption or video description':'캡션 또는 영상 설명','Caption text':'캡션 텍스트','Copy the caption from Instagram, or the description from YouTube, and paste it here.':'인스타그램 캡션이나 유튜브 영상 설명을 복사해서 여기에 붙여 넣어 주세요.',
     'Screenshots':'스크린샷','Choose screenshots':'스크린샷 선택','Choose recipe screenshots (up to 10)':'레시피 스크린샷 선택 (최대 10장)','Hold a screenshot and drag to change the order.':'스크린샷을 길게 눌러 끌면 순서를 바꿀 수 있어요.',"Reading screenshots isn't available in this view. Paste the caption text instead.":'이 화면에서는 스크린샷을 읽을 수 없어요. 캡션 텍스트를 붙여 넣어 주세요.',
-    "The video itself can't be read from the link, so the recipe comes from the text or screenshots you add.":'링크만으로는 영상을 읽을 수 없어서, 붙여 넣은 텍스트나 스크린샷으로 레시피를 만들어요.','Sort out ingredients':'재료 정리하기','Fill in by hand instead':'직접 입력하기','Reading the recipe…':'레시피를 읽는 중…','Putting the recipe together…':'레시피를 정리하는 중…',
+    "The video itself can't be read from the link, so the recipe comes from the text or screenshots you add.":'링크만으로는 영상을 읽을 수 없어서, 붙여 넣은 텍스트나 스크린샷으로 레시피를 만들어요.','Video link (optional)':'영상 링크 (선택)','Sort out ingredients':'재료 정리하기','Fill in by hand instead':'직접 입력하기','Reading the recipe…':'레시피를 읽는 중…','Putting the recipe together…':'레시피를 정리하는 중…',
     'Paste the caption or description first.':'먼저 캡션이나 설명을 붙여 넣어 주세요.','Choose at least one screenshot first.':'스크린샷을 한 장 이상 선택해 주세요.',"One of the screenshots couldn't be read. Remove it or try a different one.":'스크린샷 하나를 읽지 못했어요. 빼거나 다른 스크린샷으로 바꿔 주세요.','Up to 10 screenshots — the extra ones were left out.':'스크린샷은 10장까지예요. 나머지는 빠졌어요.',"Screenshots can't be sent from this view. Paste the caption instead.":'이 화면에서는 스크린샷을 보낼 수 없어요. 캡션을 붙여 넣어 주세요.',
     "Automatic sorting isn't available in this view.":'이 화면에서는 자동 정리를 쓸 수 없어요.',"Automatic sorting isn't set up yet. Fill the recipe in by hand for now.":'자동 정리가 아직 준비되지 않았어요. 지금은 직접 입력해 주세요.',"Automatic sorting wasn't allowed. You can fill the recipe in by hand.":'자동 정리가 허용되지 않았어요. 직접 입력할 수 있어요.',"You've used today's automatic reads. Try again tomorrow, or fill the recipe in by hand.":'오늘 자동 정리 횟수를 다 썼어요. 내일 다시 시도하거나 직접 입력해 주세요.',
     'Too many requests just now. Wait a minute and try again.':'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.','The connection dropped. Try again.':'연결이 끊겼어요. 다시 시도해 주세요.','Your session ended. Sign out and sign in again.':'로그인이 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요.',
@@ -1557,7 +1558,7 @@ function updateDetail(dir) {
 /* add / edit */
 const draftTags = (d) => String(d.tags || '').split(',').map((x) => x.trim()).filter(Boolean);
 function newDraft() {
-  return { id: null, createdAt: null, step: 'input', mode: 'text', url: '', text: '', files: [], previews: [], busy: false, err: '',
+  return { id: null, createdAt: null, step: 'input', mode: canImages ? 'shots' : 'text', url: '', text: '', files: [], previews: [], busy: false, err: '',
     name: '', servings: '2', timeMin: '', tags: '', ingredients: [], steps: '', cover: null };
 }
 function draftCost() {
@@ -1572,17 +1573,16 @@ function addHTML() {
     '<h1 class="hl">' + (d.id ? 'edit' : 'new') + '<br><span class="w">recipe<span class="ic" style="--o:-3.7px">' + (d.id ? I.pencil(49, 4.7) : I.newpage(49, 4.7)) + '</span></span></h1>';
   if (d.step === 'input') {
     const imgOK = canImages;
-    return '<div class="page">' + head + '<div class="stack" style="margin-top:22px">' +
-      '<label class="field"><span>Video link</span><input class="inp" data-f="url" type="url" inputmode="url" placeholder="Paste an Instagram or YouTube link" value="' + esc(d.url) + '" autocomplete="off"></label>' +
-      '<div class="seg" role="tablist"><button role="tab" class="' + (d.mode === 'text' ? 'on' : '') + '" data-act="mode" data-m="text">Caption text</button>' +
-        '<button role="tab" class="' + (d.mode === 'shots' ? 'on' : '') + '" data-act="mode" data-m="shots">Screenshots</button></div>' +
+    return '<div class="page">' + head + '<p class="hint add-lead">The video itself can\'t be read from the link, so the recipe comes from the text or screenshots you add.</p><div class="stack" style="margin-top:22px">' +
+      '<div class="seg" role="tablist"><button role="tab" class="' + (d.mode === 'shots' ? 'on' : '') + '" data-act="mode" data-m="shots">Screenshots</button>' +
+        '<button role="tab" class="' + (d.mode === 'text' ? 'on' : '') + '" data-act="mode" data-m="text">Caption text</button></div>' +
       (d.mode === 'text'
         ? '<label class="field"><span>Caption or video description</span><textarea class="inp" data-f="text" placeholder="Copy the caption from Instagram, or the description from YouTube, and paste it here.">' + esc(d.text) + '</textarea></label>'
         : (imgOK
           ? '<div><label class="drop">' + I.image + '<span>' + (d.files.length ? 'Add more screenshots (' + d.files.length + ' / 10)' : 'Choose recipe screenshots (up to 10)') + '</span><input type="file" accept="image/*" multiple data-file="shots" aria-label="Choose screenshots"></label>' +
             (d.previews.length > 1 ? '<p class="hint" style="margin-top:10px">Hold a screenshot and drag to change the order.</p>' : '') + (d.previews.length ? '<div class="shots">' + d.previews.map((p, k) => '<div class="shot"><img src="' + esc(p) + '" alt="Screenshot ' + (k + 1) + '"><span class="no">' + (k + 1) + '</span><button class="rm" data-act="rm-shot" data-i="' + k + '" aria-label="Remove screenshot ' + (k + 1) + '">' + I.close + '</button></div>').join('') + '</div>' : '') + '</div>'
           : '<p class="hint">Reading screenshots isn\'t available in this view. Paste the caption text instead.</p>')) +
-      '<p class="hint">The video itself can\'t be read from the link, so the recipe comes from the text or screenshots you add.</p>' +
+      '<label class="field"><span>Video link (optional)</span><input class="inp" data-f="url" type="url" inputmode="url" placeholder="Paste an Instagram or YouTube link" value="' + esc(d.url) + '" autocomplete="off"></label>' +
       (d.err ? '<p class="err" role="alert">' + esc(d.err) + '</p>' : '') +
       '<button class="cta' + (d.busy ? ' busy' : '') + '" data-act="extract"' + (d.busy || !sample ? ' disabled' : '') + '>' + (d.busy ? '<span class="spin"></span> ' + esc(d.progress || 'Reading the recipe…') : 'Sort out ingredients') + '</button>' +
       (!sample ? '<p class="hint">Automatic sorting isn\'t available in this view.</p>' : '') +
