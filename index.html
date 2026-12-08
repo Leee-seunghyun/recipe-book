@@ -427,17 +427,18 @@ select.inp{appearance:none;-webkit-appearance:none}
 .nav-add:active{transform:scale(.93)}
 /* new recipe page: ink background, continuing the + button */
 html.dk,html.dk body{background:#3A2A21}
-html.dk #app{--bg:#3A2A21;--ink:#FAFAFA;--field:rgba(250,250,250,.08);--sub:rgba(250,250,250,.58);--line:rgba(250,250,250,.12);--chip:rgba(250,250,250,.12);color:#FAFAFA}
-html.dk #app .inp{color:#FAFAFA}
-html.dk #app .inp::placeholder{color:rgba(250,250,250,.38)}
-html.dk #app .cta{background:#FAFAFA;color:#3A2A21}
-html.dk #app .cta.alt{background:rgba(250,250,250,.12);color:#FAFAFA}
-html.dk #app .seg button.on{background:rgba(250,250,250,.16);color:#FAFAFA}
-html.dk #app .drop{border-color:rgba(250,250,250,.28)}
-html.dk #app .err{color:#FFB4A9}
-html.dk #app .cover .chg{color:#3A2A21}
-html.dk #app .cover.dflt{background-color:rgba(250,250,250,.07)}
-html.dk #app .spin{border-color:rgba(58,42,33,.25);border-top-color:#3A2A21}
+html.dk #app,.morph-app{--bg:#3A2A21;--ink:#FAFAFA;--field:rgba(250,250,250,.08);--sub:rgba(250,250,250,.58);--line:rgba(250,250,250,.12);--chip:rgba(250,250,250,.12);color:#FAFAFA}
+html.dk #app .inp,.morph-app .inp{color:#FAFAFA}
+html.dk #app .inp::placeholder,.morph-app .inp::placeholder{color:rgba(250,250,250,.38)}
+html.dk #app .cta,.morph-app .cta{background:#FAFAFA;color:#3A2A21}
+html.dk #app .cta.alt,.morph-app .cta.alt{background:rgba(250,250,250,.12);color:#FAFAFA}
+html.dk #app .seg button.on,.morph-app .seg button.on{background:rgba(250,250,250,.16);color:#FAFAFA}
+html.dk #app .drop,.morph-app .drop{border-color:rgba(250,250,250,.28)}
+html.dk #app .err,.morph-app .err{color:#FFB4A9}
+html.dk #app .cover .chg,.morph-app .cover .chg{color:#3A2A21}
+html.dk #app .cover.dflt,.morph-app .cover.dflt{background-color:rgba(250,250,250,.07)}
+html.dk #app .spin,.morph-app .spin{border-color:rgba(58,42,33,.25);border-top-color:#3A2A21}
+.morph-app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow-x:clip}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -1171,7 +1172,11 @@ function openAddMorph(btn) {
   if (!btn || reduceMotion()) { S.draft = newDraft(); S.draft.from = from; nav('add', 'push'); return; }
   const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, r0 = r.width / 2;
   const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 8;
-  const ov = document.createElement('div'); ov.className = 'morph-ov'; document.body.appendChild(ov);
+  S.draft = newDraft(); S.draft.from = from;
+  /* the new page is drawn inside the growing circle, so its content arrives while the colour spreads */
+  const ov = document.createElement('div'); ov.className = 'morph-ov';
+  ov.innerHTML = '<div class="morph-app">' + addHTML() + '</div>';
+  document.body.appendChild(ov);
   const ic = morphIcon(cx, cy);
   btn.style.visibility = 'hidden';
   const D = 720;
@@ -1181,17 +1186,18 @@ function openAddMorph(btn) {
     { clipPath: 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)' }
   ], { duration: D, easing: MORPH_EASE, fill: 'forwards' });
   ic.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.7)' }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+  let end = D;
+  const page = ov.querySelector('.page');
+  if (page) [...page.children].forEach((el, k) => { const delay = 110 + k * 50; end = Math.max(end, delay + 520); el.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+  ov.querySelectorAll('.hl .ic').forEach((el) => el.classList.add('ic-in'));
+  const bar = ov.querySelector('.bar'); if (bar) { end = Math.max(end, 640); bar.animate([{ transform: 'translateX(-50%) translateY(100%)' }, { transform: 'translateX(-50%)' }], { duration: 480, delay: 160, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }
   setTimeout(() => {
     const nv = document.querySelector('.nav'); if (nv) nv.style.transition = 'none';
-    S.draft = newDraft(); S.draft.from = from; S.view = 'add'; S.anim = null; window.scrollTo(0, 0); render();
+    S.view = 'add'; S.anim = null; window.scrollTo(0, 0); render();
     if (nv) { nv.classList.add('off'); void nv.offsetWidth; requestAnimationFrame(() => { nv.style.transition = ''; }); }
     btn.style.visibility = '';
-    const page = app.querySelector(':scope > .page');
-    if (page) [...page.children].forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: k * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
-    app.querySelectorAll('.hl .ic').forEach((el) => el.classList.add('ic-in'));
-    const bar = app.querySelector(':scope > .bar'); if (bar) bar.animate([{ transform: 'translateX(-50%) translateY(100%)' }, { transform: 'translateX(-50%)' }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
     ic.remove(); ov.remove();
-  }, D);
+  }, end + 40);
 }
 function closeAddMorph() {
   const d = S.draft, back = d && d.from === 'shop' ? 'shop' : 'home';
