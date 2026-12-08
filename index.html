@@ -604,9 +604,105 @@ select.inp{appearance:none;-webkit-appearance:none}
 #intro .in-sub.swap{opacity:0}
 #intro.out{box-shadow:none;transform:translateY(-100%);transition:transform .75s cubic-bezier(.7,0,.2,1)}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* first-launch language picker */
+#langpick{position:fixed;inset:0;z-index:260;background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;color:#3A2A21;opacity:0;transition:opacity .4s ease}
+#langpick.in{opacity:1}#langpick.out{opacity:0;pointer-events:none}
+#langpick .lp-in{max-width:480px;margin:0 auto;height:100%;box-sizing:border-box;padding:calc(88px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#langpick .lp-h{margin:0;transform:translateY(12px);opacity:0;transition:transform .6s var(--spring),opacity .4s ease .05s}
+#langpick.in .lp-h{transform:none;opacity:1}
+#langpick .lp-sub{margin:18px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}#langpick .lp-sub span{display:block;margin-top:4px}
+#langpick .lp-opts{margin-top:36px;border-top:1px solid var(--line)}
+#langpick .lp-opts button{width:100%;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:20px;letter-spacing:-0.02em;cursor:pointer}
+#langpick .lp-opts b{font-weight:500}
+#langpick .lp-opts i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9C2B8;transition:box-shadow .2s ease}
+#langpick .lp-opts button.on i{box-shadow:inset 0 0 0 7px var(--ink)}
+#langpick .lp-go{margin-top:auto;width:100%}
 </style>
 </head>
 <body>
+<script>
+/* app language: English (default) or Korean. Big English headlines stay English on purpose. */
+(function () {
+  var KO = {
+    'Settings':'설정','Ingredient names':'재료 이름 표시','Used in recipes and the shopping list. Preview:':'레시피와 장보기 목록에 적용돼요. 미리보기:','App language':'앱 언어','Account':'계정','Sign out':'로그아웃','Signed in':'로그인됨',
+    'Done':'완료','Cancel':'취소','Close':'닫기','Keep':'남겨두기','Delete':'삭제','Clear':'비우기','Remove':'빼기','Save':'저장','Undo':'되돌리기','Back':'뒤로','Next':'다음','Previous':'이전','Finish':'완료','Skip':'건너뛰기',
+    'Delete this recipe?':'이 레시피를 삭제할까요?',"It will be removed from your recipe book. This can't be undone.":'레시피 북에서 삭제되고, 되돌릴 수 없어요.','Clear the shopping list?':'장보기 목록을 비울까요?','Edit recipe':'레시피 수정','Delete recipe':'레시피 삭제',
+    'Search recipes or ingredients':'레시피나 재료 검색','All':'전체','List view':'리스트 보기','Card view':'카드 보기','Add recipe':'레시피 추가','More options':'더보기',
+    'Loading your recipes…':'레시피를 불러오는 중…','Loading…':'불러오는 중…','No recipes yet. Paste a reel or YouTube link with its caption, and the ingredients get sorted out for you.':'아직 저장한 레시피가 없어요. 릴스나 유튜브 링크를 설명과 함께 붙여 넣으면 재료를 정리해 드려요.','Add your first recipe':'첫 레시피 추가하기','No recipes match.':'맞는 레시피가 없어요.',
+    "Couldn't connect to your recipe book. Check your connection and reload the page.":'레시피 북에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.',"Your recipes couldn't be loaded. Close and reopen the page to try again.":'레시피를 불러오지 못했어요. 페이지를 닫았다가 다시 열어 주세요.','Still connecting to your recipe storage…':'레시피 저장소에 연결하는 중…',"This recipe isn't available any more.":'더 이상 볼 수 없는 레시피예요.',
+    'Servings':'인분','Original recipe':'원래 레시피','Fewer servings':'인분 줄이기','More servings':'인분 늘리기','Steps':'조리 순서','Ingredients':'재료','Start cooking':'요리 시작','Add to list':'목록에 담기','Add to shopping list':'장보기 목록에 담기','Added — view shopping list':'담았어요 — 장보기 목록 보기',
+    'No ingredients saved.':'저장된 재료가 없어요.','No steps saved for this recipe. Edit the recipe to add them.':'저장된 조리 순서가 없어요. 레시피를 수정해서 추가해 주세요.','Watch on YouTube':'유튜브에서 보기','Original reel':'원본 릴스','Adjusting amounts in the steps…':'조리 순서의 양을 맞추는 중…',
+    'Cooking finished':'요리 완료','Cooking mode':'요리 모드','Go to next step':'다음 단계로','Take a photo':'사진 찍기','Saving photo…':'사진 저장 중…','Take a photo of your dish':'완성한 요리 사진 찍기','Close without a photo':'사진 없이 닫기','Photo saved as the recipe cover':'사진을 레시피 커버로 저장했어요','Enjoy your meal!':'맛있게 드세요!',
+    'Video link':'영상 링크','Paste an Instagram or YouTube link':'인스타그램이나 유튜브 링크 붙여 넣기','Caption or video description':'캡션 또는 영상 설명','Caption text':'캡션 텍스트','Copy the caption from Instagram, or the description from YouTube, and paste it here.':'인스타그램 캡션이나 유튜브 영상 설명을 복사해서 여기에 붙여 넣어 주세요.',
+    'Screenshots':'스크린샷','Choose screenshots':'스크린샷 선택','Choose recipe screenshots (up to 10)':'레시피 스크린샷 선택 (최대 10장)','Hold a screenshot and drag to change the order.':'스크린샷을 길게 눌러 끌면 순서를 바꿀 수 있어요.',"Reading screenshots isn't available in this view. Paste the caption text instead.":'이 화면에서는 스크린샷을 읽을 수 없어요. 캡션 텍스트를 붙여 넣어 주세요.',
+    "The video itself can't be read from the link, so the recipe comes from the text or screenshots you add.":'링크만으로는 영상을 읽을 수 없어서, 붙여 넣은 텍스트나 스크린샷으로 레시피를 만들어요.','Sort out ingredients':'재료 정리하기','Fill in by hand instead':'직접 입력하기','Reading the recipe…':'레시피를 읽는 중…','Putting the recipe together…':'레시피를 정리하는 중…',
+    'Paste the caption or description first.':'먼저 캡션이나 설명을 붙여 넣어 주세요.','Choose at least one screenshot first.':'스크린샷을 한 장 이상 선택해 주세요.',"One of the screenshots couldn't be read. Remove it or try a different one.":'스크린샷 하나를 읽지 못했어요. 빼거나 다른 스크린샷으로 바꿔 주세요.','Up to 10 screenshots — the extra ones were left out.':'스크린샷은 10장까지예요. 나머지는 빠졌어요.',"Screenshots can't be sent from this view. Paste the caption instead.":'이 화면에서는 스크린샷을 보낼 수 없어요. 캡션을 붙여 넣어 주세요.',
+    "Automatic sorting isn't available in this view.":'이 화면에서는 자동 정리를 쓸 수 없어요.',"Automatic sorting isn't set up yet. Fill the recipe in by hand for now.":'자동 정리가 아직 준비되지 않았어요. 지금은 직접 입력해 주세요.',"Automatic sorting wasn't allowed. You can fill the recipe in by hand.":'자동 정리가 허용되지 않았어요. 직접 입력할 수 있어요.',"You've used today's automatic reads. Try again tomorrow, or fill the recipe in by hand.":'오늘 자동 정리 횟수를 다 썼어요. 내일 다시 시도하거나 직접 입력해 주세요.',
+    'Too many requests just now. Wait a minute and try again.':'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.','The connection dropped. Try again.':'연결이 끊겼어요. 다시 시도해 주세요.','Your session ended. Sign out and sign in again.':'로그인이 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요.',
+    'Name':'이름','Minutes':'시간(분)','Tags':'태그','+ Add tags':'+ 태그 추가','New tag':'새 태그','Suggestions':'추천','Edit tags':'태그 수정','Tags saved':'태그를 저장했어요',"Tags couldn't be saved":'태그를 저장하지 못했어요','Ingredients — tap to edit':'재료 — 눌러서 수정','Add ingredient':'재료 추가','Edit ingredient':'재료 수정','No ingredients yet.':'아직 재료가 없어요.','Steps — one per line':'조리 순서 — 한 줄에 하나씩',
+    'Add a cover photo':'커버 사진 추가','Change photo':'사진 바꾸기','Choose cover photo':'커버 사진 선택','Save recipe':'레시피 저장','Saving…':'저장 중…','Recipe saved':'레시피를 저장했어요','Changes saved':'변경 사항을 저장했어요','Recipe deleted':'레시피를 삭제했어요','Give the recipe a name.':'레시피 이름을 입력해 주세요.','Unnamed':'이름 없음',
+    "The recipe couldn't be saved. Check your connection and try again.":'레시피를 저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.',"The recipe couldn't be deleted":'레시피를 삭제하지 못했어요',"The photo couldn't be saved":'사진을 저장하지 못했어요',"That photo couldn't be opened.":'사진을 열 수 없어요.','Storage is full. Delete a few recipes and try again.':'저장 공간이 가득 찼어요. 레시피 몇 개를 삭제하고 다시 시도해 주세요.',"Storage isn't available, so the recipe can't be saved.":'저장소를 쓸 수 없어서 레시피를 저장할 수 없어요.',
+    'Ingredient':'재료','Amount':'양','Unit':'단위','Price for this amount (€)':'이 양의 가격 (€)','Leave empty to use a saved price':'비워 두면 저장된 가격을 써요','Store':'마트','Note':'메모','e.g. to taste':'예: 기호에 맞게','Optional':'선택','+ Price':'+ 가격','saved price':'저장된 가격','New entry':'새 항목','Edit entry':'항목 수정',
+    'Editing list':'목록 편집 중','Nothing added yet':'아직 담은 재료가 없어요','Edit list':'목록 편집','Remove checked':'체크한 항목 빼기','Select all':'전체 선택','Deselect all':'전체 해제','Move to store':'마트 옮기기','Choose store':'마트 선택','Another store':'다른 마트','No store':'마트 없음','No store set':'마트 미지정','e.g. Viktualienmarkt':'예: Viktualienmarkt','Shopping list cleared':'장보기 목록을 비웠어요',"The list couldn't be saved":'목록을 저장하지 못했어요',
+    'Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.':'레시피를 열고 "목록에 담기"를 눌러 주세요. 재료가 마트별로 묶이고 독일어 이름이 먼저 보여요.','Select items to add':'담을 재료를 선택하세요',
+    'Save recipes from reels and shorts, and shop for them from one list.':'릴스와 쇼츠의 레시피를 저장하고, 하나의 목록으로 장 보세요.','Continue with Google':'Google로 계속하기','or':'또는','Email':'이메일','Send sign-in code':'로그인 코드 받기','Sending…':'보내는 중…','We sent a sign-in code to':'로그인 코드를 보냈어요:','. It can take a minute to arrive.':'. 도착까지 1분쯤 걸릴 수 있어요.','Code':'코드','Sign in':'로그인','Signing in…':'로그인 중…','Use a different email':'다른 이메일 쓰기','Recipes from any reel or short, kept in one place.':'릴스와 쇼츠의 레시피를 한곳에.',
+    "That code didn't work. Check it, or ask for a new one.":'코드가 맞지 않아요. 다시 확인하거나 새 코드를 받아 주세요.',"The code couldn't be sent. Check the address and try again.":'코드를 보내지 못했어요. 이메일 주소를 확인하고 다시 시도해 주세요.','Too many codes asked for. Wait a minute and try again.':'코드를 너무 많이 요청했어요. 잠시 후 다시 시도해 주세요.',"Google sign-in isn't available right now. Use your email instead.":'지금은 Google 로그인을 쓸 수 없어요. 이메일로 로그인해 주세요.',
+    'Ingredients come out clean, in English and German.':'재료가 영어와 독일어로 깔끔하게 정리돼요.','One list for every recipe, sorted by the shop you go to.':'모든 레시피를 하나의 목록으로, 가는 마트별로 정리해요.','Step by step, big enough to read from the stove.':'한 단계씩, 가스레인지 앞에서도 잘 보이게.'
+  };
+  var RX = [
+    [/^(\d+) recipes?$/, '레시피 $1개'], [/^From (\d+) recipes?$/, '레시피 $1개에서 담음'], [/^Est\. (.+)$/, '예상 $1'], [/^Ingredients for (\d+)$/, '$1인분 재료'], [/^Scaled from original \((\d+)\)$/, '원래 $1인분에서 조정'],
+    [/^Amounts in the steps are adjusted for (\d+)\.$/, '조리 순서의 양을 $1인분에 맞췄어요.'], [/^Amounts in the steps are for the original (\d+)\.$/, '조리 순서의 양은 원래 $1인분 기준이에요.'], [/^Step (\d+) of (\d+)$/, '$1 / $2단계'], [/^Step (\d+)$/, '$1단계'],
+    [/^Add (\d+) items?$/, '$1개 담기'], [/^For (\d+) servings?\. Uncheck what you already have\.$/, '$1인분 기준이에요. 이미 있는 재료는 체크를 풀어 주세요.'], [/^Where do you buy (.+)\?$/, '$1, 어디서 사세요?'], [/^Move (\d+) items to$/, '$1개 항목을 옮길 마트'],
+    [/^Add more screenshots \((\d+) \/ 10\)$/, '스크린샷 더 추가 ($1 / 10)'], [/^Reading screenshots (\d+)–(\d+) of (\d+)…$/, '스크린샷 $3장 중 $1–$2장 읽는 중…'],
+    [/^No recipe could be read from this\. Include a screenshot that shows the ingredients, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 재료가 보이는 스크린샷을 넣거나 직접 입력해 주세요.$1'], [/^No recipe could be read from this\. Add more of the caption, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 캡션을 더 붙여 넣거나 직접 입력해 주세요.$1'],
+    [/^Google sign-in didn't finish: (.*)$/, 'Google 로그인이 끝나지 않았어요: $1']
+  ];
+  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,script,style,textarea,input';
+  var lang = null; try { lang = localStorage.getItem('loeffel_lang'); } catch (e) {}
+  var tr = function (s) {
+    var t = s.trim(); if (!t) return null;
+    var k = KO[t]; if (k === undefined) { for (var i = 0; i < RX.length; i++) if (RX[i][0].test(t)) { k = t.replace(RX[i][0], RX[i][1]); break; } }
+    if (k === undefined) return null;
+    return s.replace(t, k);
+  };
+  var skipEl = function (el) { return el && el.closest && el.closest(SKIP); };
+  var doNode = function (n) {
+    if (n.nodeType === 3) { if (skipEl(n.parentElement)) return; var v = tr(n.nodeValue); if (v !== null && v !== n.nodeValue) n.nodeValue = v; return; }
+    if (n.nodeType !== 1 || skipEl(n)) { if (n.nodeType === 1 && n.matches && n.matches('input,textarea')) attrs(n); return; }
+    attrs(n);
+    var w = document.createTreeWalker(n, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null), c;
+    while ((c = w.nextNode())) { if (c.nodeType === 3) { if (!skipEl(c.parentElement)) { var v2 = tr(c.nodeValue); if (v2 !== null && v2 !== c.nodeValue) c.nodeValue = v2; } } else attrs(c); }
+  };
+  function attrs(el) { ['placeholder', 'aria-label', 'title'].forEach(function (a) { var v = el.getAttribute && el.getAttribute(a); if (v) { var t = tr(v); if (t !== null && t !== v) el.setAttribute(a, t); } }); }
+  var obs = null;
+  var start = function () {
+    document.documentElement.lang = 'ko';
+    if (document.body) doNode(document.body);
+    if (obs) return;
+    obs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'characterData') doNode(m.target); else if (m.type === 'attributes') attrs(m.target); else for (var j = 0; j < m.addedNodes.length; j++) doNode(m.addedNodes[j]); } });
+    obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] });
+  };
+  window.__lang = function () { return lang || 'en'; };
+  window.__setLang = function (v, reload) { lang = v; try { localStorage.setItem('loeffel_lang', v); } catch (e) {} if (reload) { location.reload(); return; } if (v === 'ko') start(); };
+  if (lang === 'ko') start();
+  /* first-launch language picker; calls done() once a language is chosen */
+  window.__langPick = function (done) {
+    if (lang) { done(); return; }
+    var guess = /^ko/i.test(navigator.language || '') ? 'ko' : 'en', sel = guess;
+    var el = document.createElement('div'); el.id = 'langpick'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Choose your language');
+    el.innerHTML = '<div class="lp-in"><h1 class="hl lp-h">choose your<br>language</h1><p class="lp-sub">Pick the language for the app. You can change it any time in Settings.<br><span>앱에서 쓸 언어를 골라 주세요. 설정에서 언제든 바꿀 수 있어요.</span></p>' +
+      '<div class="lp-opts" role="radiogroup"><button type="button" role="radio" data-v="en"><b>English</b><i></i></button><button type="button" role="radio" data-v="ko"><b>한국어</b><i></i></button></div>' +
+      '<button type="button" class="cta lp-go">Continue</button></div>';
+    var paint = function () { el.querySelectorAll('.lp-opts button').forEach(function (b) { var on = b.dataset.v === sel; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); el.querySelector('.lp-go').textContent = sel === 'ko' ? '계속' : 'Continue'; };
+    el.querySelectorAll('.lp-opts button').forEach(function (b) { b.addEventListener('click', function () { sel = b.dataset.v; paint(); }); });
+    el.querySelector('.lp-go').addEventListener('click', function () {
+      window.__setLang(sel); el.classList.add('out'); setTimeout(function () { el.remove(); }, 450); done();
+    });
+    paint(); document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add('in'); });
+  };
+})();
+</script>
 <div id="splash" role="img" aria-label="löffel"><svg class="sp-sym" width="112" height="112" viewBox="0 0 48 48" aria-hidden="true"><g class="sp-face"><circle class="sp-eye l" cx="17" cy="15" r="3.4" fill="currentColor"/><circle class="sp-eye r" cx="31" cy="15" r="3.4" fill="currentColor"/><path class="sp-mouth" transform="translate(-1.2 0)" d="M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z" fill="currentColor"/></g></svg><svg class="sp-wm" width="72" height="27" aria-hidden="true" viewBox="0 -720 1921 732"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(-66 0)" d="M66 0V700H161V0Z"/><path transform="translate(106.0 0)" d="M292 -12Q217 -12 160.0 21.5Q103 55 70.5 114.0Q38 173 38 250Q38 327 70.0 386.0Q102 445 159.0 478.5Q216 512 290 512Q364 512 421.0 478.5Q478 445 510.0 386.0Q542 327 542 250Q542 173 510.0 114.0Q478 55 421.5 21.5Q365 -12 292 -12ZM292 75Q337 75 372.0 97.5Q407 120 426.5 159.0Q446 198 446 250Q446 302 426.5 341.0Q407 380 371.0 402.5Q335 425 290 425Q244 425 209.0 402.5Q174 380 154.0 341.0Q134 302 134 250Q134 198 154.0 159.0Q174 120 210.0 97.5Q246 75 292 75ZM414 613Q392 613 376.0 629.0Q360 645 360 666Q360 688 376.0 704.0Q392 720 414 720Q436 720 451.5 704.0Q467 688 467 666Q467 645 451.5 629.0Q436 613 414 613ZM164 613Q142 613 126.0 629.0Q110 645 110 666Q110 689 126.0 704.5Q142 720 164 720Q186 720 201.5 704.5Q217 689 217 666Q217 645 201.5 629.0Q186 613 164 613Z"/><path transform="translate(631.0 0)" d="M116 0V421H27V500H116V555Q116 634 154.0 674.5Q192 715 269 715Q292 715 319.0 707.5Q346 700 374 687L339 614Q318 624 302.5 628.5Q287 633 276 633Q243 633 227.0 611.5Q211 590 211 545V500H349V421H211V0Z"/><path transform="translate(952.0 0)" d="M116 0V421H27V500H116V555Q116 634 154.0 674.5Q192 715 269 715Q292 715 319.0 707.5Q346 700 374 687L339 614Q318 624 302.5 628.5Q287 633 276 633Q243 633 227.0 611.5Q211 590 211 545V500H349V421H211V0Z"/><path transform="translate(1267.0 0)" d="M287 -12Q214 -12 158.0 21.5Q102 55 70.0 114.0Q38 173 38 250Q38 327 70.0 386.0Q102 445 158.5 478.5Q215 512 288 512Q357 512 409.0 477.5Q461 443 490.5 379.5Q520 316 520 230H135Q140 156 184.5 114.5Q229 73 294 73Q344 73 377.5 96.5Q411 120 430 156L512 118Q492 79 460.0 49.5Q428 20 384.5 4.0Q341 -12 287 -12ZM141 305H418Q415 345 396.5 372.5Q378 400 349.5 415.0Q321 430 286 430Q252 430 220.0 415.5Q188 401 166.5 373.0Q145 345 141 305Z"/><path transform="translate(1760.0 0)" d="M66 0V700H161V0Z"/></g></svg></div>
 <script>
 function runIntro(force) {
@@ -786,7 +882,7 @@ window.__splash = function () {
   var sp = document.getElementById('splash'); if (!sp || sp.dataset.out) return;
   sp.dataset.out = '1';
   var wait = Math.max(0, 1640 - (performance.now() - window.__splashT0));
-  setTimeout(function () {
+  setTimeout(function () { window.__langPick(function () {
     // first run: put the intro right under the splash and fade the splash into it, so the sign-in screen never flashes
     var seen = false; try { seen = localStorage.getItem('loeffel_intro_v1') === '1'; } catch (e) {}
     if (window.__introWanted || (document.querySelector('#app .login') && !seen)) {
@@ -814,7 +910,7 @@ window.__splash = function () {
       sp.style.transition = 'opacity .35s'; sp.style.opacity = '0';
       setTimeout(function () { sp.remove(); }, 380);
     }
-  }, wait);
+  }); }, wait);
 };
 </script>
 <div id="app"></div>
@@ -1473,6 +1569,7 @@ function menuHTML(fresh) {
     return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog" aria-label="Settings"><h2>Settings</h2><div class="eyebrow" style="margin-bottom:8px">Ingredient names</div>' +
       '<div class="seg" role="radiogroup">' + opts.map(([v, l]) => '<button role="radio" aria-checked="' + (S.settings.names === v) + '" class="' + (S.settings.names === v ? 'on' : '') + '" data-act="set-name" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
       '<p class="hint" style="margin-top:10px">Used in recipes and the shopping list. Preview: <span style="color:var(--ink)">' + esc(n.p) + '</span>' + (n.s ? ' ' + esc(n.s) : '') + '</p>' +
+      '<div class="eyebrow" style="margin:22px 0 8px">App language</div><div class="seg" role="radiogroup">' + [['en', 'English'], ['ko', '한국어']].map(([v, l]) => '<button role="radio" aria-checked="' + (window.__lang() === v) + '" class="' + (window.__lang() === v ? 'on' : '') + '" data-act="set-lang" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
       (S.user ? '<div class="eyebrow" style="margin:22px 0 4px">Account</div><div class="acct"><span>' + esc(S.user.email || 'Signed in') + '</span><button class="txtbtn" data-act="sign-out">Sign out</button></div>' : '') +
       '<div class="acts"><button class="cta" data-act="menu-close">Done</button></div></div>';
   }
@@ -1789,6 +1886,7 @@ document.addEventListener('click', (ev) => {
     case 'cook-close': try { S.lock && S.lock.release(); } catch (e) {} S.lock = null; closeOverlay(() => { S.cook = null; }); break;
     case 'menu': S.menu = 'main'; renderOverlays(); break;
     case 'settings': S.menu = 'settings'; renderOverlays(); break;
+    case 'set-lang': if (t.dataset.v !== window.__lang()) window.__setLang(t.dataset.v, true); break;
     case 'set-name': {
       S.settings = Object.assign({}, S.settings, { names: t.dataset.v });
       lsSet('settings2', JSON.stringify(S.settings));
