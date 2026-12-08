@@ -609,15 +609,20 @@ select.inp{appearance:none;-webkit-appearance:none}
 
 /* first-time setup after signing in */
 .setup{min-height:100%;display:flex;flex-direction:column;padding-top:calc(72px + env(safe-area-inset-top)) !important;padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important}
-.setup .su-sub{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}.setup .su-sub span{display:block;margin-top:4px}
-.setup .su-lbl{margin:34px 0 0;font-size:13px;color:var(--sub)}
-.setup .su-opts{margin-top:10px;border-top:1px solid var(--line)}
-.setup .su-opts button{width:100%;min-height:62px;display:flex;align-items:center;gap:12px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:18px;letter-spacing:-0.02em;text-align:left;cursor:pointer}
-.setup .su-opts b{font-weight:500;flex:1}
-.setup .su-opts em{font-style:normal;font-size:14px;color:var(--sub)}
-.setup .su-opts i{flex-shrink:0;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9C2B8;transition:box-shadow .2s ease}
-.setup .su-opts button.on i{box-shadow:inset 0 0 0 7px var(--ink)}
-.setup .su-go{margin-top:auto;width:100%}
+.setup .su-sub{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}
+.setup .su-lbl{display:flex;justify-content:space-between;margin:40px 0 14px;font-size:13px;color:var(--sub)}
+.setup .su-lbl2{margin-top:36px;margin-bottom:0}
+.setup .su-desc{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--sub)}
+.setup .su-sel{position:relative;display:flex;align-items:center;justify-content:space-between;height:60px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}
+.setup .su-val{font-size:18px;font-weight:500;letter-spacing:-0.02em}
+.setup .su-chev{flex-shrink:0}
+.setup .su-sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.setup .su-prev{margin-top:14px;padding:12px 14px 14px;border-radius:12px;background:var(--field)}
+.setup .su-prev-l{font-size:12px;color:var(--sub)}
+.setup .su-prev-r{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.setup .su-prev-r .su-cb{flex-shrink:0;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #C9C2B8;margin-right:2px}
+.setup .su-prev-r b{font-weight:500}.setup .su-prev-r em{font-style:normal;color:var(--sub)}.setup .su-prev-r span{margin-left:auto;color:var(--sub)}
+.setup .su-note{margin:0 0 14px;text-align:center;font-size:13px;color:var(--sub)}
 .setup .su-gap{flex:1;min-height:32px}
 .kr{letter-spacing:-0.005em}
 .hl .kr,.cname .kr,.hl.md .kr,h1 .kr,h2 .kr,.cd-h .kr{letter-spacing:-0.025em}
@@ -1897,8 +1902,6 @@ document.addEventListener('click', (ev) => {
     case 'cook-close': try { S.lock && S.lock.release(); } catch (e) {} S.lock = null; closeOverlay(() => { S.cook = null; }); break;
     case 'menu': S.menu = 'main'; renderOverlays(); break;
     case 'settings': S.menu = 'settings'; renderOverlays(); break;
-    case 'setup-lang': S.setup.lang = t.dataset.v; render(); break;
-    case 'setup-name': S.setup.names = t.dataset.v; render(); break;
     case 'setup-done': {
       const was = window.__lang();
       lsSet('setup', '1');
@@ -2043,6 +2046,8 @@ document.addEventListener('input', (ev) => {
 });
 document.addEventListener('change', async (ev) => {
   const t = ev.target;
+  if (t.dataset && t.dataset.change === 'setup-lang' && S.setup) { S.setup.lang = t.value; render(); return; }
+  if (t.dataset && t.dataset.change === 'setup-extra' && S.setup) { S.setup.names = t.value === 'none' ? 'ko' : 'both'; render(); return; }
   if (t.dataset && t.dataset.addchk !== undefined && S.addSheet) {
     const ix = +t.dataset.addchk; if (t.checked) S.addSheet.sel.add(ix); else S.addSheet.sel.delete(ix);
     const row = t.closest('.check'); if (row) row.classList.toggle('off', !t.checked);
@@ -2353,17 +2358,25 @@ function makeSample(client) {
 }
 
 /* ---------- sign in ---------- */
-/* first-time setup, right after signing in: app language and how ingredient names show */
+/* first-time setup, right after signing in: app language (dropdown) and an optional second language for ingredients */
 function setupHTML() {
-  const su = S.setup, ko = su.lang === 'ko';
-  const row = (act, v, on, label, hint) => '<button type="button" role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" data-act="' + act + '" data-v="' + v + '"><b>' + label + '</b>' + (hint ? '<em>' + hint + '</em>' : '') + '<i></i></button>';
-  const names = [['both', '한국어 + DE', '두부 Tofu'], ['ko', '한국어', '두부'], ['de', 'Deutsch', 'Tofu']];
+  const su = S.setup, ko = su.lang === 'ko', extra = su.names === 'ko' ? 'none' : 'de';
+  const CHEV = '<svg class="su-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+  const sel = (id, act, val, opts) => '<label class="su-sel"><span class="su-val">' + opts.find((o) => o[0] === val)[1] + '</span>' + CHEV +
+    '<select id="' + id + '" data-change="' + act + '">' + opts.map(([v, l]) => '<option value="' + v + '"' + (v === val ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label>';
+  const prim = ko ? '가지' : 'Eggplant';
   return '<div class="page setup">' +
-    '<h1 class="hl">set up<br>your book</h1>' +
-    '<p class="su-sub">' + (ko ? '두 가지만 정하면 시작할 수 있어요. 설정에서 언제든 바꿀 수 있어요.' : 'Two quick choices and you’re ready. You can change both any time in Settings.') + '</p>' +
-    '<div class="su-lbl">' + (ko ? '앱 언어' : 'App language') + '</div><div class="su-opts" role="radiogroup">' + row('setup-lang', 'en', !ko, 'English') + row('setup-lang', 'ko', ko, '한국어') + '</div>' +
-    '<div class="su-lbl">' + (ko ? '재료 이름 표시' : 'Ingredient names') + '</div><div class="su-opts" role="radiogroup">' + names.map(([v, l, h]) => row('setup-name', v, su.names === v, l, h)).join('') + '</div>' +
-    '<div class="su-gap"></div><button type="button" class="cta su-go" data-act="setup-done">' + (ko ? '시작하기' : 'Get started') + '</button></div>';
+    '<h1 class="hl">choose your<br>languages</h1>' +
+    '<p class="su-sub">' + (ko ? '장보기부터 요리까지,<br>나에게 편한 언어로 시작해요.' : 'From grocery shopping to cooking,<br>make it work in your language.') + '</p>' +
+    '<div class="su-lbl"><span>' + (ko ? '앱 언어' : 'App language') + '</span></div>' +
+    sel('su-lang', 'setup-lang', su.lang, [['en', 'English'], ['ko', '한국어']]) +
+    '<div class="su-lbl su-lbl2"><span>' + (ko ? '식재료 추가 언어' : 'Second language for ingredients') + '</span><span>' + (ko ? '선택 사항' : 'Optional') + '</span></div>' +
+    '<p class="su-desc">' + (ko ? '현지 마트에서 재료를 쉽게 찾을 수 있도록<br>식재료 이름을 다른 언어로 함께 표시해요.' : 'Shows ingredient names in a second language too,<br>so they’re easy to find at the local shop.') + '</p>' +
+    sel('su-extra', 'setup-extra', extra, [['de', 'Deutsch'], ['none', ko ? '사용 안 함' : 'None']]) +
+    '<div class="su-prev"><div class="su-prev-l">' + (ko ? '표시 예시' : 'Preview') + '</div><div class="su-prev-r"><i class="su-cb"></i><b>' + prim + '</b>' + (extra === 'de' ? '<em>Aubergine</em>' : '') + '<span>' + (ko ? '1개' : '1') + '</span></div></div>' +
+    '<div class="su-gap"></div>' +
+    '<p class="su-note">' + (ko ? '언어는 설정에서 언제든 변경할 수 있어요.' : 'You can change languages any time in Settings.') + '</p>' +
+    '<button type="button" class="cta su-go" data-act="setup-done">' + (ko ? '시작하기' : 'Get started') + '</button></div>';
 }
 function loginHTML() {
   const L = S.login || { step: 'email' };
@@ -2427,7 +2440,7 @@ async function init() {
 function start(user) {
   if (S.user) return;
   S.user = user; S.view = 'home'; S.login = null;
-  if (lsGet('setup') !== '1') { S.view = 'setup'; S.setup = { lang: window.__lang() === 'ko' || (!(() => { try { return localStorage.getItem('loeffel_lang'); } catch (e) { return 1; } })() && /^ko/i.test(navigator.language || '')) ? 'ko' : 'en', names: (S.settings && S.settings.names) || 'both' }; }
+  if (lsGet('setup') !== '1') { S.view = 'setup'; S.setup = { lang: window.__lang() === 'ko' || (!(() => { try { return localStorage.getItem('loeffel_lang'); } catch (e) { return 1; } })() && /^ko/i.test(navigator.language || '')) ? 'ko' : 'en', names: (S.settings && S.settings.names) === 'ko' ? 'ko' : 'both' }; }
   if (location.search.includes('code=') || location.hash.includes('access_token')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   db = makeDb(sb, user.id);
   sample = makeSample(sb); canImages = true;
