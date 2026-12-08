@@ -223,8 +223,11 @@ select.inp{appearance:none;-webkit-appearance:none}
 .cover input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .coverw{position:relative}
 .cover.dflt{background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23D9D0C3'%3E%3Ccircle cx='17' cy='15' r='3.4'/%3E%3Ccircle cx='31' cy='15' r='3.4'/%3E%3Cpath transform='translate(-1.2 0)' d='M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z'/%3E%3C/g%3E%3C/svg%3E") center 54%/auto 42% no-repeat}
-.cv-dflt{position:absolute;left:10px;bottom:10px;z-index:2;background:var(--bg);color:var(--ink);font:inherit;font-size:12px;padding:6px 10px;border:0;cursor:pointer}
-.cover .chg{position:absolute;right:10px;bottom:10px;background:var(--bg);color:var(--ink);font-size:12px;padding:6px 10px;pointer-events:none}
+
+.cover .chg{position:absolute;right:12px;bottom:12px;background:rgba(250,250,250,.94);color:var(--ink);font:inherit;font-size:13px;line-height:1;padding:9px 16px;border:0;border-radius:999px;box-shadow:0 1px 8px rgba(58,42,33,.08);cursor:pointer;transition:transform .22s var(--spring)}
+.cover .chg:active{transform:scale(.95)}
+.menu label{display:flex;align-items:center;gap:12px;color:var(--ink);height:52px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer;position:relative}
+.menu button:disabled{color:var(--sub);opacity:.5}
 .irow{display:flex;align-items:center;gap:10px;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;padding:6px 0}
 .irow .nm{flex:1;min-width:0;font-size:15px}
 .irow .nm small{color:var(--sub);font-size:13px;margin-left:4px}
@@ -666,7 +669,7 @@ select.inp{appearance:none;-webkit-appearance:none}
     "Automatic sorting isn't available in this view.":'이 화면에서는 자동 정리를 쓸 수 없어요.',"Automatic sorting isn't set up yet. Fill the recipe in by hand for now.":'자동 정리가 아직 준비되지 않았어요. 지금은 직접 입력해 주세요.',"Automatic sorting wasn't allowed. You can fill the recipe in by hand.":'자동 정리가 허용되지 않았어요. 직접 입력할 수 있어요.',"You've used today's automatic reads. Try again tomorrow, or fill the recipe in by hand.":'오늘 자동 정리 횟수를 다 썼어요. 내일 다시 시도하거나 직접 입력해 주세요.',
     'Too many requests just now. Wait a minute and try again.':'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.','The connection dropped. Try again.':'연결이 끊겼어요. 다시 시도해 주세요.','Your session ended. Sign out and sign in again.':'로그인이 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요.',
     'Name':'이름','Minutes':'시간(분)','Tags':'태그','+ Add tags':'+ 태그 추가','New tag':'새 태그','Suggestions':'추천','Edit tags':'태그 수정','Tags saved':'태그를 저장했어요',"Tags couldn't be saved":'태그를 저장하지 못했어요','Ingredients — tap to edit':'재료 — 눌러서 수정','Add ingredient':'재료 추가','Edit ingredient':'재료 수정','No ingredients yet.':'아직 재료가 없어요.','Steps — one per line':'조리 순서 — 한 줄에 하나씩',
-    'Add a cover photo':'커버 사진 추가','Use default image':'기본 이미지로','Change photo':'사진 바꾸기','Choose cover photo':'커버 사진 선택','Save recipe':'레시피 저장','Saving…':'저장 중…','Recipe saved':'레시피를 저장했어요','Changes saved':'변경 사항을 저장했어요','Recipe deleted':'레시피를 삭제했어요','Give the recipe a name.':'레시피 이름을 입력해 주세요.','Unnamed':'이름 없음',
+    'Add a cover photo':'커버 사진 추가','Change photo':'사진 바꾸기','Choose cover photo':'커버 사진 선택','Save recipe':'레시피 저장','Saving…':'저장 중…','Recipe saved':'레시피를 저장했어요','Changes saved':'변경 사항을 저장했어요','Recipe deleted':'레시피를 삭제했어요','Give the recipe a name.':'레시피 이름을 입력해 주세요.','Unnamed':'이름 없음',
     "The recipe couldn't be saved. Check your connection and try again.":'레시피를 저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.',"The recipe couldn't be deleted":'레시피를 삭제하지 못했어요',"The photo couldn't be saved":'사진을 저장하지 못했어요',"That photo couldn't be opened.":'사진을 열 수 없어요.','Storage is full. Delete a few recipes and try again.':'저장 공간이 가득 찼어요. 레시피 몇 개를 삭제하고 다시 시도해 주세요.',"Storage isn't available, so the recipe can't be saved.":'저장소를 쓸 수 없어서 레시피를 저장할 수 없어요.',
     'Ingredient':'재료','Amount':'양','Unit':'단위','Price for this amount (€)':'이 양의 가격 (€)','Leave empty to use a saved price':'비워 두면 저장된 가격을 써요','Store':'마트','Note':'메모','e.g. to taste':'예: 기호에 맞게','Optional':'선택','+ Price':'+ 가격','saved price':'저장된 가격','New entry':'새 항목','Edit entry':'항목 수정',
     'Editing list':'목록 편집 중','Nothing added yet':'아직 담은 재료가 없어요','Edit list':'목록 편집','Remove checked':'체크한 항목 빼기','Select all':'전체 선택','Deselect all':'전체 해제','Move to store':'마트 옮기기','Choose store':'마트 선택','Another store':'다른 마트','No store':'마트 없음','No store set':'마트 미지정','e.g. Viktualienmarkt':'예: Viktualienmarkt','Shopping list cleared':'장보기 목록을 비웠어요',"The list couldn't be saved":'목록을 저장하지 못했어요',
@@ -1644,6 +1647,15 @@ function sheetHTML(fresh) {
 function menuHTML(fresh) {
   const cls = 'sheet' + (fresh ? ' in' : '');
   if (S.menu === 'pick') return pickHTML(fresh);
+  if (S.menu === 'cover') {
+    const ko = isKo(), has = !!(S.draft && S.draft.cover);
+    const IMG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>';
+    const DF = '<svg width="20" height="20" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="17" cy="15" r="3.4"/><circle cx="31" cy="15" r="3.4"/><path transform="translate(-1.2 0)" d="M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z"/></svg>';
+    return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + ' cvsheet" role="dialog" aria-label="' + (ko ? '커버 사진' : 'Cover photo') + '"><h2>' + (ko ? '커버 사진' : 'Cover photo') + '</h2><div class="menu">' +
+      '<label>' + IMG + (ko ? '앨범에서 선택' : 'Choose from album') + '<input class="sr" type="file" accept="image/*" data-file="cover"></label>' +
+      '<button data-act="cover-default" style="border-bottom:0"' + (has ? '' : ' disabled') + '>' + DF + (ko ? '기본 이미지로 변경' : 'Use default image') + '</button></div>' +
+      '<button class="cta alt" data-act="menu-close" style="width:100%;margin-top:14px">' + (ko ? '취소' : 'Cancel') + '</button></div>';
+  }
   if (S.menu === 'settings') {
     const ko = isKo();
     return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + ' settings" role="dialog" aria-label="Settings"><h2>' + (ko ? '설정' : 'Settings') + '</h2>' +
@@ -1749,9 +1761,8 @@ async function thumbBlob(url) {
   return null;
 }
 function coverFieldHTML(d) {
-  return '<div class="coverw"><label class="cover' + (d.cover ? '' : ' dflt') + '">' + (d.cover ? '<img src="' + esc(d.cover) + '" alt="Cover photo"><span class="chg">Change photo</span>' : '<span class="chg">Add a cover photo</span>') +
-    '<input type="file" accept="image/*" data-file="cover" aria-label="Choose cover photo"></label>' +
-    (d.cover ? '<button type="button" class="cv-dflt" data-act="cover-default">Use default image</button>' : '') + '</div>';
+  return '<div class="coverw"><div class="cover' + (d.cover ? '' : ' dflt') + '">' + (d.cover ? '<img src="' + esc(d.cover) + '" alt="Cover photo">' : '') +
+    '<button type="button" class="chg" data-act="cover-sheet">Change photo</button></div></div>';
 }
 let thumbTimer = 0;
 function queueThumb() { clearTimeout(thumbTimer); thumbTimer = setTimeout(autoCover, 500); }
@@ -2059,7 +2070,8 @@ document.addEventListener('click', (ev) => {
     case 'mode': if (S.draft.mode === t.dataset.m) break; S.draft.mode = t.dataset.m; S.draft.err = ''; render(); { const sw = app.querySelector('.seg + *'); if (sw) sw.classList.add('a-swap'); } break;
     case 'extract': extract(); break;
     case 'rm-shot': { const k = +t.dataset.i; const d = S.draft; URL.revokeObjectURL(d.previews[k]); d.files.splice(k, 1); d.previews.splice(k, 1); d.err = ''; render(); break; }
-    case 'cover-default': { ev.preventDefault(); const d = S.draft; if (!d) break; d.cover = null; d.coverAuto = false; d.coverOff = true; const el = app.querySelector('.coverw'); if (el) el.outerHTML = coverFieldHTML(d); break; }
+    case 'cover-sheet': S.menu = 'cover'; renderOverlays(); break;
+    case 'cover-default': { const d = S.draft; if (!d) break; d.cover = null; d.coverAuto = false; d.coverOff = true; const el = app.querySelector('.coverw'); if (el) el.outerHTML = coverFieldHTML(d); closeOverlay(() => { S.menu = null; }); break; }
     case 'manual': S.draft.step = 'review'; S.draft.err = ''; nav('add', 'push'); break;
     case 'add-ing': S.sheet = { idx: -1, item: { ko: '', de: '', qty: null, unit: 'g', price: null, store: '', note: '' } }; renderOverlays(); break;
     case 'edit-ing': S.sheet = { idx: +t.dataset.i, item: Object.assign({}, S.draft.ingredients[+t.dataset.i]) }; renderOverlays(); break;
@@ -2206,8 +2218,9 @@ document.addEventListener('change', async (ev) => {
     S.draft.err = files.length > add.length ? 'Up to 10 screenshots — the extra ones were left out.' : '';
     t.value = ''; render();
   } else if (t.dataset.file === 'cover') {
+    if (S.menu === 'cover') closeOverlay(() => { S.menu = null; });
     try { S.draft.cover = await toCover(files[0]); S.draft.coverAuto = false; S.draft.coverOff = false; } catch (e) { S.draft.err = 'That photo couldn\'t be opened.'; }
-    render();
+    { const el = app.querySelector('.coverw'); if (el && !S.draft.err) el.outerHTML = coverFieldHTML(S.draft); else render(); }
   }
 });
 
