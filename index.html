@@ -425,6 +425,10 @@ select.inp{appearance:none;-webkit-appearance:none}
 .nav .pill{position:relative;display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid #E6E6E6;box-shadow:0 8px 28px rgba(0,0,0,.08)}
 .nav-add{width:58px;height:58px;flex:none;border-radius:50%;border:0;background:#3A2A21;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.12);cursor:pointer;transition:transform .22s var(--spring)}
 .nav-add:active{transform:scale(.93)}
+.morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
+.morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
+.morph-ic svg{display:block}
+
 .nav.off{opacity:0;pointer-events:none;transform:translate(-50%,18px)}
 .nav .it{position:relative;z-index:1;display:flex;align-items:center;height:50px;padding:0 17px;border:0;border-radius:999px;background:none;color:#787878;font:inherit;overflow:hidden;cursor:pointer;transition:color .25s}
 .nav .it[aria-selected="true"]{color:#222}
@@ -1135,6 +1139,87 @@ function toast(msg, opt) {
 }
 function hideToast() { if (toastEl) toastEl.classList.remove('show'); }
 function nav(view, anim) { if (view !== 'shop') S.shopEdit = null; S.view = view; S.anim = anim || 'fade'; window.scrollTo(0, 0); render(); }
+
+
+/* + button → new recipe: the button grows into the page (ink → paper), its + spins into the close ×, content settles in */
+const MORPH_EASE = 'cubic-bezier(.66,0,.2,1)';
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function morphIcon(x, y) {
+  const ic = document.createElement('div');
+  ic.className = 'morph-ic';
+  ic.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  ic.style.left = (x - 13) + 'px'; ic.style.top = (y - 13) + 'px';
+  document.body.appendChild(ic); return ic;
+}
+function closeTarget() { const sv = app.querySelector('.topbar .iconbtn svg'); const r = sv && sv.getBoundingClientRect(); const pg = app.querySelector('.page'); const pl = pg ? parseFloat(getComputedStyle(pg).paddingLeft) || 22 : 22; return { x: (pg ? pg.getBoundingClientRect().left : 0) + pl + 10, y: r && r.height ? r.top + r.height / 2 : 46 }; }
+function openAddMorph(btn) {
+  const from = S.view;
+  if (!btn || reduceMotion()) { S.draft = newDraft(); S.draft.from = from; nav('add', 'push'); return; }
+  const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, r0 = r.width / 2;
+  const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 8;
+  const ov = document.createElement('div'); ov.className = 'morph-ov'; document.body.appendChild(ov);
+  const ic = morphIcon(cx, cy), t = closeTarget();
+  btn.style.visibility = 'hidden';
+  const D = 560;
+  ov.animate([
+    { clipPath: 'circle(' + r0 + 'px at ' + cx + 'px ' + cy + 'px)', backgroundColor: '#3A2A21' },
+    { clipPath: 'circle(' + (r0 * 1.5) + 'px at ' + cx + 'px ' + cy + 'px)', backgroundColor: '#3A2A21', offset: .16 },
+    { backgroundColor: '#FAFAFA', offset: .62 },
+    { clipPath: 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)', backgroundColor: '#FAFAFA' }
+  ], { duration: D, easing: MORPH_EASE, fill: 'forwards' });
+  const dx = t.x - cx, dy = t.y - cy;
+  ic.animate([
+    { transform: 'translate(0,0) rotate(0deg) scale(1)', color: '#FFFFFF' },
+    { transform: 'translate(' + dx * .18 + 'px,' + (dy * .12 + 6) + 'px) rotate(30deg) scale(1.08)', color: '#FFFFFF', offset: .2 },
+    { color: '#3A2A21', offset: .6 },
+    { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(225deg) scale(.86)', color: '#3A2A21' }
+  ], { duration: D + 80, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' });
+  setTimeout(() => {
+    S.draft = newDraft(); S.draft.from = from; S.view = 'add'; S.anim = null; window.scrollTo(0, 0); render();
+    btn.style.visibility = '';
+    const page = app.querySelector(':scope > .page');
+    const close = app.querySelector('[data-act="cancel-add"] svg'); if (close) close.style.opacity = '0';
+    if (page) [...page.children].forEach((el, k) => { if (k === 0) { [...el.children].forEach((c, j) => { if (j > 0) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'backwards' }); }); return; }
+      el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 30 + k * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+    app.querySelectorAll('.hl .ic').forEach((el) => el.classList.add('ic-in'));
+    const bar = app.querySelector(':scope > .bar'); if (bar) bar.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    setTimeout(() => { if (close) close.style.opacity = ''; ic.remove(); ov.remove(); }, 120);
+  }, D);
+}
+function closeAddMorph() {
+  const d = S.draft, back = d && d.from === 'shop' ? 'shop' : 'home';
+  const page = app.querySelector(':scope > .page'), bar = app.querySelector(':scope > .bar');
+  const closeSvg = app.querySelector('[data-act="cancel-add"] svg');
+  if (reduceMotion() || !page) { S.draft = null; nav(back, 'pop'); return; }
+  const t = closeTarget();
+  const cr = closeSvg ? closeSvg.getBoundingClientRect() : null;
+  const sx = cr ? cr.left + cr.width / 2 : t.x, sy = cr ? cr.top + cr.height / 2 : t.y;
+  page.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(10px)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+  if (bar) bar.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+  setTimeout(() => {
+    const ov = document.createElement('div'); ov.className = 'morph-ov'; document.body.appendChild(ov);
+    const ic = morphIcon(sx, sy); ic.style.transform = 'rotate(225deg) scale(.86)'; ic.style.color = '#3A2A21';
+    S.draft = null; S.view = back; S.anim = null; window.scrollTo(0, 0); render();
+    const btn = document.querySelector('.nav-add'); const nv = document.querySelector('.nav');
+    if (nv) { nv.style.transition = 'none'; nv.classList.remove('off'); void nv.offsetWidth; nv.style.transition = ''; }
+    const r = btn ? btn.getBoundingClientRect() : { left: innerWidth - 80, top: innerHeight - 80, width: 58 };
+    const cx = r.left + r.width / 2, cy = r.top + r.width / 2, r0 = r.width / 2;
+    const R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 8;
+    if (btn) btn.style.visibility = 'hidden';
+    const D = 500;
+    ov.animate([
+      { clipPath: 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)', backgroundColor: '#FAFAFA' },
+      { backgroundColor: '#FAFAFA', offset: .45 },
+      { clipPath: 'circle(' + r0 + 'px at ' + cx + 'px ' + cy + 'px)', backgroundColor: '#3A2A21' }
+    ], { duration: D, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+    ic.animate([
+      { transform: 'translate(0,0) rotate(225deg) scale(.86)', color: '#3A2A21' },
+      { color: '#3A2A21', offset: .4 },
+      { transform: 'translate(' + (cx - sx) + 'px,' + (cy - sy) + 'px) rotate(0deg) scale(1)', color: '#FFFFFF' }
+    ], { duration: D, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+    setTimeout(() => { if (btn) { btn.style.visibility = ''; btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' }); } ic.remove(); ov.remove(); }, D);
+  }, 170);
+}
 
 const chains = {};
 function writeDoc(path, data) {
@@ -1977,7 +2062,7 @@ document.addEventListener('click', (ev) => {
     case 'go-shop': nav('shop', S.view === 'home' ? 'fade' : 'push'); break;
     case 'layout': if (S.layout === t.dataset.l) break; S.layout = t.dataset.l; lsSet('layout', S.layout); app.querySelectorAll('[data-act=layout]').forEach((b) => b.classList.toggle('dim', b.dataset.l !== S.layout)); S.stagger = true; renderResults(); break;
     case 'tag': if (S.tag === t.dataset.tag) break; S.tag = t.dataset.tag; S.swap = true; soft(); break;
-    case 'new': S.draft = newDraft(); nav('add', 'push'); break;
+    case 'new': if (t.classList.contains('nav-add')) { openAddMorph(t); break; } S.draft = newDraft(); nav('add', 'push'); break;
     case 'open': S.detail = t.dataset.id; S.servings = null; nav('detail', 'push'); break;
     case 'srv': { const r = currentRecipe(); if (!r) break; const prev = S.servings || r.servings; const nx = Math.min(50, Math.max(1, prev + (+t.dataset.d))); if (nx === prev) break; S.servings = nx; updateDetail(+t.dataset.d); break; }
     case 'tolist': { const r = currentRecipe(); if (!r) break; S.addSheet = { sel: new Set((r.ingredients || []).map((_, k) => k)) }; renderOverlays(); break; }
@@ -2067,7 +2152,7 @@ document.addEventListener('click', (ev) => {
       Object.assign(d, { id: r.id, createdAt: r.createdAt || null, step: 'review', url: r.url || '', coverOff: !!r.coverOff, name: r.name || '', servings: String(r.servings || 2), timeMin: r.timeMin ? String(r.timeMin) : '', tags: (r.tags || []).join(', '), ingredients: JSON.parse(JSON.stringify(r.ingredients || [])), steps: (r.steps || []).map(stepPlain).join('\n'), stepTokens: r.stepsTok ? (r.steps || []).slice() : null, stepsDirty: false, cover: r.cover || null });
       S.draft = d; nav('add', 'push'); break;
     }
-    case 'cancel-add': { const back = S.draft && S.draft.id ? 'detail' : 'home'; S.draft = null; nav(back, 'pop'); break; }
+    case 'cancel-add': { if (S.draft && !S.draft.id && S.draft.from) { closeAddMorph(); break; } const back = S.draft && S.draft.id ? 'detail' : 'home'; S.draft = null; nav(back, 'pop'); break; }
     case 'mode': if (S.draft.mode === t.dataset.m) break; S.draft.mode = t.dataset.m; S.draft.err = ''; render(); { const sw = app.querySelector('.seg + *'); if (sw) sw.classList.add('a-swap'); } break;
     case 'extract': extract(); break;
     case 'rm-shot': { const k = +t.dataset.i; const d = S.draft; URL.revokeObjectURL(d.previews[k]); d.files.splice(k, 1); d.previews.splice(k, 1); d.err = ''; render(); break; }
