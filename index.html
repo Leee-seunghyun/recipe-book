@@ -666,7 +666,7 @@ select.inp{appearance:none;-webkit-appearance:none}
     [/^No recipe could be read from this\. Include a screenshot that shows the ingredients, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 재료가 보이는 스크린샷을 넣거나 직접 입력해 주세요.$1'], [/^No recipe could be read from this\. Add more of the caption, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 캡션을 더 붙여 넣거나 직접 입력해 주세요.$1'],
     [/^Google sign-in didn't finish: (.*)$/, 'Google 로그인이 끝나지 않았어요: $1']
   ];
-  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,script,style,textarea,input';
+  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,.setup,script,style,textarea,input';
   var lang = null; try { lang = localStorage.getItem('loeffel_lang'); } catch (e) {}
   var tr = function (s) {
     var t = s.trim(); if (!t) return null;
