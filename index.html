@@ -1737,7 +1737,7 @@ function buildPrompt(d, nShots) {
     '',
     'Rules:',
     '- The source may be in Korean, German or English.',
-    '- "name": the dish name in English letters. Romanize Korean dish names (for example "Kimchi Jjigae", "Dubu Jorim").',
+    (isKo() ? '- "name": the dish name in Korean (Hangul), as Korean recipes would write it (for example "김치찌개", "두부조림", "크림 파스타"). Translate non-Korean dish names into natural Korean.' : '- "name": the dish name in English letters. Romanize Korean dish names (for example "Kimchi Jjigae", "Dubu Jorim").'),
     '- "servings": integer number of servings the recipe makes. If not stated, estimate from the quantities; default 2.',
     '- "timeMin": total minutes as an integer, or null if unknown.',
     '- "tags": 1 to 3 short English tags such as Korean, Japanese, Italian, Soup, Noodles, Rice, Side dish, Quick, Vegetarian, Dessert.',
