@@ -1174,15 +1174,17 @@ function openAddMorph(btn) {
   const ov = document.createElement('div'); ov.className = 'morph-ov'; document.body.appendChild(ov);
   const ic = morphIcon(cx, cy);
   btn.style.visibility = 'hidden';
-  const D = 540;
+  const D = 720;
   ov.animate([
     { clipPath: 'circle(' + r0 + 'px at ' + cx + 'px ' + cy + 'px)' },
     { clipPath: 'circle(' + (r0 * 1.4) + 'px at ' + cx + 'px ' + cy + 'px)', offset: .16 },
     { clipPath: 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)' }
   ], { duration: D, easing: MORPH_EASE, fill: 'forwards' });
-  ic.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.7)' }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
+  ic.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.7)' }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
   setTimeout(() => {
+    const nv = document.querySelector('.nav'); if (nv) nv.style.transition = 'none';
     S.draft = newDraft(); S.draft.from = from; S.view = 'add'; S.anim = null; window.scrollTo(0, 0); render();
+    if (nv) { nv.classList.add('off'); void nv.offsetWidth; requestAnimationFrame(() => { nv.style.transition = ''; }); }
     btn.style.visibility = '';
     const page = app.querySelector(':scope > .page');
     if (page) [...page.children].forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: k * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
