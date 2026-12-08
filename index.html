@@ -1167,7 +1167,7 @@ function render() {
   if (S.view === 'login') app.innerHTML = loginHTML();
   else if (S.view === 'home') app.innerHTML = homeHTML();
   else if (S.view === 'detail') { app.innerHTML = detailHTML(); const r = currentRecipe(); detailSig = r ? JSON.stringify(r) : ''; }
-  else if (S.view === 'add') app.innerHTML = addHTML();
+  else if (S.view === 'add') { app.innerHTML = addHTML(); if (S.draft && S.draft.url) queueThumb(); }
   else if (S.view === 'shop') app.innerHTML = shopHTML();
   else if (S.view === 'setup') app.innerHTML = setupHTML();
   if (window.__splash && (S.view === 'login' || S.view === 'setup' || S.loaded)) window.__splash();
@@ -1730,6 +1730,36 @@ async function drawScaled(file, max) {
 async function toCover(file) { const c = await drawScaled(file, 720); let q = 0.72, d = c.toDataURL('image/jpeg', q); while (d.length > 180000 && q > 0.35) { q -= 0.12; d = c.toDataURL('image/jpeg', q); } return d; }
 async function toBlob(file) { const c = await drawScaled(file, 1280); return new Promise((res) => c.toBlob((b) => res(b || file), 'image/jpeg', 0.85)); }
 
+/* cover from the video link: YouTube thumbnails, TikTok via oEmbed (Instagram doesn't allow it) */
+function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; }
+async function thumbBlob(url) {
+  const id = ytId(url);
+  const get = async (u) => { const r = await fetch(u); if (!r.ok) throw 0; const b = await r.blob(); if (!/^image\//.test(b.type) || b.size < 3000) throw 0; return b; };
+  if (id) {
+    for (const k of ['maxresdefault', 'sddefault', 'hqdefault']) { try { return await get('https://i.ytimg.com/vi/' + id + '/' + k + '.jpg'); } catch (e) {} }
+    return null;
+  }
+  if (/tiktok\.com/i.test(url)) {
+    try { const j = await fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(url)).then((r) => r.json()); if (j && j.thumbnail_url) return await get(j.thumbnail_url); } catch (e) {}
+  }
+  return null;
+}
+let thumbTimer = 0;
+function queueThumb() { clearTimeout(thumbTimer); thumbTimer = setTimeout(autoCover, 500); }
+async function autoCover() {
+  const d = S.draft; if (!d) return;
+  const url = safeUrl(d.url);
+  if (!url || (d.cover && !d.coverAuto) || d.thumbFor === url) return;
+  d.thumbFor = url;
+  try {
+    const b = await thumbBlob(url);
+    if (!b || S.draft !== d || safeUrl(d.url) !== url || (d.cover && !d.coverAuto)) return;
+    d.cover = await toCover(b); d.coverAuto = true;
+    const el = app.querySelector('label.cover');
+    if (el) el.outerHTML = '<label class="cover"><img src="' + esc(d.cover) + '" alt="Cover photo"><span class="chg">Change photo</span><input type="file" accept="image/*" data-file="cover" aria-label="Choose cover photo"></label>';
+  } catch (e) {}
+}
+
 /* ---------- AI extraction ---------- */
 function buildPrompt(d, nShots) {
   return [
@@ -1802,7 +1832,7 @@ async function extract() {
       out = await sample.json(buildPrompt(d, 0), { modelTier: 'default' });
     }
     applyExtraction(out);
-    if (useShots && !d.cover) { try { d.cover = await toCover(d.files[0]); } catch (e) {} }
+    if (useShots && (!d.cover || d.coverAuto) && !ytId(d.url)) { try { d.cover = await toCover(d.files[0]); } catch (e) {} }
     d.step = 'review'; S.anim = 'push'; S.staggerIng = true; window.scrollTo(0, 0);
   } catch (e) {
     const code = e && e.code;
@@ -2120,6 +2150,7 @@ document.addEventListener('input', (ev) => {
     S.draft[t.dataset.f] = t.value;
     if (t.dataset.f === 'servings') { const c = document.getElementById('drcost'); if (c) c.textContent = draftCost(); }
     if (t.dataset.f === 'steps') S.draft.stepsDirty = true;
+    if (t.dataset.f === 'url') queueThumb();
   }
 });
 document.addEventListener('change', async (ev) => {
@@ -2166,7 +2197,7 @@ document.addEventListener('change', async (ev) => {
     S.draft.err = files.length > add.length ? 'Up to 10 screenshots — the extra ones were left out.' : '';
     t.value = ''; render();
   } else if (t.dataset.file === 'cover') {
-    try { S.draft.cover = await toCover(files[0]); } catch (e) { S.draft.err = 'That photo couldn\'t be opened.'; }
+    try { S.draft.cover = await toCover(files[0]); S.draft.coverAuto = false; } catch (e) { S.draft.err = 'That photo couldn\'t be opened.'; }
     render();
   }
 });
