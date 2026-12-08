@@ -128,6 +128,7 @@ a{color:inherit}
 .tm{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);white-space:nowrap;flex-shrink:0;padding-top:3px}
 .ph{background:#E6E6E4;display:block;width:100%}
 img.ph{object-fit:cover}
+.ph.dflt{background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%23D9D0C3'%3E%3Ccircle cx='17' cy='15' r='3.4'/%3E%3Ccircle cx='31' cy='15' r='3.4'/%3E%3Cpath transform='translate(-1.2 0)' d='M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z'/%3E%3C/g%3E%3C/svg%3E") center 54%/auto 42% no-repeat}
 .cname{font-size:16px;line-height:1.2;font-weight:500;letter-spacing:-0.05em;word-break:keep-all;overflow-wrap:anywhere}
 .csub{font-size:12px;color:var(--sub)}
 .list{margin-top:6px}
@@ -1349,7 +1350,7 @@ function filtered() {
 function costLine(r) { const c = cost(r); return c.has ? money(c.per) : ''; }
 function thumbHTML(r, h) {
   if (r.cover) return '<img class="ph" src="' + esc(r.cover) + '" alt="" style="height:' + h + 'px">';
-  return '<div class="ph" style="height:' + h + 'px;background:' + tone(r.name) + '"></div>';
+  return '<div class="ph dflt" style="height:' + h + 'px"></div>';
 }
 function renderResults() {
   const el = document.getElementById('results'); if (!el) return;
@@ -1373,7 +1374,7 @@ function renderResults() {
       const meta = '<span class="no">' + String(ix + 1).padStart(2, '0') + '</span>';
       const c = costLine(r);
       return '<button class="row' + st(ix) + '" data-act="open" data-id="' + esc(r.id) + '">' +
-        '<div class="ph" style="background:' + tone(r.name) + '">' + (r.cover ? '<img src="' + esc(r.cover) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' : '') + '</div>' +
+        '<div class="ph' + (r.cover ? '' : ' dflt') + '">' + (r.cover ? '<img src="' + esc(r.cover) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' : '') + '</div>' +
         '<div class="t"><div class="trow"><div class="n">' + esc(r.name) + '</div>' + timeHTML(r) + '</div>' +
         (c ? '<div class="csub">' + c + ' / serving</div>' : '') + ((r.tags || []).length ? '<div class="mtags">' + r.tags.slice(0, 4).map((t) => '<span>' + esc(t) + '</span>').join('') + '</div>' : '') + '</div></button>';
     }).join('') + '</div>';
@@ -1381,7 +1382,7 @@ function renderResults() {
   }
   const card = (r, i) => {
     const sub = costLine(r);
-    const thumb = r.cover ? '<img class="ph" src="' + esc(r.cover) + '" alt="">' : '<div class="ph" style="background:' + tone(r.name) + '"></div>';
+    const thumb = r.cover ? '<img class="ph" src="' + esc(r.cover) + '" alt="">' : '<div class="ph dflt"></div>';
     return '<button class="card' + st(i) + '" data-act="open" data-id="' + esc(r.id) + '"><div class="thumbw">' + thumb + '</div><div class="trow"><div class="cname">' + esc(r.name) + '</div>' + timeHTML(r) + '</div>' + (sub ? '<div class="csub">' + esc(sub) + '</div>' : '') + ((r.tags || []).length ? '<div class="mtags" style="margin-top:-2px">' + r.tags.slice(0, 3).map((t) => '<span>' + esc(t) + '</span>').join('') + '</div>' : '') + '</button>';
   };
   el.innerHTML = '<div class="ugrid' + (swp && !stg ? ' a-swap' : '') + '">' + list.map(card).join('') + '</div>';
@@ -1425,7 +1426,7 @@ function detailHTML() {
       '<button class="back more" data-act="menu" aria-label="More options">' + I.more + '</button>' +
     '</div></div>' +
     '<div class="hero">' +
-      (r.cover ? '<img class="ph" src="' + esc(r.cover) + '" alt="">' : '<div class="ph" style="background:' + tone(r.name) + '"></div>') +
+      (r.cover ? '<img class="ph" src="' + esc(r.cover) + '" alt="">' : '<div class="ph dflt"></div>') +
       (url ? '<a class="watch" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + I.play + ' Watch on ' + esc(src.name) + '</a>' : '') +
     '</div>' +
     '<div class="page" style="padding-top:20px">' +
@@ -1832,7 +1833,6 @@ async function extract() {
       out = await sample.json(buildPrompt(d, 0), { modelTier: 'default' });
     }
     applyExtraction(out);
-    if (useShots && (!d.cover || d.coverAuto) && !ytId(d.url)) { try { d.cover = await toCover(d.files[0]); } catch (e) {} }
     d.step = 'review'; S.anim = 'push'; S.staggerIng = true; window.scrollTo(0, 0);
   } catch (e) {
     const code = e && e.code;
