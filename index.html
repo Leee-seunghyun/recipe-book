@@ -610,22 +610,35 @@ select.inp{appearance:none;-webkit-appearance:none}
 /* first-time setup after signing in */
 .setup{min-height:100%;display:flex;flex-direction:column;padding-top:calc(72px + env(safe-area-inset-top)) !important;padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important}
 .setup .su-sub{margin:16px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}
-.setup .su-lbl{display:flex;justify-content:space-between;margin:40px 0 14px;font-size:13px;color:var(--sub)}
-.setup .su-lbl2{margin-top:36px;margin-bottom:0}
-.setup .su-desc{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--sub)}
-.setup .su-sel{position:relative;display:flex;align-items:center;justify-content:space-between;height:60px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer}
-.setup .su-val{font-size:18px;font-weight:500;letter-spacing:-0.02em}
-.setup .su-chev{flex-shrink:0}
-.setup .su-sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
-.setup .su-prev{margin-top:14px;padding:12px 14px 14px;border-radius:12px;background:var(--field)}
-.setup .su-prev-l{font-size:12px;color:var(--sub)}
-.setup .su-prev-r{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
-.setup .su-prev-r .su-cb{flex-shrink:0;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #C9C2B8;margin-right:2px}
-.setup .su-prev-r b{font-weight:500}.setup .su-prev-r em{font-style:normal;color:var(--sub)}.setup .su-prev-r span{margin-left:auto;color:var(--sub)}
+:is(.setup,.sheet) .su-lbl{display:flex;justify-content:space-between;margin:40px 0 14px;font-size:13px;color:var(--sub)}
+:is(.setup,.sheet) .su-lbl2{margin-top:36px;margin-bottom:0}
+:is(.setup,.sheet) .su-desc{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--sub)}
+:is(.setup,.sheet) .su-sel{position:relative;width:100%;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+:is(.setup,.sheet) .su-val{font-size:18px;font-weight:500;letter-spacing:-0.02em}
+:is(.setup,.sheet) .su-chev{flex-shrink:0}
+:is(.setup,.sheet) .su-prev{margin-top:14px;padding:12px 14px 14px;border-radius:12px;background:var(--field)}
+:is(.setup,.sheet) .su-prev-l{font-size:12px;color:var(--sub)}
+:is(.setup,.sheet) .su-prev-r{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+:is(.setup,.sheet) .su-prev-r .su-cb{flex-shrink:0;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #C9C2B8;margin-right:2px}
+:is(.setup,.sheet) .su-prev-r b{font-weight:500}:is(.setup,.sheet) .su-prev-r em{font-style:normal;color:var(--sub)}:is(.setup,.sheet) .su-prev-r span{margin-left:auto;color:var(--sub)}
 .setup .su-note{margin:0 0 14px;text-align:center;font-size:13px;color:var(--sub)}
 .setup .su-gap{flex:1;min-height:32px}
 .kr{letter-spacing:-0.005em}
 .hl .kr,.cname .kr,.hl.md .kr,h1 .kr,h2 .kr,.cd-h .kr{letter-spacing:-0.025em}
+
+.sheet.settings .su-lbl:first-of-type{margin-top:4px}
+.sheet .su-lbl{margin-top:26px}.sheet .su-lbl2{margin-top:26px}
+.sheet.pick h2{margin-bottom:14px}
+.pk-search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;background:var(--field);color:var(--sub);margin-bottom:4px}
+.pk-search input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.pk-search input::placeholder{color:var(--sub)}
+.pk-list{max-height:52vh;overflow-y:auto;border-top:1px solid var(--line)}
+.sheet.pick .pk-search+.pk-list{border-top:0}
+.pk-row{width:100%;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:17px;text-align:left;cursor:pointer}
+.pk-row small{margin-left:8px;font-size:12px;color:var(--sub)}
+.pk-row.soon{color:#ABABAB;cursor:default}
+.pk-r{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#C9C2B8;transition:background-color .2s,box-shadow .2s}
+.pk-r.on{background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 5.5px var(--bg),inset 0 0 0 11px var(--ink)}
 </style>
 </head>
 <body>
@@ -666,7 +679,7 @@ select.inp{appearance:none;-webkit-appearance:none}
     [/^No recipe could be read from this\. Include a screenshot that shows the ingredients, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 재료가 보이는 스크린샷을 넣거나 직접 입력해 주세요.$1'], [/^No recipe could be read from this\. Add more of the caption, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 캡션을 더 붙여 넣거나 직접 입력해 주세요.$1'],
     [/^Google sign-in didn't finish: (.*)$/, 'Google 로그인이 끝나지 않았어요: $1']
   ];
-  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,.setup,script,style,textarea,input';
+  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,.setup,.sheet.pick,.sheet.settings,script,style,textarea,input';
   var lang = null; try { lang = localStorage.getItem('loeffel_lang'); } catch (e) {}
   var tr = function (s) {
     var t = s.trim(); if (!t) return null;
@@ -1578,16 +1591,13 @@ function sheetHTML(fresh) {
 }
 function menuHTML(fresh) {
   const cls = 'sheet' + (fresh ? ' in' : '');
+  if (S.menu === 'pick') return pickHTML(fresh);
   if (S.menu === 'settings') {
-    const opts = [['both', '한국어 + DE'], ['ko', '한국어'], ['de', 'Deutsch']];
-    const n = nameParts({ ko: '두부', de: 'Tofu' });
-    return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog" aria-label="Settings"><h2>Settings</h2>' +
-      '<div class="eyebrow" style="margin-bottom:8px">App language</div><div class="seg" role="radiogroup">' + [['en', 'English'], ['ko', '한국어']].map(([v, l]) => '<button role="radio" aria-checked="' + (window.__lang() === v) + '" class="' + (window.__lang() === v ? 'on' : '') + '" data-act="set-lang" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
-      '<div class="eyebrow" style="margin:22px 0 8px">Ingredient names</div>' +
-      '<div class="seg" role="radiogroup">' + opts.map(([v, l]) => '<button role="radio" aria-checked="' + (S.settings.names === v) + '" class="' + (S.settings.names === v ? 'on' : '') + '" data-act="set-name" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
-      '<p class="hint" style="margin-top:10px">Used in recipes and the shopping list. Preview: <span style="color:var(--ink)">' + esc(n.p) + '</span>' + (n.s ? ' ' + esc(n.s) : '') + '</p>' +
-      (S.user ? '<div class="eyebrow" style="margin:22px 0 4px">Account</div><div class="acct"><span>' + esc(S.user.email || 'Signed in') + '</span><button class="txtbtn" data-act="sign-out">Sign out</button></div>' : '') +
-      '<div class="acts"><button class="cta" data-act="menu-close">Done</button></div></div>';
+    const ko = isKo();
+    return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + ' settings" role="dialog" aria-label="Settings"><h2>' + (ko ? '설정' : 'Settings') + '</h2>' +
+      langRowsHTML(ko, window.__lang(), S.settings.names, 'settings') +
+      (S.user ? '<div class="eyebrow" style="margin:26px 0 4px">' + (ko ? '계정' : 'Account') + '</div><div class="acct"><span>' + esc(S.user.email || 'Signed in') + '</span><button class="txtbtn" data-act="sign-out">' + (ko ? '로그아웃' : 'Sign out') + '</button></div>' : '') +
+      '<div class="acts"><button class="cta" data-act="menu-close">' + (ko ? '완료' : 'Done') + '</button></div></div>';
   }
   if (S.menu === 'confirm-del') return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><h2>Delete this recipe?</h2><p class="hint">It will be removed from your recipe book. This can\'t be undone.</p><div class="acts"><button class="cta alt" data-act="menu-close">Keep</button><button class="cta" data-act="do-del">Delete</button></div></div>';
   if (S.menu === 'confirm-clear') return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><h2>Clear the shopping list?</h2><div class="acts"><button class="cta alt" data-act="menu-close">Cancel</button><button class="cta" data-act="do-clear">Clear</button></div></div>';
@@ -1902,6 +1912,25 @@ document.addEventListener('click', (ev) => {
     case 'cook-close': try { S.lock && S.lock.release(); } catch (e) {} S.lock = null; closeOverlay(() => { S.cook = null; }); break;
     case 'menu': S.menu = 'main'; renderOverlays(); break;
     case 'settings': S.menu = 'settings'; renderOverlays(); break;
+    case 'pick-open': {
+      const kind = t.dataset.kind, src = t.dataset.src;
+      const ko = src === 'setup' ? S.setup.lang === 'ko' : isKo();
+      const names = src === 'setup' ? S.setup.names : S.settings.names;
+      S.pick = { kind, src, ko, val: kind === 'lang' ? (src === 'setup' ? S.setup.lang : window.__lang()) : extraOf(names) };
+      S.menu = 'pick'; renderOverlays(); break;
+    }
+    case 'pick-set': if (t.disabled) break; S.pick.val = t.dataset.v; overlayEl.querySelectorAll('.pk-row').forEach((b) => { const r = b.querySelector('.pk-r'); if (r) r.classList.toggle('on', b.dataset.v === S.pick.val); }); break;
+    case 'pick-cancel': { const back = S.pick && S.pick.src === 'settings'; closeOverlay(() => { S.pick = null; S.menu = back ? 'settings' : null; }); break; }
+    case 'pick-done': {
+      const pk = S.pick;
+      if (pk.src === 'setup') {
+        if (pk.kind === 'lang') S.setup.lang = pk.val; else S.setup.names = pk.val === 'none' ? 'ko' : 'both';
+        closeOverlay(() => { S.pick = null; S.menu = null; render(); }); break;
+      }
+      if (pk.kind === 'lang') { if (pk.val !== window.__lang()) { window.__setLang(pk.val, true); break; } }
+      else { S.settings = Object.assign({}, S.settings, { names: pk.val === 'none' ? 'ko' : 'both' }); lsSet('settings2', JSON.stringify(S.settings)); if (db) writeDoc('meta/settings', S.settings).catch(() => {}); }
+      closeOverlay(() => { S.pick = null; S.menu = 'settings'; soft(); }); break;
+    }
     case 'setup-done': {
       const was = window.__lang();
       lsSet('setup', '1');
@@ -2037,6 +2066,7 @@ document.addEventListener('submit', (ev) => {
 });
 document.addEventListener('input', (ev) => {
   const t = ev.target;
+  if (t.id === 'pk-q') { const q = t.value.trim().toLowerCase(); overlayEl.querySelectorAll('.pk-row').forEach((b) => { b.style.display = !q || (b.dataset.name || '').includes(q) ? '' : 'none'; }); return; }
   if (t.id === 'q') { S.q = t.value; renderResults(); return; }
   if (t.dataset && t.dataset.f && S.draft) {
     S.draft[t.dataset.f] = t.value;
@@ -2046,8 +2076,6 @@ document.addEventListener('input', (ev) => {
 });
 document.addEventListener('change', async (ev) => {
   const t = ev.target;
-  if (t.dataset && t.dataset.change === 'setup-lang' && S.setup) { S.setup.lang = t.value; render(); return; }
-  if (t.dataset && t.dataset.change === 'setup-extra' && S.setup) { S.setup.names = t.value === 'none' ? 'ko' : 'both'; render(); return; }
   if (t.dataset && t.dataset.addchk !== undefined && S.addSheet) {
     const ix = +t.dataset.addchk; if (t.checked) S.addSheet.sel.add(ix); else S.addSheet.sel.delete(ix);
     const row = t.closest('.check'); if (row) row.classList.toggle('off', !t.checked);
@@ -2359,21 +2387,45 @@ function makeSample(client) {
 
 /* ---------- sign in ---------- */
 /* first-time setup, right after signing in: app language (dropdown) and an optional second language for ingredients */
+/* language choices shared by setup and Settings */
+const EXTRA_LANGS = [['none', null], ['de', 'Deutsch'], ['en', 'English', 1], ['fr', 'Français', 1], ['es', 'Español', 1]];
+const isKo = () => window.__lang() === 'ko';
+const LT = (en, ko) => isKo() ? ko : en;
+const CHEV = '<svg class="su-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+const extraOf = (names) => names === 'ko' ? 'none' : 'de';
+function langRowsHTML(ko, appLang, names, src) {
+  const extra = extraOf(names), prim = ko ? '가지' : 'Eggplant';
+  const extraLabel = extra === 'none' ? (ko ? '추가 언어 없음' : 'No second language') : 'Deutsch';
+  return '<div class="su-lbl"><span>' + (ko ? '앱 언어' : 'App language') + '</span></div>' +
+    '<button type="button" class="su-sel" data-act="pick-open" data-kind="lang" data-src="' + src + '"><span class="su-val">' + (appLang === 'ko' ? '한국어' : 'English') + '</span>' + CHEV + '</button>' +
+    '<div class="su-lbl su-lbl2"><span>' + (ko ? '식재료 추가 언어' : 'Second language for ingredients') + '</span><span>' + (ko ? '선택 사항' : 'Optional') + '</span></div>' +
+    '<p class="su-desc">' + (ko ? '현지 마트에서 재료를 쉽게 찾을 수 있도록<br>식재료 이름을 다른 언어로 함께 표시해요.' : 'Shows ingredient names in a second language too,<br>so they’re easy to find at the local shop.') + '</p>' +
+    '<button type="button" class="su-sel" data-act="pick-open" data-kind="extra" data-src="' + src + '"><span class="su-val">' + extraLabel + '</span>' + CHEV + '</button>' +
+    '<div class="su-prev"><div class="su-prev-l">' + (ko ? '표시 예시' : 'Preview') + '</div><div class="su-prev-r"><i class="su-cb"></i><b>' + prim + '</b>' + (extra === 'de' ? '<em>Aubergine</em>' : '') + '<span>' + (ko ? '1개' : '1') + '</span></div></div>';
+}
+function pickHTML(fresh) {
+  const pk = S.pick, ko = pk.ko;
+  const cls = 'sheet pick' + (fresh ? ' in' : '');
+  const radio = (on) => '<i class="pk-r' + (on ? ' on' : '') + '"></i>';
+  let body = '';
+  if (pk.kind === 'lang') {
+    body = '<h2>' + (ko ? '앱 언어' : 'App language') + '</h2><div class="pk-list">' +
+      [['ko', '한국어'], ['en', 'English']].map(([v, l]) => '<button type="button" class="pk-row" data-act="pick-set" data-v="' + v + '"><span>' + l + '</span>' + radio(pk.val === v) + '</button>').join('') + '</div>';
+  } else {
+    body = '<h2>' + (ko ? '식재료 추가 언어' : 'Second language for ingredients') + '</h2>' +
+      '<label class="pk-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M14.75 14.75L21 21"/></svg><input id="pk-q" type="search" autocomplete="off" placeholder="' + (ko ? '언어 검색' : 'Search languages') + '"></label><div class="pk-list">' +
+      EXTRA_LANGS.map(([v, l, soon]) => { const name = l || (ko ? '추가 언어 없음' : 'No second language');
+        return '<button type="button" class="pk-row' + (soon ? ' soon' : '') + '" data-act="pick-set" data-v="' + v + '" data-name="' + name.toLowerCase() + ' ' + v + '"' + (soon ? ' disabled' : '') + '><span>' + name + (soon ? '<small>' + (ko ? '준비 중' : 'Coming soon') + '</small>' : '') + '</span>' + radio(pk.val === v) + '</button>'; }).join('') + '</div>';
+  }
+  return '<button class="scrim" data-act="pick-cancel" aria-label="Close"></button><div class="' + cls + '" role="dialog">' + body +
+    '<div class="acts"><button class="cta" data-act="pick-done">' + (ko ? '선택 완료' : 'Done') + '</button></div></div>';
+}
 function setupHTML() {
-  const su = S.setup, ko = su.lang === 'ko', extra = su.names === 'ko' ? 'none' : 'de';
-  const CHEV = '<svg class="su-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
-  const sel = (id, act, val, opts) => '<label class="su-sel"><span class="su-val">' + opts.find((o) => o[0] === val)[1] + '</span>' + CHEV +
-    '<select id="' + id + '" data-change="' + act + '">' + opts.map(([v, l]) => '<option value="' + v + '"' + (v === val ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label>';
-  const prim = ko ? '가지' : 'Eggplant';
+  const su = S.setup, ko = su.lang === 'ko';
   return '<div class="page setup">' +
     '<h1 class="hl">choose your<br>languages</h1>' +
     '<p class="su-sub">' + (ko ? '장보기부터 요리까지,<br>나에게 편한 언어로 시작해요.' : 'From grocery shopping to cooking,<br>make it work in your language.') + '</p>' +
-    '<div class="su-lbl"><span>' + (ko ? '앱 언어' : 'App language') + '</span></div>' +
-    sel('su-lang', 'setup-lang', su.lang, [['en', 'English'], ['ko', '한국어']]) +
-    '<div class="su-lbl su-lbl2"><span>' + (ko ? '식재료 추가 언어' : 'Second language for ingredients') + '</span><span>' + (ko ? '선택 사항' : 'Optional') + '</span></div>' +
-    '<p class="su-desc">' + (ko ? '현지 마트에서 재료를 쉽게 찾을 수 있도록<br>식재료 이름을 다른 언어로 함께 표시해요.' : 'Shows ingredient names in a second language too,<br>so they’re easy to find at the local shop.') + '</p>' +
-    sel('su-extra', 'setup-extra', extra, [['de', 'Deutsch'], ['none', ko ? '사용 안 함' : 'None']]) +
-    '<div class="su-prev"><div class="su-prev-l">' + (ko ? '표시 예시' : 'Preview') + '</div><div class="su-prev-r"><i class="su-cb"></i><b>' + prim + '</b>' + (extra === 'de' ? '<em>Aubergine</em>' : '') + '<span>' + (ko ? '1개' : '1') + '</span></div></div>' +
+    langRowsHTML(ko, su.lang, su.names, 'setup') +
     '<div class="su-gap"></div>' +
     '<p class="su-note">' + (ko ? '언어는 설정에서 언제든 변경할 수 있어요.' : 'You can change languages any time in Settings.') + '</p>' +
     '<button type="button" class="cta su-go" data-act="setup-done">' + (ko ? '시작하기' : 'Get started') + '</button></div>';
