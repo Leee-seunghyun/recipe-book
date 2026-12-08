@@ -619,6 +619,8 @@ select.inp{appearance:none;-webkit-appearance:none}
 .setup .su-opts button.on i{box-shadow:inset 0 0 0 7px var(--ink)}
 .setup .su-go{margin-top:auto;width:100%}
 .setup .su-gap{flex:1;min-height:32px}
+.kr{letter-spacing:-0.005em}
+.hl .kr,.cname .kr,.hl.md .kr,h1 .kr,h2 .kr,.cd-h .kr{letter-spacing:-0.025em}
 </style>
 </head>
 <body>
@@ -634,7 +636,7 @@ select.inp{appearance:none;-webkit-appearance:none}
     "Couldn't connect to your recipe book. Check your connection and reload the page.":'레시피 북에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.',"Your recipes couldn't be loaded. Close and reopen the page to try again.":'레시피를 불러오지 못했어요. 페이지를 닫았다가 다시 열어 주세요.','Still connecting to your recipe storage…':'레시피 저장소에 연결하는 중…',"This recipe isn't available any more.":'더 이상 볼 수 없는 레시피예요.',
     'Servings':'인분','Original recipe':'원래 레시피','Fewer servings':'인분 줄이기','More servings':'인분 늘리기','Steps':'조리 순서','Ingredients':'재료','Start cooking':'요리 시작','Add to list':'목록에 담기','Add to shopping list':'장보기 목록에 담기','Added — view shopping list':'담았어요 — 장보기 목록 보기',
     'No ingredients saved.':'저장된 재료가 없어요.','No steps saved for this recipe. Edit the recipe to add them.':'저장된 조리 순서가 없어요. 레시피를 수정해서 추가해 주세요.','Watch on YouTube':'유튜브에서 보기','Original reel':'원본 릴스','Adjusting amounts in the steps…':'조리 순서의 양을 맞추는 중…',
-    'Cooking finished':'요리 완료','Cooking mode':'요리 모드','Go to next step':'다음 단계로','Take a photo':'사진 찍기','Saving photo…':'사진 저장 중…','Take a photo of your dish':'완성한 요리 사진 찍기','Close without a photo':'사진 없이 닫기','Photo saved as the recipe cover':'사진을 레시피 커버로 저장했어요','Enjoy your meal!':'맛있게 드세요!','Added':'담았어요','recipes':'레시피','shopping':'장보기','Continue':'계속',
+    'Cooking finished':'요리 완료','Cooking mode':'요리 모드','Go to next step':'다음 단계로','Take a photo':'사진 찍기','Saving photo…':'사진 저장 중…','Take a photo of your dish':'완성한 요리 사진 찍기','Close without a photo':'사진 없이 닫기','Photo saved as the recipe cover':'사진을 레시피 커버로 저장했어요','Enjoy your meal!':'맛있게 드세요!','Added':'담았어요','Continue':'계속',
     'Video link':'영상 링크','Paste an Instagram or YouTube link':'인스타그램이나 유튜브 링크 붙여 넣기','Caption or video description':'캡션 또는 영상 설명','Caption text':'캡션 텍스트','Copy the caption from Instagram, or the description from YouTube, and paste it here.':'인스타그램 캡션이나 유튜브 영상 설명을 복사해서 여기에 붙여 넣어 주세요.',
     'Screenshots':'스크린샷','Choose screenshots':'스크린샷 선택','Choose recipe screenshots (up to 10)':'레시피 스크린샷 선택 (최대 10장)','Hold a screenshot and drag to change the order.':'스크린샷을 길게 눌러 끌면 순서를 바꿀 수 있어요.',"Reading screenshots isn't available in this view. Paste the caption text instead.":'이 화면에서는 스크린샷을 읽을 수 없어요. 캡션 텍스트를 붙여 넣어 주세요.',
     "The video itself can't be read from the link, so the recipe comes from the text or screenshots you add.":'링크만으로는 영상을 읽을 수 없어서, 붙여 넣은 텍스트나 스크린샷으로 레시피를 만들어요.','Sort out ingredients':'재료 정리하기','Fill in by hand instead':'직접 입력하기','Reading the recipe…':'레시피를 읽는 중…','Putting the recipe together…':'레시피를 정리하는 중…',
@@ -659,7 +661,7 @@ select.inp{appearance:none;-webkit-appearance:none}
     [/^No recipe could be read from this\. Include a screenshot that shows the ingredients, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 재료가 보이는 스크린샷을 넣거나 직접 입력해 주세요.$1'], [/^No recipe could be read from this\. Add more of the caption, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 캡션을 더 붙여 넣거나 직접 입력해 주세요.$1'],
     [/^Google sign-in didn't finish: (.*)$/, 'Google 로그인이 끝나지 않았어요: $1']
   ];
-  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,script,style,textarea,input';
+  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,script,style,textarea,input';
   var lang = null; try { lang = localStorage.getItem('loeffel_lang'); } catch (e) {}
   var tr = function (s) {
     var t = s.trim(); if (!t) return null;
@@ -676,14 +678,38 @@ select.inp{appearance:none;-webkit-appearance:none}
     while ((c = w.nextNode())) { if (c.nodeType === 3) { if (!skipEl(c.parentElement)) { var v2 = tr(c.nodeValue); if (v2 !== null && v2 !== c.nodeValue) c.nodeValue = v2; } } else attrs(c); }
   };
   function attrs(el) { ['placeholder', 'aria-label', 'title'].forEach(function (a) { var v = el.getAttribute && el.getAttribute(a); if (v) { var t = tr(v); if (t !== null && t !== v) el.setAttribute(a, t); } }); }
-  var obs = null;
-  var start = function () {
-    document.documentElement.lang = 'ko';
-    if (document.body) doNode(document.body);
-    if (obs) return;
-    obs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'characterData') doNode(m.target); else if (m.type === 'attributes') attrs(m.target); else for (var j = 0; j < m.addedNodes.length; j++) doNode(m.addedNodes[j]); } });
-    obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] });
+  /* Hangul runs get their own span so Korean can sit a little looser than the tight Latin tracking */
+  var HG = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]+/;
+  var NOKR = 'head,title,script,style,textarea,input,select,option,svg,.kr';
+  var wrapText = function (t) {
+    var p = t.parentElement; if (!p || p.closest(NOKR)) return;
+    var v = t.nodeValue, m = v && v.match(HG); if (!m) return;
+    var frag = document.createDocumentFragment(), rest = v, re = new RegExp(HG.source + '(?:[\\s\\d.,!?·:()~%-]*' + HG.source + ')*', 'g'), last = 0, x;
+    while ((x = re.exec(v))) { if (x.index > last) frag.appendChild(document.createTextNode(v.slice(last, x.index))); var sp = document.createElement('span'); sp.className = 'kr'; sp.textContent = x[0]; frag.appendChild(sp); last = x.index + x[0].length; }
+    if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+    p.replaceChild(frag, t);
   };
+  var wrapKR = function (n) {
+    if (n.nodeType === 3) { wrapText(n); return; }
+    if (n.nodeType !== 1 || n.closest(NOKR)) return;
+    var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, null), list = [], c;
+    while ((c = w.nextNode())) if (HG.test(c.nodeValue)) list.push(c);
+    list.forEach(wrapText);
+  };
+  var obs = null, on = false;
+  var handle = function (n) { if (on) doNode(n); wrapKR(n); };
+  var watch = function () {
+    if (obs) return;
+    obs = new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type === 'characterData') handle(m.target); else if (m.type === 'attributes') { if (on) attrs(m.target); } else for (var j = 0; j < m.addedNodes.length; j++) handle(m.addedNodes[j]); } });
+    obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label', 'title'] });
+    if (document.body) wrapKR(document.body);
+  };
+  var start = function () {
+    on = true; document.documentElement.lang = 'ko';
+    if (document.body) { doNode(document.body); wrapKR(document.body); }
+    watch();
+  };
+  watch();
   window.__lang = function () { return lang || 'en'; };
   window.__setLang = function (v, reload) { lang = v; try { localStorage.setItem('loeffel_lang', v); } catch (e) {} if (reload) { location.reload(); return; } if (v === 'ko') start(); };
   if (lang === 'ko') start();
