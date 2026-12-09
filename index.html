@@ -451,6 +451,15 @@ html.dk #app .spin,.morph-app .spin{border-color:rgba(58,42,33,.25);border-top-c
 .dflt.c-fish{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.15 0.00 48 48'%3E%3Cpath fill='%23D9D0C3' fill-rule='evenodd' d='M4 24c5.2-7.6 12.4-11 20-11 7 0 12.4 3.6 16 8.4l4.6-5.2a1 1 0 0 1 1.7.8L45 24l1.3 7a1 1 0 0 1-1.7.8L40 26.6C36.4 31.4 31 35 24 35 16.4 35 9.2 31.6 4 24zM12.8 21.2a2.4 2.4 0 1 0 0.001 0z'/%3E%3Cpath fill='%23C9BCA9' d='M24 13.6q4 5.2 4 10.4t-4 10.4q-1.6-5.2-1.6-10.4T24 13.6z'/%3E%3C/svg%3E")}
 .dflt.c-meat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.00 0.00 48 48'%3E%3Cg fill='%23C9BCA9' transform='rotate%28-35 24 24%29'%3E%3Crect x='3.5' y='21.6' width='41' height='4.8' rx='2'/%3E%3Ccircle cx='4.6' cy='20.6' r='3.3'/%3E%3Ccircle cx='4.6' cy='27.4' r='3.3'/%3E%3Ccircle cx='43.4' cy='20.6' r='3.3'/%3E%3Ccircle cx='43.4' cy='27.4' r='3.3'/%3E%3C/g%3E%3Cpath fill='%23D9D0C3' transform='rotate%28-35 24 24%29' d='M11 24c0-6.4 5.6-11 13-11s13 4.6 13 11-5.6 11-13 11-13-4.6-13-11z'/%3E%3Cpath fill='%23C9BCA9' transform='rotate%28-35 24 24%29' d='M17.5 19.8c1.8-1.6 4.4-2.4 7-2.2-1.6 1.4-4 2.2-7 2.2z'/%3E%3C/svg%3E")}
 html.dk #app .hl .ic svg,.morph-app .hl .ic svg{stroke-width:4}
+.sdiv{border:0;height:3px;background:var(--line);margin:8px 0 2px}
+.ing-more{width:100%;height:46px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.ing-more svg{transition:transform .25s var(--spring)}
+.ing-more.open svg{transform:rotate(180deg)}
+.sted{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sted li{display:flex;align-items:flex-start;gap:10px}
+.sted .sn{flex:none;width:26px;height:26px;margin-top:9px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.sted .stx{flex:1;min-height:44px;height:auto;padding:11px 12px;line-height:1.5;resize:none;overflow:hidden;font-family:inherit}
+.sted .srm{flex:none;width:32px;height:44px;border:0;background:none;color:var(--sub);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -1284,7 +1293,7 @@ function render() {
   if (S.view === 'login') app.innerHTML = loginHTML();
   else if (S.view === 'home') app.innerHTML = homeHTML();
   else if (S.view === 'detail') { app.innerHTML = detailHTML(); const r = currentRecipe(); detailSig = r ? JSON.stringify(r) : ''; }
-  else if (S.view === 'add') { app.innerHTML = addHTML(); if (S.draft && S.draft.url) queueThumb(); }
+  else if (S.view === 'add') { app.innerHTML = addHTML(); growSteps(); if (S.draft && S.draft.url) queueThumb(); }
   else if (S.view === 'shop') app.innerHTML = shopHTML();
   else if (S.view === 'setup') app.innerHTML = setupHTML();
   document.documentElement.classList.toggle('dk', S.view === 'add' && !!S.draft && !S.draft.id);
@@ -1614,6 +1623,28 @@ function draftCost() {
   const s = clampInt(d.servings, 1, 50, 1);
   return has ? money(t / s) : '—';
 }
+/* edit page: ingredients collapse after a few rows; steps are edited one numbered step at a time */
+const ING_PEEK = 6;
+function ingMoreHTML(d) {
+  const n = d.ingredients.length; if (n <= ING_PEEK) return '';
+  const ko = isKo();
+  const label = d.ingAll ? (ko ? '접기' : 'Show less') : (ko ? '전체 보기 (' + n + '개)' : 'Show all (' + n + ')');
+  return '<button class="ing-more' + (d.ingAll ? ' open' : '') + '" data-act="ing-all"><span>' + label + '</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+}
+const stepLines = (d) => { const l = String(d.steps || '').split('\n'); return l.length ? l : ['']; };
+function stepsEdHTML(d) {
+  const ko = isKo(), lines = stepLines(d);
+  return '<div class="steps-ed"><div class="sec" style="padding:0 0 10px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sted">' +
+    lines.map((l, i) => '<li><span class="sn">' + (i + 1) + '</span><textarea class="inp stx" rows="1" data-step="' + i + '" placeholder="' + (ko ? '이 단계에서 할 일' : 'What happens in this step') + '">' + esc(l) + '</textarea>' +
+      '<button class="srm" data-act="step-rm" data-i="' + i + '" aria-label="' + (ko ? '단계 삭제' : 'Remove step') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>').join('') +
+    '</ol><button class="link" data-act="step-add" style="margin-top:12px;font-size:14px">' + (ko ? '+ 단계 추가' : '+ Add step') + '</button></div>';
+}
+function growSteps(root) { (root || app).querySelectorAll('.stx').forEach((t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }); }
+function redrawSteps(focusIdx) {
+  const el = app.querySelector('.steps-ed'); if (!el || !S.draft) return;
+  el.outerHTML = stepsEdHTML(S.draft); growSteps();
+  if (focusIdx !== undefined) { const t = app.querySelector('.stx[data-step="' + focusIdx + '"]'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+}
 function addHTML() {
   const d = S.draft;
   const head = '<div class="topbar"><button class="iconbtn" data-act="cancel-add" aria-label="Close" style="justify-content:flex-start">' + I.close + '</button><div class="eyebrow">' + (d.id ? 'Edit entry' : 'New entry') + '</div></div>' +
@@ -1637,7 +1668,7 @@ function addHTML() {
       '</div></div>';
   }
   const stg = S.staggerIng; S.staggerIng = false;
-  const ingRows = d.ingredients.map((i, idx) => {
+  const ingRows = d.ingredients.slice(0, d.ingAll || d.ingredients.length <= ING_PEEK ? undefined : ING_PEEK).map((i, idx) => {
     const amt = fmtAmount(i.qty, i.unit, i.note);
     return '<button class="irow' + (stg ? ' st" style="animation-delay:' + (180 + Math.min(idx, 12) * 40) + 'ms' : '') + '" data-act="edit-ing" data-i="' + idx + '"><span class="nm">' + nameHTML(i) + '</span><span class="am">' + esc(amt) + '</span>' +
       (typeof i.price === 'number' ? '<span class="pr">' + money(i.price) + (i.mem ? '<span class="mem">saved price</span>' : '') + '</span>' : '<span class="pr"><span class="add">+ Price</span></span>') + '</button>';
@@ -1650,9 +1681,11 @@ function addHTML() {
     '<div class="g2"><label class="field"><span>Servings</span><input class="inp" data-f="servings" inputmode="numeric" value="' + esc(d.servings) + '"></label>' +
       '<label class="field"><span>Minutes</span><input class="inp" data-f="timeMin" inputmode="numeric" value="' + esc(d.timeMin) + '"></label>' +
       '</div>' +
-    '<div><div class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-bottom:1px solid var(--line);padding-bottom:8px"><span>Ingredients — tap to edit</span><button class="link" data-act="add-ing" style="font-size:13px">+ Add</button></div>' +
-      (ingRows || '<p class="hint" style="padding:12px 0">No ingredients yet.</p>') + '</div>' +
-    '<label class="field"><span>Steps — one per line</span><textarea class="inp" data-f="steps" style="min-height:130px">' + esc(d.steps) + '</textarea></label>' +
+    '<hr class="sdiv">' +
+    '<div><div class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:0;border-bottom:1px solid var(--line);padding-bottom:8px"><span>Ingredients</span><button class="link" data-act="add-ing" style="font-size:13px">+ Add</button></div>' +
+      (ingRows || '<p class="hint" style="padding:12px 0">No ingredients yet.</p>') + ingMoreHTML(d) + '</div>' +
+    '<hr class="sdiv">' +
+    stepsEdHTML(d) +
     (d.err ? '<p class="err" role="alert">' + esc(d.err) + '</p>' : '') +
     '</div></div>' +
     '<div class="bar">' +
@@ -2199,6 +2232,9 @@ document.addEventListener('click', (ev) => {
     case 'mode': if (S.draft.mode === t.dataset.m) break; S.draft.mode = t.dataset.m; S.draft.err = ''; render(); { const sw = app.querySelector('.seg + *'); if (sw) sw.classList.add('a-swap'); } break;
     case 'extract': extract(); break;
     case 'rm-shot': { const k = +t.dataset.i; const d = S.draft; URL.revokeObjectURL(d.previews[k]); d.files.splice(k, 1); d.previews.splice(k, 1); d.err = ''; render(); break; }
+    case 'ing-all': if (S.draft) { const y = window.scrollY; S.draft.ingAll = !S.draft.ingAll; render(); if (!S.draft.ingAll) { const b = app.querySelector('.ing-more'); if (b) b.scrollIntoView({ block: 'center' }); } else window.scrollTo(0, y); } break;
+    case 'step-add': if (S.draft) { const l = stepLines(S.draft); if (l[l.length - 1].trim() || l.length === 0) l.push(''); S.draft.steps = l.join('\n'); S.draft.stepsDirty = true; redrawSteps(l.length - 1); } break;
+    case 'step-rm': if (S.draft) { const l = stepLines(S.draft); l.splice(+t.dataset.i, 1); S.draft.steps = (l.length ? l : ['']).join('\n'); S.draft.stepsDirty = true; redrawSteps(); } break;
     case 'cover-sheet': S.menu = 'cover'; renderOverlays(); break;
     case 'cover-default': { const d = S.draft; if (!d) break; d.cover = null; d.coverAuto = false; d.coverOff = true; const el = app.querySelector('.coverw'); if (el) el.outerHTML = coverFieldHTML(d); closeOverlay(() => { S.menu = null; }); break; }
     case 'manual': S.draft.step = 'review'; S.draft.err = ''; nav('add', 'push'); break;
@@ -2292,10 +2328,21 @@ document.addEventListener('submit', (ev) => {
   if (inp && !inp.value.trim()) { S.tagSheet.adding = false; renderOverlays(); return; }
   commitTagInput(); renderOverlays(); const n = document.getElementById('tag-new'); if (n) n.focus();
 });
+document.addEventListener('keydown', (ev) => {
+  const t = ev.target;
+  if (t.classList && t.classList.contains('stx') && ev.key === 'Enter' && !ev.isComposing && S.draft) {
+    ev.preventDefault(); const i = +t.dataset.step, l = stepLines(S.draft), pos = t.selectionStart;
+    l[i] = t.value.slice(0, pos); l.splice(i + 1, 0, t.value.slice(pos)); S.draft.steps = l.join('\n'); S.draft.stepsDirty = true; redrawSteps(i + 1);
+  }
+});
 document.addEventListener('input', (ev) => {
   const t = ev.target;
   if (t.id === 'pk-q') { const q = t.value.trim().toLowerCase(); overlayEl.querySelectorAll('.pk-row').forEach((b) => { b.style.display = !q || (b.dataset.name || '').includes(q) ? '' : 'none'; }); return; }
   if (t.id === 'q') { S.q = t.value; renderResults(); return; }
+  if (t.classList && t.classList.contains('stx') && S.draft) {
+    const l = stepLines(S.draft); l[+t.dataset.step] = t.value.replace(/\n+/g, ' '); S.draft.steps = l.join('\n'); S.draft.stepsDirty = true;
+    t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; return;
+  }
   if (t.dataset && t.dataset.f && S.draft) {
     S.draft[t.dataset.f] = t.value;
     if (t.dataset.f === 'servings') { const c = document.getElementById('drcost'); if (c) c.textContent = draftCost(); }
