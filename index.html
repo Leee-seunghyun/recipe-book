@@ -1636,7 +1636,7 @@ function ingMoreHTML(d) {
 const stepLines = (d) => { const l = String(d.steps || '').split('\n'); return l.length ? l : ['']; };
 function stepsEdHTML(d) {
   const ko = isKo(), lines = stepLines(d);
-  return '<div class="steps-ed"><div class="sech" style="border:0;padding-bottom:6px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sted">' +
+  return '<div class="steps-ed"><div class="sech" style="border:0;padding-bottom:16px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sted">' +
     lines.map((l, i) => '<li><span class="sn">' + (i + 1) + '</span><textarea class="inp stx" rows="1" data-step="' + i + '" placeholder="' + (ko ? '이 단계에서 할 일' : 'What happens in this step') + '">' + esc(l) + '</textarea>' +
       '<button class="srm" data-act="step-rm" data-i="' + i + '" aria-label="' + (ko ? '단계 삭제' : 'Remove step') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>').join('') +
     '</ol><button class="link" data-act="step-add" style="margin-top:12px;font-size:14px">' + (ko ? '+ 단계 추가' : '+ Add step') + '</button></div>';
