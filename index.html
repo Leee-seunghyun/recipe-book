@@ -478,6 +478,9 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .step-add .sn{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--sub);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;opacity:.8}
 .step-add .sa-box{flex:1;height:44px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:12px;display:flex;align-items:center;padding:0 12px;font-size:15px;transition:background .2s ease}
 .step-add:active .sa-box{background:var(--field)}
+.ing-add{display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:12px;padding:0 14px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:12px;background:none;font:inherit;font-size:15px;color:var(--sub);cursor:pointer;transition:background .2s ease}
+.ing-add .ia-plus{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--sub);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;opacity:.8}
+.ing-add:active{background:var(--field)}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -1701,8 +1704,8 @@ function addHTML() {
       '<label class="field"><span>Minutes</span><input class="inp" data-f="timeMin" inputmode="numeric" value="' + esc(d.timeMin) + '"></label>' +
       '</div>' +
     '<hr class="sdiv">' +
-    '<div><div class="sech"><span>Ingredients</span><button class="sech-add" data-act="add-ing">' + (isKo() ? '+ 추가' : '+ Add') + '</button></div>' +
-      (ingRows || '<p class="hint" style="padding:12px 0">No ingredients yet.</p>') + ingMoreHTML(d) + '</div>' +
+    '<div><div class="sech"><span>Ingredients</span></div>' +
+      ingRows + ingMoreHTML(d) + '<button class="ing-add" data-act="add-ing"><span class="ia-plus">+</span>' + (isKo() ? '재료 추가' : 'Add ingredient') + '</button></div>' +
     '<hr class="sdiv">' +
     stepsEdHTML(d) +
     (d.err ? '<p class="err" role="alert">' + esc(d.err) + '</p>' : '') +
