@@ -479,7 +479,7 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .step-add .sa-box{flex:1;height:44px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:12px;display:flex;align-items:center;padding:0 12px;font-size:15px;transition:background .2s ease}
 .step-add:active .sa-box{background:var(--field)}
 .ing-add{display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:12px;padding:0 14px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:12px;background:none;font:inherit;font-size:15px;color:var(--sub);cursor:pointer;transition:background .2s ease}
-.ing-add .ia-plus{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--sub);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;opacity:.8}
+.ing-add .ia-plus{font-size:20px;font-weight:300;line-height:1;margin-top:-2px}
 .ing-add:active{background:var(--field)}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
@@ -1659,7 +1659,7 @@ function stepsEdHTML(d) {
   return '<div class="steps-ed"><div class="sech" style="border:0;padding-bottom:16px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sted">' +
     lines.map((l, i) => '<li><span class="sn">' + (i + 1) + '</span><textarea class="inp stx" rows="1" data-step="' + i + '" placeholder="' + (ko ? '이 단계에서 할 일' : 'What happens in this step') + '">' + esc(l) + '</textarea>' +
       '<button class="srm" data-act="step-rm" data-i="' + i + '" aria-label="' + (ko ? '단계 삭제' : 'Remove step') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>').join('') +
-    '</ol><button class="step-add" data-act="step-add"><span class="sn">+</span><span class="sa-box">' + (ko ? '단계 추가' : 'Add step') + '</span></button></div>';
+    '</ol><button class="ing-add" data-act="step-add"><span class="ia-plus">+</span>' + (ko ? '단계 추가' : 'Add step') + '</button></div>';
 }
 function growSteps(root) { (root || app).querySelectorAll('.stx').forEach((t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }); }
 function redrawSteps(focusIdx) {
@@ -1705,7 +1705,7 @@ function addHTML() {
       '</div>' +
     '<hr class="sdiv">' +
     '<div><div class="sech"><span>Ingredients</span></div>' +
-      ingRows + ingMoreHTML(d) + '<button class="ing-add" data-act="add-ing"><span class="ia-plus">+</span>' + (isKo() ? '재료 추가' : 'Add ingredient') + '</button></div>' +
+      ingRows + (d.ingAll || d.ingredients.length <= ING_PEEK ? '<button class="ing-add" data-act="add-ing"><span class="ia-plus">+</span>' + (isKo() ? '재료 추가' : 'Add ingredient') + '</button>' : '') + ingMoreHTML(d) + '</div>' +
     '<hr class="sdiv">' +
     stepsEdHTML(d) +
     (d.err ? '<p class="err" role="alert">' + esc(d.err) + '</p>' : '') +
