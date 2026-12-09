@@ -474,6 +474,10 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .dflt.alt.c-egg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.06 1.02 48 48'%3E%3Cpath fill='%23F2EEE7' d='M24 9.5c7.6 0 9.8 4.4 13.6 6.4 4.4 2.3 6.2 6.2 4.6 10.8-1.6 4.8-5.4 6-8.6 9.2-3.2 3.2-6.8 5.4-12.2 4.4-5.6-1-6.8-5-10.8-7.4-4.4-2.6-6.4-6.6-4.6-11.4 1.6-4.4 5.8-5.2 8.8-7.6 2.6-2.2 4.8-4.4 9.2-4.4z'/%3E%3Ccircle fill='%23E8E1D6' cx='23' cy='24.5' r='7'/%3E%3C/svg%3E")}
 .dflt.alt.c-fish{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.15 0.00 48 48'%3E%3Cpath fill='%23F2EEE7' fill-rule='evenodd' d='M4 24c5.2-7.6 12.4-11 20-11 7 0 12.4 3.6 16 8.4l4.6-5.2a1 1 0 0 1 1.7.8L45 24l1.3 7a1 1 0 0 1-1.7.8L40 26.6C36.4 31.4 31 35 24 35 16.4 35 9.2 31.6 4 24zM12.8 21.2a2.4 2.4 0 1 0 0.001 0z'/%3E%3Cpath fill='%23E8E1D6' d='M24 13.6q4 5.2 4 10.4t-4 10.4q-1.6-5.2-1.6-10.4T24 13.6z'/%3E%3C/svg%3E")}
 .dflt.alt.c-meat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.00 0.00 48 48'%3E%3Cg fill='%23E8E1D6' transform='rotate%28-35 24 24%29'%3E%3Crect x='3.5' y='21.6' width='41' height='4.8' rx='2'/%3E%3Ccircle cx='4.6' cy='20.6' r='3.3'/%3E%3Ccircle cx='4.6' cy='27.4' r='3.3'/%3E%3Ccircle cx='43.4' cy='20.6' r='3.3'/%3E%3Ccircle cx='43.4' cy='27.4' r='3.3'/%3E%3C/g%3E%3Cpath fill='%23F2EEE7' transform='rotate%28-35 24 24%29' d='M11 24c0-6.4 5.6-11 13-11s13 4.6 13 11-5.6 11-13 11-13-4.6-13-11z'/%3E%3Cpath fill='%23E8E1D6' transform='rotate%28-35 24 24%29' d='M17.5 19.8c1.8-1.6 4.4-2.4 7-2.2-1.6 1.4-4 2.2-7 2.2z'/%3E%3C/svg%3E")}
+.step-add{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:0 42px 0 0;border:0;background:none;font:inherit;cursor:pointer;color:var(--sub)}
+.step-add .sn{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--sub);display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;opacity:.8}
+.step-add .sa-box{flex:1;height:44px;border:1.5px dashed var(--line);border-radius:12px;display:flex;align-items:center;padding:0 12px;font-size:15px;transition:background .2s ease}
+.step-add:active .sa-box{background:var(--field)}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -1652,7 +1656,7 @@ function stepsEdHTML(d) {
   return '<div class="steps-ed"><div class="sech" style="border:0;padding-bottom:16px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sted">' +
     lines.map((l, i) => '<li><span class="sn">' + (i + 1) + '</span><textarea class="inp stx" rows="1" data-step="' + i + '" placeholder="' + (ko ? '이 단계에서 할 일' : 'What happens in this step') + '">' + esc(l) + '</textarea>' +
       '<button class="srm" data-act="step-rm" data-i="' + i + '" aria-label="' + (ko ? '단계 삭제' : 'Remove step') + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>').join('') +
-    '</ol><button class="link" data-act="step-add" style="margin-top:12px;font-size:14px">' + (ko ? '+ 단계 추가' : '+ Add step') + '</button></div>';
+    '</ol><button class="step-add" data-act="step-add"><span class="sn">+</span><span class="sa-box">' + (ko ? '단계 추가' : 'Add step') + '</span></button></div>';
 }
 function growSteps(root) { (root || app).querySelectorAll('.stx').forEach((t) => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }); }
 function redrawSteps(focusIdx) {
