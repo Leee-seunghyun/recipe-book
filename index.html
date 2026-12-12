@@ -481,6 +481,16 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .ing-add{display:flex;align-items:center;gap:10px;width:100%;height:48px;margin-top:12px;padding:0 14px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:12px;background:none;font:inherit;font-size:15px;color:var(--sub);cursor:pointer;transition:background .2s ease}
 .ing-add .ia-plus{font-size:20px;font-weight:300;line-height:1;margin-top:-2px}
 .ing-add:active{background:var(--field)}
+:is(.setup,.sheet) .su-sel .su-chev,:is(.setup,.sheet) .su-sel svg{transition:transform .25s var(--spring)}
+:is(.setup,.sheet) .su-sel.open svg{transform:rotate(180deg)}
+:is(.setup,.sheet) .su-sel.open{border-bottom-color:transparent}
+.su-dd{border-bottom:1px solid var(--line);padding:2px 0 8px;animation:ddIn .24s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+.su-dd.out{animation:ddOut .18s ease-in both}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes ddOut{to{opacity:0;transform:translateY(-6px)}}
+.su-opt{width:100%;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 0;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;border-radius:10px}
+.su-opt:active{background:var(--field)}
+.su-opt.on span{font-weight:500}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -2193,6 +2203,21 @@ document.addEventListener('click', (ev) => {
     case 'cook-close': try { S.lock && S.lock.release(); } catch (e) {} S.lock = null; closeOverlay(() => { S.cook = null; }); break;
     case 'menu': S.menu = 'main'; renderOverlays(); break;
     case 'settings': S.menu = 'settings'; renderOverlays(); break;
+    case 'lang-dd': {
+      const open = t.classList.toggle('open'); t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const nx = t.nextElementSibling;
+      if (nx && nx.classList.contains('su-dd')) { const dd = nx; dd.classList.add('out'); setTimeout(() => dd.remove(), 180); break; }
+      const src = t.dataset.src, cur = src === 'setup' ? S.setup.lang : window.__lang();
+      const dd = document.createElement('div'); dd.className = 'su-dd'; dd.setAttribute('role', 'listbox');
+      dd.innerHTML = [['ko', '한국어'], ['en', 'English']].map(([v, l]) => '<button type="button" class="su-opt' + (v === cur ? ' on' : '') + '" role="option" aria-selected="' + (v === cur) + '" data-act="lang-opt" data-v="' + v + '" data-src="' + src + '"><span>' + l + '</span><i class="pk-r' + (v === cur ? ' on' : '') + '"></i></button>').join('');
+      t.after(dd); break;
+    }
+    case 'lang-opt': {
+      const v = t.dataset.v, src = t.dataset.src;
+      if (src === 'setup') { S.setup.lang = v; render(); break; }
+      if (v !== window.__lang()) { window.__setLang(v, true); break; }
+      const btn = t.closest('.su-dd').previousElementSibling; if (btn) btn.click(); break;
+    }
     case 'pick-open': {
       const kind = t.dataset.kind, src = t.dataset.src;
       const ko = src === 'setup' ? S.setup.lang === 'ko' : isKo();
@@ -2695,7 +2720,7 @@ function langRowsHTML(ko, appLang, names, src) {
   const extra = extraOf(names), prim = ko ? '가지' : 'Eggplant';
   const extraLabel = extra === 'none' ? (ko ? '추가 언어 없음' : 'No second language') : 'Deutsch';
   return '<div class="su-lbl"><span>' + (ko ? '앱 언어' : 'App language') + '</span></div>' +
-    '<button type="button" class="su-sel" data-act="pick-open" data-kind="lang" data-src="' + src + '"><span class="su-val">' + (appLang === 'ko' ? '한국어' : 'English') + '</span>' + CHEV + '</button>' +
+    '<button type="button" class="su-sel" data-act="lang-dd" data-src="' + src + '" aria-expanded="false"><span class="su-val">' + (appLang === 'ko' ? '한국어' : 'English') + '</span>' + CHEV + '</button>' +
     '<div class="su-lbl su-lbl2"><span>' + (ko ? '식재료 추가 언어' : 'Second language for ingredients') + '</span><span>' + (ko ? '선택 사항' : 'Optional') + '</span></div>' +
     '<p class="su-desc">' + (ko ? '현지 마트에서 재료를 쉽게 찾을 수 있도록<br>식재료 이름을 다른 언어로 함께 표시해요.' : 'Shows ingredient names in a second language too,<br>so they’re easy to find at the local shop.') + '</p>' +
     '<button type="button" class="su-sel" data-act="pick-open" data-kind="extra" data-src="' + src + '"><span class="su-val">' + extraLabel + '</span>' + CHEV + '</button>' +
