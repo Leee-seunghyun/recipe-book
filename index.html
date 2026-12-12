@@ -483,14 +483,14 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .ing-add:active{background:var(--field)}
 :is(.setup,.sheet) .su-sel .su-chev,:is(.setup,.sheet) .su-sel svg{transition:transform .25s var(--spring)}
 :is(.setup,.sheet) .su-sel.open svg{transform:rotate(180deg)}
-:is(.setup,.sheet) .su-sel.open{border-bottom-color:transparent}
-.su-dd{border-bottom:1px solid var(--line);padding:2px 0 8px;animation:ddIn .24s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
-.su-dd.out{animation:ddOut .18s ease-in both}
-@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@keyframes ddOut{to{opacity:0;transform:translateY(-6px)}}
-.su-opt{width:100%;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 0;border:0;background:none;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;border-radius:10px}
-.su-opt:active{background:var(--field)}
-.su-opt.on span{font-weight:500}
+.su-dd{position:absolute;z-index:20;padding:6px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);animation:ddIn .2s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+.su-dd.out{animation:ddOut .15s ease-in both}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ddOut{to{opacity:0;transform:translateY(-4px) scale(.98)}}
+.su-opt{width:100%;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:0;border-radius:9px;background:none;font:inherit;font-size:16px;color:#3A2A21;cursor:pointer}
+.su-opt.on{background:#F0EFED}
+.su-opt:not(.on):active{background:#F6F5F3}
+.setup{position:relative}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -2204,19 +2204,22 @@ document.addEventListener('click', (ev) => {
     case 'menu': S.menu = 'main'; renderOverlays(); break;
     case 'settings': S.menu = 'settings'; renderOverlays(); break;
     case 'lang-dd': {
-      const open = t.classList.toggle('open'); t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      const nx = t.nextElementSibling;
-      if (nx && nx.classList.contains('su-dd')) { const dd = nx; dd.classList.add('out'); setTimeout(() => dd.remove(), 180); break; }
+      const old = document.querySelector('.su-dd'); if (old) { closeLangDD(); break; }
+      t.classList.add('open'); t.setAttribute('aria-expanded', 'true');
       const src = t.dataset.src, cur = src === 'setup' ? S.setup.lang : window.__lang();
+      const CK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       const dd = document.createElement('div'); dd.className = 'su-dd'; dd.setAttribute('role', 'listbox');
-      dd.innerHTML = [['ko', '한국어'], ['en', 'English']].map(([v, l]) => '<button type="button" class="su-opt' + (v === cur ? ' on' : '') + '" role="option" aria-selected="' + (v === cur) + '" data-act="lang-opt" data-v="' + v + '" data-src="' + src + '"><span>' + l + '</span><i class="pk-r' + (v === cur ? ' on' : '') + '"></i></button>').join('');
-      t.after(dd); break;
+      dd.innerHTML = [['ko', '한국어'], ['en', 'English']].map(([v, l]) => '<button type="button" class="su-opt' + (v === cur ? ' on' : '') + '" role="option" aria-selected="' + (v === cur) + '" data-act="lang-opt" data-v="' + v + '" data-src="' + src + '"><span>' + l + '</span>' + (v === cur ? CK : '') + '</button>').join('');
+      const host = t.offsetParent || t.parentElement; host.appendChild(dd);
+      dd.style.top = (t.offsetTop + t.offsetHeight + 6) + 'px'; dd.style.left = t.offsetLeft + 'px'; dd.style.width = t.offsetWidth + 'px';
+      break;
     }
     case 'lang-opt': {
       const v = t.dataset.v, src = t.dataset.src;
-      if (src === 'setup') { S.setup.lang = v; render(); break; }
-      if (v !== window.__lang()) { window.__setLang(v, true); break; }
-      const btn = t.closest('.su-dd').previousElementSibling; if (btn) btn.click(); break;
+      closeLangDD();
+      if (src === 'setup') { if (v !== S.setup.lang) { S.setup.lang = v; render(); } break; }
+      if (v !== window.__lang()) window.__setLang(v, true);
+      break;
     }
     case 'pick-open': {
       const kind = t.dataset.kind, src = t.dataset.src;
@@ -2716,6 +2719,12 @@ const EXTRA_LANGS = [['none', null], ['de', 'Deutsch'], ['en', 'English', 1], ['
 const LT = (en, ko) => isKo() ? ko : en;
 const CHEV = '<svg class="su-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
 const extraOf = (names) => names === 'ko' ? 'none' : 'de';
+function closeLangDD() {
+  const dd = document.querySelector('.su-dd'); const b = document.querySelector('.su-sel.open');
+  if (b) { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
+  if (dd) { dd.classList.add('out'); setTimeout(() => dd.remove(), 160); }
+}
+document.addEventListener('pointerdown', (ev) => { if (document.querySelector('.su-dd') && !ev.target.closest('.su-dd,[data-act="lang-dd"]')) closeLangDD(); }, true);
 function langRowsHTML(ko, appLang, names, src) {
   const extra = extraOf(names), prim = ko ? '가지' : 'Eggplant';
   const extraLabel = extra === 'none' ? (ko ? '추가 언어 없음' : 'No second language') : 'Deutsch';
