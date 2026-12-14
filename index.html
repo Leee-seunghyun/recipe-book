@@ -1157,7 +1157,8 @@ async function flushTr() {
     } catch (e) { list.forEach(([k]) => { delete trCache[k]; }); }
   }
   try { localStorage.setItem('rb_ingtr', JSON.stringify(trCache)); } catch (e) {}
-  trBusy = false; soft();
+  trBusy = false;
+  if ((S.view === 'detail' || S.view === 'shop') && !S.menu && !S.cook) { const y = window.scrollY; S.anim = null; render(); window.scrollTo(0, y); } else soft();
   if (trQueue.size) setTimeout(flushTr, 50);
 }
 /* step amounts: quantities in steps are stored as [[number unit]] so they scale with servings */
