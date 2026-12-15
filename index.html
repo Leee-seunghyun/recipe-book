@@ -793,6 +793,7 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
   ];
   var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,.setup,.sheet.pick,.sheet.settings,script,style,textarea,input';
   var lang = null; try { lang = localStorage.getItem('loeffel_lang'); } catch (e) {}
+  if (!lang) lang = 'ko'; // first visit starts in Korean; the choice in setup/settings is saved and wins after that
   var tr = function (s) {
     var t = s.trim(); if (!t) return null;
     var k = KO[t]; if (k === undefined) { for (var i = 0; i < RX.length; i++) if (RX[i][0].test(t)) { k = t.replace(RX[i][0], RX[i][1]); break; } }
