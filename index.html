@@ -542,6 +542,18 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
 @keyframes spWink{0%,100%{transform:none}45%,60%{transform:scaleY(.12)}}
 @keyframes spBlink{0%,90%,100%{transform:none}94%{transform:scaleY(.12)}}
 @keyframes spFade{from{opacity:0;transform:translateY(8px)}}
+#intro2{position:fixed;inset:0;z-index:150;background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;color:#3A2A21;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#intro2 .t-col{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-24px}
+#intro2 .t-row{display:flex;align-items:center;height:60px}
+#intro2 .tw{font-family:'Holtwood One SC','Pretendard Variable',Pretendard,serif;font-size:min(40px,10.6vw);line-height:48px;letter-spacing:-.03em;white-space:nowrap;margin:0 4px}
+#intro2 .tw i{display:inline-block;font-style:normal;opacity:0}
+#intro2.still .tw i{opacity:1}
+#intro2 .t-slot{position:relative;width:0;height:60px;flex:0 0 auto}
+#intro2.still .t-slot{width:50px;margin:0 4px}#intro2.still .t-slot.big{width:64px}
+#intro2 .t-slot>span{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px}
+#intro2 .t-slot svg{display:block;width:100%;height:100%}
+#intro2 .t-slot .ph{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:12px;background:#F2EEE7 center/cover;box-shadow:0 8px 16px -4px rgba(58,42,33,.28)}
+#intro2 .t-slot .sym{width:56px;height:56px;margin:-28px 0 0 -28px}
 #intro{position:fixed;inset:0;z-index:150;background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;color:#3A2A21;overflow:hidden;font-family:inherit;transition:background-color .55s cubic-bezier(.4,0,.2,1),box-shadow .55s cubic-bezier(.4,0,.2,1),color .55s}
 #intro.pov{background:#F2EEE7;box-shadow:0 0 0 100vmax #F2EEE7}
 #intro.pov.zin{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;transition:background-color .95s cubic-bezier(.55,0,.2,1),box-shadow .95s cubic-bezier(.55,0,.2,1)}
@@ -835,171 +847,68 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
 function runIntro(force) {
   var seen = false; try { seen = localStorage.getItem('loeffel_intro_v1') === '1'; } catch (e) {}
   if (seen && !force) return;
-  var IMG = ['salad', 'pasta', 'pancake', 'pie', 'gimbap', 'fries'];
-  var rows = [['Flour', 'Mehl', '200 g'], ['Milk', 'Milch', '300 ml'], ['Eggs', 'Eier', '2'], ['Butter', 'Butter', '30 g'], ['Maple syrup', 'Ahornsirup', 'to serve']];
-  var shop = [['Flour', 'Mehl', '200 g'], ['Milk', 'Milch', '300 ml'], ['Eggs', 'Eier', '2'], ['Butter', 'Butter', '30 g'], ['Maple syrup', 'Ahornsirup', '1 bottle']];
-  var d = function (i, base, step) { return ' style="animation-delay:' + (base + i * step).toFixed(2) + 's"'; };
-  // the app's own recipe screen (same classes as the real detail view), drawn at phone width; scaled to fit where it is used
-  var detailMini = function (cls, off) {
-    var D = function (t) { return ' style="animation-delay:' + (off + t).toFixed(2) + 's"'; };
-    var ings = [['Flour', 'Mehl', '200 g'], ['Milk', 'Milch', '300 ml'], ['Eggs', 'Eier', '2'], ['Butter', 'Butter', '30 g'], ['Maple syrup', 'Ahornsirup', 'to serve']];
-    return '<div class="dm ' + cls + '"><div class="dm-in">' +
-      '<div class="hero st"' + D(0) + '><img class="ph" src="intro/pancake.jpg" alt="">' +
-        '<span class="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>' +
-        '<span class="back more"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>' +
-        '<span class="watch"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg> Watch on YouTube</span></div>' +
-      '<div class="page">' +
-        '<div class="eyebrow dtm st"' + D(.08) + '><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min</div>' +
-        '<h1 class="hl md st"' + D(.14) + '>Fluffy pancakes</h1>' +
-        '<div class="tagrow st"' + D(.2) + '><span class="tagchip">Breakfast</span><span class="tagchip">Sweet</span></div>' +
-        '<div class="panel st"' + D(.26) + '><div style="flex:1"><div class="eyebrow">Servings</div><div style="font-size:13px;color:var(--sub);margin-top:2px">Original recipe</div></div><div class="stepper"><button tabindex="-1">−</button><span>2</span><button class="plus" tabindex="-1">+</button></div></div>' +
-        '<div class="sec st"' + D(.32) + '>Ingredients for 2</div>' +
-        ings.map(function (r, i) { return '<div class="ing st"' + D(.38 + i * .06) + '><div class="nm">' + r[0] + '<small>' + r[1] + '</small></div><div class="am">' + r[2] + '</div></div>'; }).join('') +
-      '</div></div></div>';
-  };
-  var CHECK = '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 8.3l2.6 2.6L12 5.5" fill="none" stroke="#F2EEE7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var M = 'M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z';
-  var el = document.createElement('div'); el.id = 'intro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Welcome to löffel');
-  el.innerHTML = '<div class="in-wrap">' +
-    '<div class="in-bars"><i><b></b></i><i><b></b></i><i><b></b></i></div><button class="in-skip" type="button">Skip</button>' +
-    '<div class="in-card">' + detailMini('in-body in-recipe', .2) +
-      // the app's own shopping list screen, drawn at phone width and scaled to the card
-      '<div class="in-body in-shop">' +
-        '<div class="topbar"' + d(0, .2, 0) + '><div class="logo"><svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18.3" cy="14.5" r="4" fill="currentColor"/><circle cx="29.7" cy="14.5" r="4" fill="currentColor"/><path transform="translate(-1.2 0)" d="' + M + '" fill="currentColor"/></svg></div></div>' +
-        '<h1 class="hl"' + d(0, .26, 0) + '>shopping<br><span class="w">list<span class="ic" style="--o:-7.8px"><svg width="49" height="49" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linejoin="round" aria-hidden="true"><path d="M15 18a9 9 0 0 1 18 0"/><path d="M5 18h38M9.5 18l3.5 20h22l3.5-20M20 25v7M28 25v7"/></svg></span></span></h1>' +
-        '<div class="store"' + d(0, .34, 0) + '><b>Aldi</b><span class="eyebrow"></span></div>' +
-        shop.map(function (r, i) { return '<div class="check"' + d(i, .4, .06) + '><label><input type="checkbox" tabindex="-1"><span class="nm"><span class="lbl">' + r[0] + '</span><small>' + r[1] + '</small></span><span class="am">' + r[2] + '</span></label></div>'; }).join('') + '</div>' +
-      '<div class="in-body in-cook"><span class="pill"' + d(0, .15, 0) + '>Step 3 of 4</span><span class="st"' + d(0, .25, 0) + '>Flip when bubbles form on top, about 2 minutes.</span></div>' +
-      '<svg class="in-sym" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18.3" cy="14.5" r="4" fill="currentColor"/><circle class="er" cx="29.7" cy="14.5" r="4" fill="currentColor"/><path class="wk" d="M27.6 15h6.8" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="none"/><path transform="translate(-1.2 0)" d="' + M + '" fill="currentColor"/></svg>' +
-    '</div>' +
-    '<div class="in-head"><span>save it.</span><span>shop it.</span><span>spoon it.</span></div>' +
-    '<p class="in-sub">Recipes from any reel or short, kept in one place.</p></div>';
+  var INK = '#3A2A21';
+  var BOOK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h24a3 3 0 0 1 3 3v36l-15-9.5L9 44V8a3 3 0 0 1 3-3z" fill="' + INK + '"/></svg>';
+  var BASK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 19a10 10 0 0 1 20 0" fill="none" stroke="' + INK + '" stroke-width="4.7" stroke-linecap="round"/><path d="M3 17h42v6h-2.6l-3.6 19H9.2L5.6 23H3z" fill="' + INK + '"/><path d="M19 27v8M29 27v8" stroke="#FAFAFA" stroke-width="3.4" stroke-linecap="round"/></svg>';
+  var SYM = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18.3" cy="14.5" r="4" fill="' + INK + '"/><circle cx="29.7" cy="14.5" r="4" fill="' + INK + '"/><path d="M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z" fill="' + INK + '" stroke="' + INK + '" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  var PH = ['intro/tag1.jpg', 'intro/tag2.jpg', 'intro/tag3.jpg', 'intro/tag4.jpg', 'intro/tag5.jpg'];
+  PH.forEach(function (u) { var i = new Image(); i.src = u; });
+  var word = function (t) { return '<span class="tw">' + t.split('').map(function (c) { return '<i>' + c + '</i>'; }).join('') + '</span>'; };
+  var el = document.createElement('div'); el.id = 'intro2'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Welcome to löffel');
+  // rows follow the Figma frames: save [icon] it. / [icon] shop it. / spoon [photo] it.
+  el.innerHTML = '<div class="t-col">' +
+    '<div class="t-row">' + word('save') + '<span class="t-slot"></span>' + word('it.') + '</div>' +
+    '<div class="t-row"><span class="t-slot"></span>' + word('shop') + word('it.') + '</div>' +
+    '<div class="t-row">' + word('spoon') + '<span class="t-slot big"></span>' + word('it.') + '</div></div>';
   document.body.appendChild(el);
-  var fitCard = function (root) { var c = root.querySelector('.in-card, .ap-card'); if (!c) return; var k = 'scale(' + (c.clientWidth / 375).toFixed(4) + ')'; root.querySelectorAll('.in-shop, .dm').forEach(function (n) { n.style.transform = k; }); };
-  fitCard(el);
-  var $ = function (s) { return el.querySelector(s); }, all = function (s) { return el.querySelectorAll(s); };
-  var bars = all('.in-bars i'), heads = all('.in-head span'), sub = $('.in-sub');
   var timers = [], ended = false;
   var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
-  var bar = function (i, dur) { for (var k = 0; k < i; k++) bars[k].classList.add('full'); bars[i].style.setProperty('--d', dur + 'ms'); bars[i].classList.add('on'); };
-  var head = function (i, text) {
-    heads.forEach(function (h, k) { h.classList.toggle('on', k === i); h.classList.toggle('gone', k < i); });
-    sub.classList.add('swap'); setTimeout(function () { sub.textContent = text; sub.classList.remove('swap'); }, 260);
-  };
-  var hs = document.documentElement.style, hb = hs.backgroundColor;
-  (function sync() { if (ended) { hs.backgroundColor = hb; return; } hs.backgroundColor = getComputedStyle(el).backgroundColor; requestAnimationFrame(sync); })();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finish = function () {
     if (ended) return; ended = true; timers.forEach(clearTimeout);
     try { localStorage.setItem('loeffel_intro_v1', '1'); } catch (e) {}
-    el.classList.add('out'); setTimeout(function () { el.remove(); }, 800);
+    var col = el.querySelector('.t-col');
+    if (col.animate && !reduce) col.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    el.style.transition = 'opacity .45s ease .2s'; el.style.opacity = '0';
+    setTimeout(function () { el.remove(); }, 700);
   };
-  $('.in-skip').addEventListener('click', finish);
-  // scene 1 — POV: watching a recipe reel, share, copy link
-  var SV = function (d, o) { o = o || {}; return '<svg width="' + (o.s || 28) + '" height="' + (o.s || 28) + '" viewBox="0 0 24 24" fill="' + (o.fill || 'none') + '" stroke="' + (o.fill ? 'none' : '#fff') + '" stroke-width="' + (o.w || 1.9) + '" stroke-linecap="round" stroke-linejoin="round"' + (o.cls ? ' class="' + o.cls + '"' : '') + '>' + d + '</svg>'; };
-  var IC = {
-    heart: '<path d="M12 20.5s-8-4.9-8-11A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 2.9c0 6.1-8 11-8 11z"/>',
-    comment: '<path d="M20.5 11.6a8.5 8.5 0 1 1-3.1-6.6 8.5 8.5 0 0 1 3.1 6.6zM20.5 20.5l-2.6-2.6"/>',
-    send: '<path d="M21.5 2.8 10.4 13.9M21.5 2.8l-6.8 18.4-4.3-7.3-7.4-4.2z"/>',
-    more: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>',
-    camera: '<rect x="3" y="6.5" width="18" height="13.5" rx="3.5"/><circle cx="12" cy="13.2" r="3.7"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/>',
-    note: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
-    home: '<path d="M3.5 10.5 12 3.5l8.5 7V20h-5.5v-6h-6v6H3.5z"/>',
-    search: '<circle cx="10.8" cy="10.8" r="7.2"/><path d="M16.2 16.2 21 21"/>',
-    plus: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>',
-    reels: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.3h18M9.2 3l2.6 5.3M15.2 3l2.6 5.3M10 11.5v6l5-3z"/>',
-    link: '<path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/>',
-    story: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
-    out: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6.5h14V13"/>',
-    dl: '<path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>'
+  el.addEventListener('click', finish);
+  var rows = el.querySelectorAll('.t-row'), slots = el.querySelectorAll('.t-slot');
+  if (!el.animate || reduce) {
+    slots[0].innerHTML = '<span>' + BOOK + '</span>'; slots[1].innerHTML = '<span>' + BASK + '</span>'; slots[2].innerHTML = '<span class="sym">' + SYM + '</span>';
+    el.classList.add('still'); at(1800, finish); return;
+  }
+  var OUT = 'cubic-bezier(.2,.8,.2,1)', BACK = 'cubic-bezier(.34,1.56,.64,1)';
+  var put = function (slot, html, cls, rot, big) {
+    var old = slot.lastElementChild, n = document.createElement('span');
+    if (cls) n.className = cls; n.innerHTML = html || ''; slot.appendChild(n);
+    n.animate([{ transform: 'scale(.3) rotate(' + (rot - 25) + 'deg)', opacity: 0 }, { offset: .6, transform: 'scale(' + (big || 1.12) + ') rotate(' + rot + 'deg)', opacity: 1 }, { transform: 'scale(1) rotate(' + rot + 'deg)', opacity: 1 }], { duration: 320, easing: OUT, fill: 'forwards' });
+    if (old) { old.animate([{ opacity: 1 }, { transform: 'scale(.55) translateY(-14px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }); setTimeout(function () { old.remove(); }, 200); }
+    return n;
   };
-  // friends: own food photos as avatars, a couple without a photo, like a real share list
-  // friends: a few food accounts with photo avatars, the rest on the default profile picture
-  var ppl = [['mina.k', '', 1], ['jonas_cooks', 'pasta', 0], ['lea', '', 0], ['sam.eats', 'gimbap', 1], ['hana', '', 0], ['theo', '', 1], ['yuna', 'salad', 0], ['max', '', 0]];
-  var DEF = '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><circle cx="30" cy="23.5" r="10.5" fill="#fff"/><path d="M10 55c2.5-11 10.6-17.5 20-17.5S47.5 44 50 55a29.5 29.5 0 0 1-40 0z" fill="#fff"/></svg>';
-  var appHTML = '<div class="pv-app"><div class="ap"><div class="ap-card">' + detailMini('', .55) +
-    '</div><div class="ap-head">save it.</div><p class="ap-sub">Ingredients come out clean, in English and German.</p></div></div>';
-  var scrHTML = '<div class="pv-scr"><div class="pv-reel"><img class="pv-vid" src="intro/pancake.jpg" alt=""><div class="pv-shade"></div>' +
-    '<span class="pv-time">9:41</span><span class="pv-title sh">Reels</span><span class="pv-cam-ic">' + SV(IC.camera, { s: 26, cls: 'sh' }) + '</span>' +
-    '<div class="pv-rail"><span>' + SV(IC.heart, { cls: 'sh' }) + '2,418</span><span>' + SV(IC.comment, { cls: 'sh' }) + '86</span><span class="pv-share">' + SV(IC.send, { cls: 'sh' }) + '312<i class="pv-tap"></i></span>' + SV(IC.more, { fill: '#fff', cls: 'sh' }) + '<span class="aud"><img src="intro/pancake.jpg" alt=""></span></div>' +
-    '<div class="pv-info"><div class="pv-user"><i></i>sunday.kitchen<b>Follow</b></div><p class="pv-cap">Fluffy pancakes for slow Sundays 200 g flour, 300 ml milk, 2 eggs… <em>more</em></p><div class="pv-aud">' + SV(IC.note, { s: 15, w: 2 }) + 'sunday.kitchen · Original audio</div></div>' +
-    '<div class="pv-tabs">' + SV(IC.home, { s: 26 }) + SV(IC.search, { s: 26 }) + SV(IC.plus, { s: 26 }) + SV(IC.reels, { s: 26, w: 2.3 }) + '<span class="me"><img src="intro/pasta.jpg" alt=""></span></div>' +
-    '<div class="pv-dim"></div><div class="pv-toast">' + SV(IC.link, { s: 18 }) + 'Link copied</div>' +
-    '<div class="pv-sheet"><i class="pv-handle"></i><div class="pv-search">' + SV(IC.search, { s: 18 }).replace('stroke="#fff"', 'stroke="#A8A8A8"') + 'Search</div><span class="pv-grp">' + SV('<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M18.5 8v6M15.5 11h6"/>', { s: 24 }) + '</span>' +
-      '<div class="pv-ppl">' + ppl.map(function (p) { return '<span><i class="' + (p[2] ? 'on' : '') + (p[1] ? '' : ' def') + '"' + (p[1] ? ' style="background-image:url(intro/' + p[1] + '.jpg)"' : '') + '>' + (p[1] ? '' : DEF) + '</i>' + p[0] + '</span>'; }).join('') + '</div>' +
-      '<div class="pv-acts"><span><u>' + SV(IC.story, { s: 26 }) + '</u>Add to story</span><span class="cp"><u>' + SV(IC.link, { s: 26 }) + '</u>Copy link<i class="pv-tap"></i></span><span><u>' + SV(IC.out, { s: 26 }) + '</u>Share</span><span><u>' + SV(IC.dl, { s: 26 }) + '</u>Download</span></div><i class="pv-homebar"></i></div></div>' + appHTML + '</div>';
-  var pov = document.createElement('div'); pov.className = 'in-pov';
-  pov.innerHTML = '<div class="pv-cam"><div class="pv-phone"></div>' + scrHTML + '<div class="pv-island"></div></div>';
-  el.querySelector('.in-wrap').insertBefore(pov, el.querySelector('.in-wrap').firstChild);
-  el.classList.add('pov');
-  var cam = pov.querySelector('.pv-cam'), scr = pov.querySelector('.pv-scr'), phone = pov.querySelector('.pv-phone'), island = pov.querySelector('.pv-island');
-  // a plain iPhone frame, square to the screen, on a flat Field background
-  var VW = pov.clientWidth, VH = pov.clientHeight;
-  // the screen inside the phone is laid out at this device's own size, so zooming in lands exactly on scene 2
-  var HP = Math.round(VW * 812 / 375); // the phone keeps real iPhone proportions
-  scr.style.width = VW + 'px'; scr.style.height = HP + 'px'; fitCard(pov);
-  var s0 = Math.min(0.64 * VH / HP, 0.7), SW = VW * s0, SH = HP * s0, x0 = (VW - SW) / 2, y0 = (VH - SH) / 2 - VH * 0.02, bz = 5 * s0 + 2;
-  scr.style.transform = 'translate(' + x0.toFixed(2) + 'px,' + y0.toFixed(2) + 'px) scale(' + s0.toFixed(4) + ')';
-  phone.style.cssText = 'left:' + (x0 - bz).toFixed(2) + 'px;top:' + (y0 - bz).toFixed(2) + 'px;width:' + (SW + bz * 2).toFixed(2) + 'px;height:' + (SH + bz * 2).toFixed(2) + 'px;border-radius:' + (40 * s0 + bz).toFixed(2) + 'px';
-  island.style.cssText = 'left:' + (x0 + SW / 2 - 58 * s0).toFixed(2) + 'px;top:' + (y0 + 12 * s0).toFixed(2) + 'px;width:' + (116 * s0).toFixed(2) + 'px;height:' + (34 * s0).toFixed(2) + 'px';
-  var cx = x0 + SW / 2, cy = y0 + SH / 2, tilt = 0, sh = SH;
-  var camT = function (k, r, tx, ty) { var X = tx - k * cx, Y = ty - k * cy; return 'translate(' + X.toFixed(2) + 'px,' + Y.toFixed(2) + 'px) scale(' + k.toFixed(4) + ')'; };
-  var K1 = 1.18, TY = VH * 0.5;
-  var A0 = camT(1, 0, cx, cy), A1 = camT(1.03, 0, cx, cy);
-  cam.style.transform = A0;
-  if (cam.animate) cam.animate([{ transform: A0 }, { transform: A1 }], { duration: 1700, easing: 'cubic-bezier(.3,0,.4,1)', fill: 'forwards' });
-  var tap = function (sel) { var t = scr.querySelector(sel); t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); };
-  at(1350, function () { tap('.pv-share .pv-tap'); });
-  at(1650, function () {
-    scr.classList.add('pv-open');
-    // push in and level the camera so the phone sits square to the screen
-    if (cam.animate) cam.animate([{ transform: A1 }, { transform: camT(K1, -tilt, VW / 2, TY) }], { duration: 900, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
-  });
-  at(2750, function () { tap('.cp .pv-tap'); scr.querySelector('.cp').classList.add('on'); });
-  // "Link copied" lifts off the screen toward the viewer
-  at(2950, function () {
-    scr.querySelector('.cp').classList.remove('on');
-    var t = scr.querySelector('.pv-toast'), r = t.getBoundingClientRect(), pr = pov.getBoundingClientRect();
-    var fl = document.createElement('div'); fl.className = 'pv-float'; fl.innerHTML = t.innerHTML; pov.appendChild(fl);
-    var fs = document.createElement('div'); fs.className = 'pv-floatsh'; pov.appendChild(fs);
-    var fw = fl.offsetWidth, fh = fl.offsetHeight, k0 = r.width / t.offsetWidth, x = r.left - pr.left + r.width / 2, y = r.top - pr.top + r.height / 2;
-    var T = function (dy, sc, rx) { return 'translate(' + (x - fw / 2).toFixed(1) + 'px,' + (y - fh / 2 + dy).toFixed(1) + 'px) perspective(500px) rotateX(' + rx + 'deg) scale(' + sc.toFixed(3) + ')'; };
-    if (!fl.animate) return;
-    fl.animate([{ transform: T(6, k0 * 0.86, 28), opacity: 0, boxShadow: '0 2px 6px rgba(0,0,0,.2)' }, { offset: .55, transform: T(-30, k0 * 1.42, -6), opacity: 1, boxShadow: '0 22px 44px rgba(0,0,0,.42)' }, { transform: T(-24, k0 * 1.34, 0), opacity: 1, boxShadow: '0 18px 38px rgba(0,0,0,.38)' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
-    fs.style.transform = 'translate(' + (x - 75).toFixed(1) + 'px,' + (y - 6).toFixed(1) + 'px)';
-    fs.animate([{ opacity: 0, transform: fs.style.transform + ' scale(.5)' }, { opacity: .55, transform: fs.style.transform + ' scale(' + (k0 * 1.1).toFixed(2) + ')' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards' });
-    at(620, function () {
-      fl.animate([{ transform: T(-24, k0 * 1.34, 0), opacity: 1 }, { transform: T(-80, k0 * 1.1, 0), opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' });
-      fs.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-      setTimeout(function () { fl.remove(); fs.remove(); }, 420);
+  var go = function () {
+    // each line: letters hop up one after another with a small tilt, then the gap opens and the icon pops in
+    [].forEach.call(rows, function (r, i) {
+      var t0 = 150 + i * 450, k = 0;
+      [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
+        var rot = (k % 2 ? 7 : -7);
+        c.animate([{ opacity: 0, transform: 'translateY(26px) rotate(' + rot + 'deg) scale(.9)' }, { offset: .65, opacity: 1, transform: 'translateY(-4px) rotate(' + (-rot / 3) + 'deg) scale(1.02)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: t0 + k * 32, easing: OUT, fill: 'both' });
+        k++;
+      });
+      slots[i].animate([{ width: '0px', margin: '0px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 420, delay: t0 + 220, easing: BACK, fill: 'both' });
     });
-  });
-  // open löffel on the same phone: the recipe builds itself on the screen in the hand
-  at(3700, function () { scr.classList.add('pv-switch'); });
-  // then the camera goes into the screen until the screen is the view
-  at(4900, function () { var zo = { duration: 950, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' };
-    if (phone.animate) { phone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' }); island.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }); el.classList.add('zin'); } else { phone.style.opacity = island.style.opacity = '0'; }
-    if (cam.animate) cam.animate([{ transform: camT(K1, -tilt, VW / 2, TY) }, { transform: 'translate(' + (-x0 / s0).toFixed(2) + 'px,' + (-y0 / s0).toFixed(2) + 'px) scale(' + (1 / s0).toFixed(4) + ')' }], zo);
-    // while the bezel melts away, the iPhone-shaped screen eases into this device's own proportions
-    if (scr.animate && HP !== VH) { scr.animate([{ height: HP + 'px' }, { height: VH + 'px' }], zo); phone.animate([{ height: (SH + bz * 2) + 'px' }, { height: (VH * s0 + bz * 2) + 'px' }], zo); }
-  });
-  requestAnimationFrame(function () { bar(0, 8200); });
-  // scene 2 — the pancake photo becomes the recipe card
-  at(5900, function () {
-    // the phone screen and the real scene 2 line up exactly here, so swap without a visible change
-    el.classList.add('instant', 's2', 'land'); el.classList.remove('pov');
-    heads[0].classList.add('on'); sub.textContent = 'Ingredients come out clean, in English and German.';
-    requestAnimationFrame(function () { requestAnimationFrame(function () { pov.classList.add('gone'); pov.remove(); }); });
-  });
-  // scroll the recipe like a thumb would, down to the ingredients
-  at(6700, function () { var m = el.querySelector('.in-recipe'); if (m) m.classList.add('scrolled'); });
-  // scene 3 — the card turns into the shopping list
-  at(8200, function () { el.classList.add('s3'); bar(1, 2400); head(1, 'One list for every recipe, sorted by the shop you go to.'); });
-  var tick = function (i) { var r = all('.in-shop .check')[i]; if (r) { r.querySelector('input').checked = true; r.classList.add('done'); } };
-  at(9200, function () { tick(0); });
-  at(9550, function () { tick(1); });
-  // scene 4 — spoon it
-  at(10600, function () { el.classList.add('s4'); bar(2, 2300); head(2, 'Step by step, big enough to read from the stove.'); });
-  at(13000, finish);
+    at(150 + 280, function () { put(slots[0], BOOK, '', 0); });
+    at(150 + 450 + 280, function () { put(slots[1], BASK, '', 0); });
+    // spoon: food photos flip through, easing off, then the spoon face settles in
+    var t = 150 + 900 + 300, rots = [-8, 6, -5, 8, -6], gaps = [260, 280, 300, 330, 360];
+    PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j]).style.backgroundImage = 'url(' + u + ')'; }); t += gaps[j]; });
+    at(t, function () { put(slots[2], SYM, 'sym', 0, 1.25); });
+    at(t + 950, finish);
+  };
+  // wait for the headline font so letters don't jump when it arrives
+  var ready = document.fonts && document.fonts.load ? document.fonts.load('40px "Holtwood One SC"') : Promise.resolve();
+  var started = false, start = function () { if (started) return; started = true; go(); };
+  ready.then(start, start); setTimeout(start, 900);
 }
 
 window.__introWanted = /[?&]intro=1/.test(location.search);
