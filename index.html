@@ -2927,6 +2927,9 @@ async function saveShared() {
 function clearShared() { S.shared = null; S.sharedBusy = false; try { sessionStorage.removeItem('rb_shared'); history.replaceState(null, '', location.pathname); } catch (e) {} }
 async function init() {
   S.view = 'login'; S.login = { step: 'email' };
+  let code = location.hash.indexOf('#r=') === 0 ? location.hash.slice(3) : '';
+  try { if (code) sessionStorage.setItem('rb_shared', code); else code = sessionStorage.getItem('rb_shared') || ''; } catch (e) {}
+  if (code) { try { S.shared = await unpackRecipe(code); } catch (e) { S.shared = null; } }
   if (!window.supabase || !CFG.supabaseUrl || !CFG.supabaseAnonKey) { S.view = 'home'; S.dbState = 'off'; S.loaded = true; render(); return; }
   sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
   sb.auth.onAuthStateChange((ev, session) => { if (session && session.user && !S.user) start(session.user); });
@@ -2940,9 +2943,6 @@ async function init() {
   }
   if (authErr && !session) S.login.err = 'Google sign-in didn\'t finish: ' + authErr.replace(/\+/g, ' ');
   if ((back || authErr) && !session) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
-  let code = location.hash.indexOf('#r=') === 0 ? location.hash.slice(3) : '';
-  try { if (code) sessionStorage.setItem('rb_shared', code); else code = sessionStorage.getItem('rb_shared') || ''; } catch (e) {}
-  if (code) { try { S.shared = await unpackRecipe(code); } catch (e) { S.shared = null; } }
   if (session && session.user) start(session.user);
   else if (!S.user) { if (S.shared) S.view = 'shared'; render(); }
 }
