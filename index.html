@@ -888,19 +888,27 @@ function runIntro(force) {
   };
   var go = function () {
     // each line: letters hop up one after another with a small tilt, then the gap opens and the icon pops in
+    // lines overlap and speed up (not on a fixed beat); letters land with a springy squash
+    var T0 = [120, 470, 740];
     [].forEach.call(rows, function (r, i) {
-      var t0 = 150 + i * 450, k = 0;
+      var t0 = T0[i], k = 0;
       [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
-        var rot = (k % 2 ? 7 : -7);
-        c.animate([{ opacity: 0, transform: 'translateY(26px) rotate(' + rot + 'deg) scale(.9)' }, { offset: .65, opacity: 1, transform: 'translateY(-4px) rotate(' + (-rot / 3) + 'deg) scale(1.02)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: t0 + k * 32, easing: OUT, fill: 'both' });
+        var rot = (k % 2 ? 8 : -8), j = [0, 9, -6, 12, 3, -4][k % 6];
+        c.animate([
+          { opacity: 0, transform: 'translateY(34px) rotate(' + rot + 'deg) scale(.86,1.1)' },
+          { offset: .45, opacity: 1, transform: 'translateY(-7px) rotate(' + (-rot / 3) + 'deg) scale(1.04,.96)' },
+          { offset: .7, transform: 'translateY(2px) rotate(' + (rot / 8) + 'deg) scale(.98,1.03)' },
+          { offset: .86, transform: 'translateY(-1px) scale(1.01,.99)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 640, delay: t0 + k * 26 + j, easing: 'cubic-bezier(.25,.9,.35,1)', fill: 'both' });
         k++;
       });
-      slots[i].animate([{ width: '0px', margin: '0px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 420, delay: t0 + 220, easing: BACK, fill: 'both' });
+      slots[i].animate([{ width: '0px', margin: '0px' }, { offset: .7, width: (i === 2 ? 70 : 55) + 'px', margin: '0 5px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 520, delay: t0 + 170, easing: 'cubic-bezier(.3,1.2,.5,1)', fill: 'both' });
     });
-    at(150 + 280, function () { put(slots[0], BOOK, '', 0); });
-    at(150 + 450 + 280, function () { put(slots[1], BASK, '', 0); });
+    at(T0[0] + 230, function () { put(slots[0], BOOK, '', 0); });
+    at(T0[1] + 230, function () { put(slots[1], BASK, '', 0); });
     // spoon: food photos flip through, easing off, then the spoon face settles in
-    var t = 150 + 900 + 300, rots = [-8, 6, -5, 8, -6], gaps = [260, 280, 300, 330, 360];
+    var t = T0[2] + 260, rots = [-8, 6, -5, 8, -6], gaps = [260, 280, 300, 330, 360];
     PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j]).style.backgroundImage = 'url(' + u + ')'; }); t += gaps[j]; });
     at(t, function () { put(slots[2], SYM, 'sym', 0, 1.25); });
     at(t + 950, finish);
