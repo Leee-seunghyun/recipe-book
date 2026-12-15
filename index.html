@@ -542,18 +542,48 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
 @keyframes spWink{0%,100%{transform:none}45%,60%{transform:scaleY(.12)}}
 @keyframes spBlink{0%,90%,100%{transform:none}94%{transform:scaleY(.12)}}
 @keyframes spFade{from{opacity:0;transform:translateY(8px)}}
+.lg2{padding:0 24px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.lg2 .lg-top{padding-top:25.9vh;padding-top:25.9svh;display:flex;flex-direction:column;align-items:center}
+.login.lg2 .lead{text-align:center;margin:28px auto 0;max-width:none}
+.lg2 .lg-bot{margin-top:auto;padding:40px 0 calc(max(24px,13.8svh) - 13px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.lg2 .cta{width:100%;font-weight:500}
+.lg2 .cta svg{flex:0 0 auto}
+.lg2 .terms{font-size:11px;line-height:1.5;color:var(--sub);text-align:center;margin:0}
+.lg2 .terms button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.lg2.lg-enter .lead,.lg2.lg-enter .lg-bot{animation:lgUp .8s cubic-bezier(.12,.9,.18,1) both}
+.lg2.lg-enter .lead{animation-delay:.25s}.lg2.lg-enter .lg-bot{animation-delay:.12s}
+@keyframes lgUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.lg-mail .hl.md{margin-top:22px}
+.lg-mail .lead{margin:12px 0 28px}
+.lg-mail form{display:flex;flex-direction:column;gap:12px}
+.lg-mail .inp.one{height:52px;min-height:0;padding:0 14px;font-size:16px}
+.lg-mail .inp.code{letter-spacing:.3em;font-size:20px;text-align:center}
+.legal .hl.md{margin-top:22px}
+.legal-links{display:flex;gap:16px;margin:22px 0 0}.legal-links .txtbtn{font-size:13px;color:var(--sub);padding:0;height:auto;text-decoration:underline;text-underline-offset:2px}
+.legal .upd{font-size:13px;color:var(--sub);margin:8px 0 6px}
+.legal h2{font-size:16px;font-weight:600;margin:30px 0 8px;letter-spacing:-.01em}
+.legal p,.legal li{font-size:14px;line-height:1.7;color:#5A4D44;margin:0 0 8px}
+.legal ul{margin:0 0 8px;padding-left:18px}
+.legal table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;color:#5A4D44;margin:4px 0 10px}
+.legal th,.legal td{border-top:1px solid var(--line);padding:8px 8px 8px 0;text-align:left;vertical-align:top;word-break:keep-all}
+.legal td:first-child,.legal th:first-child{min-width:76px}
+.legal th{font-weight:600;color:var(--ink)}
+.legal a{color:var(--ink)}
 #intro2{position:fixed;inset:0;z-index:150;background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;color:#3A2A21;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lg2 .t-col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lg2 .tw i{display:inline-block;font-style:normal}
+.lg2 .t-slot{position:relative;width:50px;height:60px;margin:0 4px;flex:0 0 auto}.lg2 .t-slot.big{width:64px}
 #intro2 .t-col{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-24px}
-#intro2 .t-row{display:flex;align-items:center;height:60px}
-#intro2 .tw{font-family:'Holtwood One SC','Pretendard Variable',Pretendard,serif;font-size:min(40px,10.6vw);line-height:48px;letter-spacing:-.03em;white-space:nowrap;margin:0 4px}
+#intro2 .t-row,.lg2 .t-row{display:flex;align-items:center;height:60px}
+#intro2 .tw,.lg2 .tw{font-family:'Holtwood One SC','Pretendard Variable',Pretendard,serif;font-size:min(40px,10.6vw);line-height:48px;letter-spacing:-.03em;white-space:nowrap;margin:0 4px}
 #intro2 .tw i{display:inline-block;font-style:normal;opacity:0}
 #intro2.still .tw i{opacity:1}
 #intro2 .t-slot{position:relative;width:0;height:60px;flex:0 0 auto}
 #intro2.still .t-slot{width:50px;margin:0 4px}#intro2.still .t-slot.big{width:64px}
-#intro2 .t-slot>span{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px}
-#intro2 .t-slot svg{display:block;width:100%;height:100%}
+#intro2 .t-slot>span,.lg2 .t-slot>span{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px}
+#intro2 .t-slot svg,.lg2 .t-slot svg{display:block;width:100%;height:100%}
 #intro2 .t-slot .ph{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:12px;background:#F2EEE7 center/cover;box-shadow:0 8px 16px -4px rgba(58,42,33,.28)}
-#intro2 .t-slot .sym{width:56px;height:56px;margin:-28px 0 0 -28px}
+#intro2 .t-slot .sym,.lg2 .t-slot .sym{width:56px;height:56px;margin:-28px 0 0 -28px}
 #intro{position:fixed;inset:0;z-index:150;background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;color:#3A2A21;overflow:hidden;font-family:inherit;transition:background-color .55s cubic-bezier(.4,0,.2,1),box-shadow .55s cubic-bezier(.4,0,.2,1),color .55s}
 #intro.pov{background:#F2EEE7;box-shadow:0 0 0 100vmax #F2EEE7}
 #intro.pov.zin{background:#FAFAFA;box-shadow:0 0 0 100vmax #FAFAFA;transition:background-color .95s cubic-bezier(.55,0,.2,1),box-shadow .95s cubic-bezier(.55,0,.2,1)}
@@ -791,7 +821,7 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
     [/^No recipe could be read from this\. Include a screenshot that shows the ingredients, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 재료가 보이는 스크린샷을 넣거나 직접 입력해 주세요.$1'], [/^No recipe could be read from this\. Add more of the caption, or fill it in by hand\.(.*)$/, '레시피를 읽지 못했어요. 캡션을 더 붙여 넣거나 직접 입력해 주세요.$1'],
     [/^Google sign-in didn't finish: (.*)$/, 'Google 로그인이 끝나지 않았어요: $1']
   ];
-  var SKIP = '.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,.setup,.sheet.pick,.sheet.settings,script,style,textarea,input';
+  var SKIP = '.t-col,.legal,.lg2 .terms,.hl,.cd-h,.in-head,.sp-wm,.pv-reel,nav.nav,.setup,.sheet.pick,.sheet.settings,script,style,textarea,input';
   var lang = null; try { lang = localStorage.getItem('loeffel_lang'); } catch (e) {}
   if (!lang) lang = 'ko'; // first visit starts in Korean; the choice in setup/settings is saved and wins after that
   var tr = function (s) {
@@ -866,19 +896,32 @@ function runIntro(force) {
   var timers = [], ended = false;
   var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finish = function () {
+  var finish = function (natural) {
     if (ended) return; ended = true; timers.forEach(clearTimeout);
     try { localStorage.setItem('loeffel_intro_v1', '1'); } catch (e) {}
     var col = el.querySelector('.t-col');
+    // the sign-in screen underneath shows the same tagline: slide this one onto it, and let the buttons rise in
+    var target = document.querySelector('#app .lg2 .t-col'), page = target && target.closest('.lg2');
+    if (page) page.classList.add('lg-enter');
+    if (natural === true && target && col.animate && !reduce) {
+      var a = col.getBoundingClientRect(), b = target.getBoundingClientRect();
+      var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = b.top - a.top;
+      target.style.visibility = 'hidden';
+      el.style.pointerEvents = 'none'; el.style.boxShadow = 'none';
+      el.style.transition = 'background-color .35s ease'; el.style.backgroundColor = 'rgba(250,250,250,0)';
+      col.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.15,1)', fill: 'forwards' });
+      setTimeout(function () { target.style.visibility = ''; el.remove(); }, 820);
+      return;
+    }
     if (col.animate && !reduce) col.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
     el.style.transition = 'opacity .45s ease .2s'; el.style.opacity = '0';
     setTimeout(function () { el.remove(); }, 700);
   };
-  el.addEventListener('click', finish);
+  el.addEventListener('click', function () { finish(false); });
   var rows = el.querySelectorAll('.t-row'), slots = el.querySelectorAll('.t-slot');
   if (!el.animate || reduce) {
     slots[0].innerHTML = '<span>' + BOOK + '</span>'; slots[1].innerHTML = '<span>' + BASK + '</span>'; slots[2].innerHTML = '<span class="sym">' + SYM + '</span>';
-    el.classList.add('still'); at(1800, finish); return;
+    el.classList.add('still'); at(1800, function () { finish(false); }); return;
   }
   // motion graph from the reference: a hard, fast start (most of the move in the first ~80ms) and a long soft tail
   var EXPO = 'cubic-bezier(.12,.9,.18,1)';
@@ -907,7 +950,7 @@ function runIntro(force) {
     var t = T0[2] + 260, rots = [-8, 6, -5, 8, -6], holds = [420, 450, 480, 510, 540];
     PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j], holds[j]).style.backgroundImage = 'url(' + u + ')'; }); t += holds[j]; });
     at(t, function () { put(slots[2], SYM, 'sym', 0, 900, 800); });
-    at(t + 1000, finish);
+    at(t + 1000, function () { finish(true); });
   };
   // wait for the headline font so letters don't jump when it arrives
   var ready = document.fonts && document.fonts.load ? document.fonts.load('40px "Holtwood One SC"') : Promise.resolve();
@@ -1293,6 +1336,7 @@ function render() {
   else if (S.view === 'shop') app.innerHTML = shopHTML();
   else if (S.view === 'setup') app.innerHTML = setupHTML();
   else if (S.view === 'shared' && S.shared) app.innerHTML = sharedHTML();
+  else if (S.view === 'legal') app.innerHTML = legalHTML();
   document.documentElement.classList.toggle('dk', S.view === 'add' && !!S.draft && !S.draft.id);
   if (window.__splash && (S.view === 'login' || S.view === 'setup' || S.view === 'shared' || S.loaded)) window.__splash();
   if (a) {
@@ -1824,6 +1868,7 @@ function menuHTML(fresh) {
     return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + ' settings" role="dialog" aria-label="Settings"><h2>' + (ko ? '설정' : 'Settings') + '</h2>' +
       langRowsHTML(ko, window.__lang(), S.settings.names, 'settings') +
       (S.user ? '<div class="eyebrow" style="margin:26px 0 4px">' + (ko ? '계정' : 'Account') + '</div><div class="acct"><span>' + esc(S.user.email || 'Signed in') + '</span><button class="txtbtn" data-act="sign-out">' + (ko ? '로그아웃' : 'Sign out') + '</button></div>' : '') +
+      '<p class="legal-links"><button class="txtbtn" data-act="legal" data-doc="terms">' + (ko ? '이용약관' : 'Terms') + '</button><button class="txtbtn" data-act="legal" data-doc="privacy">' + (ko ? '개인정보 처리방침' : 'Privacy Policy') + '</button></p>' +
       '<div class="acts"><button class="cta" data-act="menu-close">' + (ko ? '완료' : 'Done') + '</button></div></div>';
   }
   if (S.menu === 'confirm-del') return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><h2>Delete this recipe?</h2><p class="hint">It will be removed from your recipe book. This can\'t be undone.</p><div class="acts"><button class="cta alt" data-act="menu-close">Keep</button><button class="cta" data-act="do-del">Delete</button></div></div>';
@@ -2247,7 +2292,10 @@ document.addEventListener('click', (ev) => {
       renderOverlays(); break;
     }
     case 'login-google': loginGoogle(); break;
-    case 'login-back': S.login = { step: 'email', email: S.login.email }; render(); break;
+    case 'login-back': S.login = { step: S.login && S.login.step === 'code' ? 'email' : 'start', email: S.login && S.login.email }; render(); window.scrollTo(0, 0); break;
+    case 'login-email': S.loginEnter = false; S.login = { step: 'email', email: (S.login && S.login.email) || '' }; render(); window.scrollTo(0, 0); { const e = document.getElementById('login-email'); if (e) e.focus(); } break;
+    case 'legal': if (S.menu) { S.menu = null; renderOverlays(); } S.legalFrom = S.view; S.legal = t.dataset.doc === 'privacy' ? 'privacy' : 'terms'; S.view = 'legal'; S.loginEnter = false; render(); window.scrollTo(0, 0); break;
+    case 'legal-close': S.view = S.legalFrom || 'login'; render(); window.scrollTo(0, 0); break;
     case 'sign-out': closeOverlay(() => { S.menu = null; }); if (sb) sb.auth.signOut().finally(() => { try { localStorage.removeItem('rb_settings2'); } catch (e) {} location.reload(); }); break;
     case 'menu-close': {
       if (S.menu === 'settings') {
@@ -2759,27 +2807,132 @@ function setupHTML() {
     '<p class="su-note">' + (ko ? '언어는 설정에서 언제든 변경할 수 있어요.' : 'You can change languages any time in Settings.') + '</p>' +
     '<button type="button" class="cta su-go" data-act="setup-done">' + (ko ? '시작하기' : 'Get started') + '</button></div>';
 }
+const TAG_ICONS = {
+  book: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h24a3 3 0 0 1 3 3v36l-15-9.5L9 44V8a3 3 0 0 1 3-3z" fill="#C9BCA9"/></svg>',
+  bask: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 19a10 10 0 0 1 20 0" fill="none" stroke="#C9BCA9" stroke-width="4.7" stroke-linecap="round"/><path d="M3 17h42v6h-2.6l-3.6 19H9.2L5.6 23H3z" fill="#C9BCA9"/><path d="M19 27v8M29 27v8" stroke="#FAFAFA" stroke-width="3.4" stroke-linecap="round"/></svg>',
+  sym: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18.3" cy="14.5" r="4" fill="#3A2A21"/><circle cx="29.7" cy="14.5" r="4" fill="#3A2A21"/><path d="M7 26H26.4Q29 26 31.45 25.13L41.72 21.46A1.8 1.8 0 0 1 42.93 24.85L31.6 28.9Q28.6 30 25.5 32.95A11 9.5 0 0 1 7 26Z" fill="#3A2A21" stroke="#3A2A21" stroke-width="1.1" stroke-linejoin="round"/></svg>'
+};
+// the intro's last frame, drawn still (same markup and sizes, so the intro can hand over to it without a jump)
+function taglineHTML() {
+  const w = (t) => '<span class="tw">' + t.split('').map((c) => '<i>' + c + '</i>').join('') + '</span>';
+  return '<div class="t-col" aria-label="save it. shop it. spoon it." role="img">' +
+    '<div class="t-row">' + w('save') + '<span class="t-slot"><span>' + TAG_ICONS.book + '</span></span>' + w('it.') + '</div>' +
+    '<div class="t-row"><span class="t-slot"><span>' + TAG_ICONS.bask + '</span></span>' + w('shop') + w('it.') + '</div>' +
+    '<div class="t-row">' + w('spoon') + '<span class="t-slot big"><span class="sym">' + TAG_ICONS.sym + '</span></span>' + w('it.') + '</div></div>';
+}
+const G_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="currentColor"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="currentColor"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" fill="currentColor"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4 5.6-4z" fill="currentColor"/></svg>';
 function loginHTML() {
-  const L = S.login || { step: 'email' };
+  const L = S.login || { step: 'start' }, ko = isKo();
   const err = L.err ? '<p class="err" role="alert">' + esc(L.err) + '</p>' : '';
-  const body = L.step === 'code'
-    ? '<form id="codeform"><p class="hint" style="margin:0">We sent a sign-in code to <span style="color:var(--ink)">' + esc(L.email) + '</span>. It can take a minute to arrive.</p>' +
-      '<label class="field"><span>Code</span><input class="inp code" id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>' +
-      '<button class="cta" type="submit"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Signing in…' : 'Sign in') + '</button>' + err +
-      '<button class="link" type="button" data-act="login-back">Use a different email</button></form>'
-    : '<button class="cta alt" type="button" data-act="login-google">Continue with Google</button>' +
-      '<div class="or">or</div>' +
-      '<form id="loginform"><label class="field"><span>Email</span><input class="inp" id="login-email" type="email" inputmode="email" autocomplete="email" value="' + esc(L.email || '') + '" required></label>' +
-      '<button class="cta" type="submit"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'Sending…' : 'Send sign-in code') + '</button>' + err + '</form>';
-  return '<div class="page login"><div class="topbar"></div>' +
-    '<h1 class="hl">my<br><span class="w">recipes<span class="ic" style="--o:-3.7px">' + I.pot(49, 4.7) + '</span></span></h1>' +
-    '<p class="lead">Save recipes from reels and shorts, and shop for them from one list.</p>' +
-    '<div class="box">' + body + '</div></div>';
+  const back = '<div class="topbar"><button class="iconbtn" data-act="login-back" aria-label="' + (ko ? '뒤로' : 'Back') + '" style="justify-content:flex-start">' + I.back + '</button></div>';
+  if (L.step === 'email') return '<div class="page login lg-mail">' + back +
+    '<h1 class="hl md">' + (ko ? '이메일로 시작하기' : 'Continue with email') + '</h1>' +
+    '<p class="lead">' + (ko ? '입력한 주소로 로그인 코드를 보내드려요.' : 'We\'ll send a sign-in code to this address.') + '</p>' +
+    '<form id="loginform"><input class="inp one" id="login-email" type="email" inputmode="email" autocomplete="email" placeholder="' + (ko ? '이메일 주소' : 'Email address') + '" aria-label="' + (ko ? '이메일 주소' : 'Email address') + '" value="' + esc(L.email || '') + '" required>' +
+    '<button class="cta" type="submit"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? (ko ? '보내는 중…' : 'Sending…') : (ko ? '인증 코드 보내기' : 'Send sign-in code')) + '</button>' + err + '</form></div>';
+  if (L.step === 'code') return '<div class="page login lg-mail">' + back +
+    '<h1 class="hl md">' + (ko ? '인증 코드 입력' : 'Enter the code') + '</h1>' +
+    '<p class="lead">' + (ko ? '<span style="color:var(--ink)">' + esc(L.email) + '</span>으로 보낸 코드를 입력해 주세요. 도착까지 1분 정도 걸릴 수 있어요.' : 'We sent a code to <span style="color:var(--ink)">' + esc(L.email) + '</span>. It can take a minute to arrive.') + '</p>' +
+    '<form id="codeform"><input class="inp one code" id="login-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="' + (ko ? '인증 코드' : 'Code') + '" required>' +
+    '<button class="cta" type="submit"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? (ko ? '로그인 중…' : 'Signing in…') : (ko ? '로그인' : 'Sign in')) + '</button>' + err +
+    '<button class="link" type="button" data-act="login-back">' + (ko ? '다른 이메일 사용하기' : 'Use a different email') + '</button></form></div>';
+  const tLink = (doc, t) => '<button type="button" data-act="legal" data-doc="' + doc + '">' + t + '</button>';
+  return '<div class="page login lg2' + (S.loginEnter ? ' lg-enter' : '') + '">' +
+    '<div class="lg-top">' + taglineHTML() +
+    '<p class="lead">' + (ko ? '릴스·쇼츠 레시피를 저장하고<br>장보기 목록까지 한 번에.' : 'Save recipes from reels and shorts,<br>and shop for them from one list.') + '</p></div>' +
+    '<div class="lg-bot">' +
+    '<button class="cta" type="button" data-act="login-google">' + G_ICON + (ko ? 'Google로 계속하기' : 'Continue with Google') + '</button>' +
+    '<button class="cta alt" type="button" data-act="login-email">' + (ko ? '이메일로 계속하기' : 'Continue with email') + '</button>' + err +
+    '<p class="terms">' + (ko ? '계속하면 ' + tLink('terms', '이용약관') + '과 ' + tLink('privacy', '개인정보 처리방침') + '에 동의하게 돼요.' : 'By continuing you agree to the ' + tLink('terms', 'Terms') + ' and ' + tLink('privacy', 'Privacy Policy') + '.') + '</p>' +
+    '</div></div>';
+}
+const LEGAL_DATE = { ko: '2026년 12월 16일', en: '16 December 2026' };
+const LEGAL_CONTACT = 'https://github.com/leee-seunghyun/recipe-book/issues';
+function legalHTML() {
+  const ko = isKo(), doc = S.legal === 'privacy' ? 'privacy' : 'terms';
+  const link = '<a href="' + LEGAL_CONTACT + '" target="_blank" rel="noopener">' + (ko ? '문의 페이지' : 'contact page') + '</a>';
+  const h = (t) => '<h2>' + t + '</h2>', p = (t) => '<p>' + t + '</p>', ul = (a) => '<ul>' + a.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
+  let title, body;
+  if (doc === 'terms' && ko) {
+    title = '이용약관';
+    body = h('1. 서비스') + p('löffel(이하 "서비스")은 영상·SNS에서 본 레시피를 저장하고, 재료를 정리하고, 장보기 목록으로 모아 보는 웹앱이에요. 개인(운영자: Seung)이 운영하며, 현재 무료로 제공돼요.') +
+      h('2. 계정') + ul(['Google 계정 또는 이메일 인증 코드로 로그인할 수 있어요.', '계정 정보와 로그인 수단은 본인이 관리해야 해요. 다른 사람의 이메일이나 계정을 쓰면 안 돼요.']) +
+      h('3. AI 정리 기능') + ul(['스크린샷·캡션·링크를 넣으면 AI가 레시피 이름, 재료, 조리 순서를 정리해요.', '공정한 이용을 위해 한 사람당 하루 정리 횟수를 제한해요(현재 하루 20회). 횟수는 바뀔 수 있어요.', 'AI 결과는 틀리거나 빠질 수 있어요. 특히 분량, 조리 온도·시간, 알레르기 유발 재료는 원본 레시피와 꼭 비교해 확인해 주세요.']) +
+      h('4. 내가 저장한 콘텐츠') + ul(['직접 입력하거나 저장한 레시피·사진·메모의 권리는 이용자에게 있어요. 운영자는 서비스를 제공하는 데 필요한 범위에서만 저장하고 처리해요.', '영상과 원본 레시피의 저작권은 원작자에게 있어요. 저장한 내용은 개인적인 요리와 기록 용도로 써 주세요.', '레시피 공유 링크를 만들면 링크를 가진 누구나 그 레시피 내용을 볼 수 있어요. 공유 전에 내용을 확인해 주세요.']) +
+      h('5. 하지 말아야 할 것') + ul(['다른 사람의 권리를 침해하거나 불법적인 콘텐츠를 올리는 것', '자동화된 방법으로 AI 기능을 대량으로 호출하거나 서비스에 과도한 부담을 주는 것', '서비스의 보안을 우회하거나 다른 이용자의 데이터에 접근하려는 것']) +
+      h('6. 서비스 변경과 중단') + p('기능은 예고 없이 바뀌거나 추가·종료될 수 있어요. 서비스를 종료할 때는 가능한 한 미리 앱에서 알리고, 저장한 레시피를 확인할 시간을 드릴게요.') +
+      h('7. 책임의 한계') + p('서비스는 "있는 그대로" 제공돼요. 운영자는 서비스를 안정적으로 운영하려고 노력하지만, 오류나 데이터 손실이 전혀 없다고 보장할 수는 없어요. 법이 허용하는 범위에서 서비스 이용으로 생긴 간접적인 손해에 대해서는 책임지지 않아요.') +
+      h('8. 이용 중지와 탈퇴') + p('이 약관을 어기면 이용이 제한될 수 있어요. 언제든 탈퇴를 요청할 수 있고, 요청하면 계정과 저장한 데이터를 삭제해요. 탈퇴와 데이터 삭제 요청은 ' + link + '에서 받아요.') +
+      h('9. 약관 변경') + p('약관이 바뀌면 시행 전에 앱에서 알려 드려요. 바뀐 약관이 시행된 뒤에도 계속 이용하면 바뀐 약관에 동의한 것으로 봐요.') +
+      h('10. 준거법') + p('이 약관은 대한민국 법을 따라요.');
+  } else if (doc === 'terms') {
+    title = 'Terms of Use';
+    body = h('1. The service') + p('löffel (the "service") is a web app for saving recipes you find in videos and social media, tidying up their ingredients and collecting them into one shopping list. It is run by an individual (operator: Seung) and is currently free.') +
+      h('2. Your account') + ul(['You can sign in with a Google account or with a code sent to your email.', 'Keep your sign-in method safe, and only use an email address or account that is yours.']) +
+      h('3. AI tidy-up') + ul(['When you add screenshots, a caption or a link, an AI model writes out the recipe name, ingredients and steps.', 'To keep it fair, the number of tidy-ups per person per day is limited (currently 20). This limit may change.', 'AI results can be wrong or incomplete. Always check amounts, cooking temperatures and times, and allergens against the original recipe.']) +
+      h('4. Your content') + ul(['Recipes, photos and notes you enter or save remain yours. The operator only stores and processes them as needed to run the service.', 'Videos and original recipes belong to their creators. Use what you save for your own cooking and notes.', 'A recipe share link can be opened by anyone who has it. Check what a recipe contains before you share it.']) +
+      h('5. Things not to do') + ul(['Upload content that is illegal or infringes on other people\'s rights.', 'Call the AI feature in bulk with automated tools, or put excessive load on the service.', 'Try to bypass the service\'s security or reach other people\'s data.']) +
+      h('6. Changes and shutdown') + p('Features may change, be added or be removed without notice. If the service is shut down, notice will be given in the app as early as possible, with time to look through your saved recipes.') +
+      h('7. Limitation of liability') + p('The service is provided "as is". The operator tries to keep it running reliably but cannot promise it will be free of errors or data loss. To the extent the law allows, the operator is not liable for indirect damage arising from use of the service.') +
+      h('8. Suspension and leaving') + p('Breaking these terms can lead to your access being limited. You can ask to close your account at any time, and your account and saved data will then be deleted. Requests go through the ' + link + '.') +
+      h('9. Changes to these terms') + p('If these terms change, you will be told in the app before the change takes effect. Continuing to use the service after that means you accept the new terms.') +
+      h('10. Governing law') + p('These terms are governed by the laws of the Republic of Korea.');
+  } else if (ko) {
+    title = '개인정보 처리방침';
+    body = p('löffel(이하 "서비스")은 이용자의 개인정보를 필요한 만큼만 수집하고, 아래 목적에만 사용해요.') +
+      h('1. 수집하는 정보') + '<table><tr><th>언제</th><th>항목</th></tr>' +
+        '<tr><td>로그인할 때</td><td>이메일 주소. Google로 로그인하면 Google이 알려 주는 이름과 프로필 사진도 함께 받을 수 있어요.</td></tr>' +
+        '<tr><td>서비스를 쓸 때</td><td>저장한 레시피(이름, 재료, 조리 순서, 메모, 커버 사진, 영상 링크), 장보기 목록, 마트 목록, 언어 등 설정, 하루 AI 정리 횟수</td></tr>' +
+        '<tr><td>AI 정리를 쓸 때</td><td>올린 스크린샷, 붙여 넣은 캡션과 링크</td></tr>' +
+        '<tr><td>자동으로</td><td>접속 기록과 IP 주소 같은 기술 정보(호스팅·인프라 업체가 처리)</td></tr></table>' +
+      h('2. 이용 목적') + ul(['로그인과 계정 관리', '레시피와 장보기 목록을 저장하고 여러 기기에서 동기화', 'AI로 레시피를 정리하고 재료 이름 번역', '하루 이용 횟수 제한 등 남용 방지와 오류 해결']) +
+      p('광고나 마케팅에 쓰지 않고, 개인정보를 판매하지 않아요.') +
+      h('3. 처리를 맡기는 곳과 국외 이전') + p('서비스 운영을 위해 아래 업체가 정보를 처리해요. 이 업체들의 서버는 미국 등 해외에 있을 수 있고, 서비스를 쓰는 동안 인터넷으로 전송돼요.') +
+        '<table><tr><th>업체</th><th>하는 일</th><th>전달되는 정보</th></tr>' +
+        '<tr><td>Supabase</td><td>로그인, 데이터 저장</td><td>이메일, 저장한 레시피와 설정</td></tr>' +
+        '<tr><td>Anthropic (Claude)</td><td>AI 레시피 정리, 재료 번역</td><td>AI 정리에 넣은 스크린샷·캡션·링크, 번역할 재료 이름</td></tr>' +
+        '<tr><td>Google</td><td>Google 로그인(선택 시), 글꼴 제공</td><td>Google 로그인 정보, 접속 기술 정보</td></tr>' +
+        '<tr><td>GitHub · jsDelivr</td><td>웹사이트와 라이브러리 제공</td><td>접속 기술 정보</td></tr>' +
+        '<tr><td>YouTube · TikTok</td><td>영상 링크의 썸네일 불러오기</td><td>입력한 영상 링크, 접속 기술 정보</td></tr></table>' +
+      h('4. 보관 기간') + p('탈퇴를 요청할 때까지 보관하고, 요청하면 지체 없이 삭제해요. 법령에서 따로 보관하도록 정한 정보가 있으면 그 기간 동안만 보관해요. 레시피를 지우면 해당 레시피는 바로 삭제돼요.') +
+      h('5. 기기에 저장되는 정보') + p('언어 설정, 인트로 확인 여부, 번역 결과 같은 일부 정보는 브라우저의 로컬 저장소에 저장돼요. 광고나 추적용 쿠키는 쓰지 않아요. 브라우저 설정에서 언제든 지울 수 있어요.') +
+      h('6. 이용자의 권리') + p('내 정보를 확인하거나, 고치거나, 삭제하거나, 처리를 멈춰 달라고 요청할 수 있어요. 레시피와 설정은 앱에서 바로 고치거나 지울 수 있고, 계정 삭제를 비롯한 다른 요청은 ' + link + '에서 받아요.') +
+      h('7. 안전하게 지키는 방법') + ul(['모든 통신은 암호화(HTTPS)돼요.', '저장된 데이터는 로그인한 본인 계정에 연결돼 보관되고, 운영자는 서비스 운영과 문의 처리에 필요할 때만 확인해요. 공유 링크를 만든 레시피는 링크를 가진 사람이 볼 수 있어요.']) +
+      h('8. 만 14세 미만') + p('서비스는 만 14세 이상을 대상으로 해요.') +
+      h('9. 개인정보 보호책임자와 문의') + p('개인정보 보호책임자: Seung (운영자)<br>문의: ' + link) +
+      h('10. 바뀔 때') + p('이 방침이 바뀌면 시행 전에 앱에서 알려 드려요.');
+  } else {
+    title = 'Privacy Policy';
+    body = p('löffel (the "service") collects only the personal information it needs, and uses it only for the purposes below.') +
+      h('1. What is collected') + '<table><tr><th>When</th><th>What</th></tr>' +
+        '<tr><td>When you sign in</td><td>Your email address. If you sign in with Google, the name and profile picture Google shares may also be received.</td></tr>' +
+        '<tr><td>When you use the app</td><td>Saved recipes (name, ingredients, steps, notes, cover photo, video link), shopping list, shops, settings such as language, and your daily AI tidy-up count</td></tr>' +
+        '<tr><td>When you use AI tidy-up</td><td>The screenshots you upload and the captions and links you paste</td></tr>' +
+        '<tr><td>Automatically</td><td>Technical data such as access logs and IP address (handled by hosting and infrastructure providers)</td></tr></table>' +
+      h('2. Why it is used') + ul(['Signing in and managing your account', 'Saving recipes and the shopping list and syncing them across devices', 'Tidying up recipes with AI and translating ingredient names', 'Preventing abuse, such as the daily limit, and fixing errors']) +
+      p('It is not used for advertising or marketing, and it is never sold.') +
+      h('3. Providers and transfers abroad') + p('These providers process data to run the service. Their servers may be outside your country, for example in the United States, and data is sent to them over the internet while you use the service.') +
+        '<table><tr><th>Provider</th><th>Role</th><th>Data</th></tr>' +
+        '<tr><td>Supabase</td><td>Sign-in, data storage</td><td>Email, saved recipes and settings</td></tr>' +
+        '<tr><td>Anthropic (Claude)</td><td>AI recipe tidy-up, ingredient translation</td><td>Screenshots, captions and links you give to AI tidy-up; ingredient names to translate</td></tr>' +
+        '<tr><td>Google</td><td>Google sign-in (if chosen), fonts</td><td>Google sign-in details, technical data</td></tr>' +
+        '<tr><td>GitHub · jsDelivr</td><td>Hosting the website and libraries</td><td>Technical data</td></tr>' +
+        '<tr><td>YouTube · TikTok</td><td>Loading thumbnails for video links</td><td>The video link you add, technical data</td></tr></table>' +
+      h('4. How long it is kept') + p('Data is kept until you ask to close your account, and is then deleted without delay, except where the law requires something to be kept for a set time. A recipe you delete is removed straight away.') +
+      h('5. Data on your device') + p('Some things, such as your language, whether you have seen the intro, and translation results, are kept in your browser\'s local storage. No advertising or tracking cookies are used. You can clear this in your browser settings at any time.') +
+      h('6. Your rights') + p('You can ask to see, correct or delete your information, or to stop it being processed. Recipes and settings can be changed or deleted in the app; for anything else, including deleting your account, use the ' + link + '.') +
+      h('7. How it is protected') + ul(['All traffic is encrypted (HTTPS).', 'Stored data is tied to your own account, and the operator only looks at it when needed to run the service or answer a request. A recipe you share by link can be seen by anyone with the link.']) +
+      h('8. Children') + p('The service is meant for people aged 14 and over.') +
+      h('9. Contact') + p('Person responsible for personal information: Seung (operator)<br>Contact: ' + link) +
+      h('10. Changes') + p('If this policy changes, you will be told in the app before the change takes effect.');
+  }
+  return '<div class="page legal"><div class="topbar"><button class="iconbtn" data-act="legal-close" aria-label="' + (ko ? '뒤로' : 'Back') + '" style="justify-content:flex-start">' + I.back + '</button></div>' +
+    '<h1 class="hl md">' + title + '</h1><p class="upd">' + (ko ? '시행일: ' + LEGAL_DATE.ko : 'Effective ' + LEGAL_DATE.en) + '</p>' + body + '</div>';
 }
 async function loginGoogle() {
   if (!sb) return;
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-  if (error) { S.login = Object.assign({}, S.login, { err: 'Google sign-in isn\'t available right now. Use your email instead.' }); render(); }
+  if (error) { S.login = Object.assign({ step: 'start' }, S.login, { err: 'Google sign-in isn\'t available right now. Use your email instead.' }); render(); }
 }
 async function sendCode() {
   const v = ((document.getElementById('login-email') || {}).value || '').trim();
@@ -2850,7 +3003,7 @@ async function saveShared() {
 }
 function clearShared() { S.shared = null; S.sharedBusy = false; try { sessionStorage.removeItem('rb_shared'); history.replaceState(null, '', location.pathname); } catch (e) {} }
 async function init() {
-  S.view = 'login'; S.login = { step: 'email' };
+  S.view = 'login'; S.login = { step: 'start' };
   let code = location.hash.indexOf('#r=') === 0 ? location.hash.slice(3) : '';
   try { if (code) sessionStorage.setItem('rb_shared', code); else code = sessionStorage.getItem('rb_shared') || ''; } catch (e) {}
   if (code) { try { S.shared = await unpackRecipe(code); } catch (e) { S.shared = null; } }
