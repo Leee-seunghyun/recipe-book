@@ -888,8 +888,8 @@ function runIntro(force) {
   };
   var go = function () {
     // each line: letters hop up one after another with a small tilt, then the gap opens and the icon pops in
-    // lines overlap and speed up (not on a fixed beat); letters land with a springy squash
-    var T0 = [120, 470, 740];
+    // one line every 0.45s; letters land with a springy squash
+    var T0 = [150, 600, 1050];
     [].forEach.call(rows, function (r, i) {
       var t0 = T0[i], k = 0;
       [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
@@ -908,7 +908,7 @@ function runIntro(force) {
     at(T0[0] + 230, function () { put(slots[0], BOOK, '', 0); });
     at(T0[1] + 230, function () { put(slots[1], BASK, '', 0); });
     // spoon: food photos flip through, easing off, then the spoon face settles in
-    var t = T0[2] + 260, rots = [-8, 6, -5, 8, -6], gaps = [260, 280, 300, 330, 360];
+    var t = T0[2] + 300, rots = [-8, 6, -5, 8, -6], gaps = [260, 280, 300, 330, 360];
     PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j]).style.backgroundImage = 'url(' + u + ')'; }); t += gaps[j]; });
     at(t, function () { put(slots[2], SYM, 'sym', 0, 1.25); });
     at(t + 950, finish);
