@@ -491,6 +491,19 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .su-opt.on{background:#F0EFED}
 .su-opt:not(.on):active{background:#F6F5F3}
 .setup{position:relative}
+.sh .sh-eye{margin:6px 0 14px;font-size:13px;color:var(--sub)}
+.sh .sh-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--field)}
+.sh .sh-cover.ph{height:auto}
+.sh .sh-name{margin:20px 0 4px;font-size:28px;font-weight:500;letter-spacing:-.6px;line-height:1.2}
+.sh .sh-meta{margin:0;font-size:14px;color:var(--sub)}
+.sh-ings{list-style:none;margin:0;padding:0}
+.sh-ings li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sh-ings .nm small{margin-left:6px;font-size:13px;color:var(--sub)}
+.sh-ings .am{flex:none;font-size:13px;color:var(--sub)}
+.sh-steps{list-style:none;margin:0;padding:0 0 110px;display:flex;flex-direction:column;gap:14px}
+.sh-steps li{display:flex;gap:12px;align-items:flex-start}
+.sh-steps .sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sh-steps p{margin:0;font-size:15px;line-height:1.55}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -737,7 +750,7 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
     'Cooking finished':'요리 완료','Cooking mode':'요리 모드','Go to next step':'다음 단계로','Take a photo':'사진 찍기','Saving photo…':'사진 저장 중…','Take a photo of your dish':'완성한 요리 사진 찍기','Close without a photo':'사진 없이 닫기','Photo saved as the recipe cover':'사진을 레시피 커버로 저장했어요','Enjoy your meal!':'맛있게 드세요!','Added':'담았어요','Continue':'계속',
     'Video link':'영상 링크','Paste an Instagram or YouTube link':'인스타그램이나 유튜브 링크 붙여 넣기','Caption or video description':'캡션 또는 영상 설명','Caption text':'캡션 텍스트','Copy the caption from Instagram, or the description from YouTube, and paste it here.':'인스타그램 캡션이나 유튜브 영상 설명을 복사해서 여기에 붙여 넣어 주세요.',
     'Screenshots':'스크린샷','Choose screenshots':'스크린샷 선택','Choose recipe screenshots (up to 10)':'레시피 스크린샷 선택 (최대 10장)','Hold a screenshot and drag to change the order.':'스크린샷을 길게 눌러 끌면 순서를 바꿀 수 있어요.',"Reading screenshots isn't available in this view. Paste the caption text instead.":'이 화면에서는 스크린샷을 읽을 수 없어요. 캡션 텍스트를 붙여 넣어 주세요.',
-    "The video itself can't be read from the link, so the recipe comes from the text or screenshots you add.":'링크만으로는 영상을 읽을 수 없어서, 붙여 넣은 텍스트나 스크린샷으로 레시피를 만들어요.','Video link (optional)':'영상 링크 (선택)','Sort out ingredients':'재료 정리하기','Fill in by hand instead':'직접 입력하기','Reading the recipe…':'레시피를 읽는 중…','Putting the recipe together…':'레시피를 정리하는 중…',
+    "The video itself can't be read from the link, so the recipe comes from the text or screenshots you add.":'링크만으로는 영상을 읽을 수 없어서, 붙여 넣은 텍스트나 스크린샷으로 레시피를 만들어요.','Video link (optional)':'영상 링크 (선택)','Share recipe':'레시피 공유','Edit recipe':'레시피 수정','Sort out ingredients':'재료 정리하기','Fill in by hand instead':'직접 입력하기','Reading the recipe…':'레시피를 읽는 중…','Putting the recipe together…':'레시피를 정리하는 중…',
     'Paste the caption or description first.':'먼저 캡션이나 설명을 붙여 넣어 주세요.','Choose at least one screenshot first.':'스크린샷을 한 장 이상 선택해 주세요.',"One of the screenshots couldn't be read. Remove it or try a different one.":'스크린샷 하나를 읽지 못했어요. 빼거나 다른 스크린샷으로 바꿔 주세요.','Up to 10 screenshots — the extra ones were left out.':'스크린샷은 10장까지예요. 나머지는 빠졌어요.',"Screenshots can't be sent from this view. Paste the caption instead.":'이 화면에서는 스크린샷을 보낼 수 없어요. 캡션을 붙여 넣어 주세요.',
     "Automatic sorting isn't available in this view.":'이 화면에서는 자동 정리를 쓸 수 없어요.',"Automatic sorting isn't set up yet. Fill the recipe in by hand for now.":'자동 정리가 아직 준비되지 않았어요. 지금은 직접 입력해 주세요.',"Automatic sorting wasn't allowed. You can fill the recipe in by hand.":'자동 정리가 허용되지 않았어요. 직접 입력할 수 있어요.',"You've used today's automatic reads. Try again tomorrow, or fill the recipe in by hand.":'오늘 자동 정리 횟수를 다 썼어요. 내일 다시 시도하거나 직접 입력해 주세요.',
     'Too many requests just now. Wait a minute and try again.':'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.','The connection dropped. Try again.':'연결이 끊겼어요. 다시 시도해 주세요.','Your session ended. Sign out and sign in again.':'로그인이 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요.',
@@ -1339,6 +1352,7 @@ const I = {
   pen: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.3-4.7L15.6 5l3.4 3.4-9.8 9.8zM13.4 7.2l3.4 3.4"/></svg>',
   pencil: (w, sw) => '<svg width="' + w + '" height="' + w + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><g class="i-pen"><path d="M12 35l2.5-9L31 9.5l6.5 6.5L21 32.5zM27 13.5l6.5 6.5"/></g><path class="i-line" d="M8 42h32"/></svg>',
   back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5V20h14v-7.5"/></svg>',
   close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   more: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
   play: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
@@ -1358,8 +1372,9 @@ function render() {
   else if (S.view === 'add') { app.innerHTML = addHTML(); growSteps(); if (S.draft && S.draft.url) queueThumb(); }
   else if (S.view === 'shop') app.innerHTML = shopHTML();
   else if (S.view === 'setup') app.innerHTML = setupHTML();
+  else if (S.view === 'shared' && S.shared) app.innerHTML = sharedHTML();
   document.documentElement.classList.toggle('dk', S.view === 'add' && !!S.draft && !S.draft.id);
-  if (window.__splash && (S.view === 'login' || S.view === 'setup' || S.loaded)) window.__splash();
+  if (window.__splash && (S.view === 'login' || S.view === 'setup' || S.view === 'shared' || S.loaded)) window.__splash();
   if (a) {
     app.querySelectorAll(':scope > .page, :scope > .hero').forEach((el) => el.classList.add('a-' + a));
     app.querySelectorAll('.hl .ic').forEach((el) => el.classList.add('ic-in'));
@@ -1726,6 +1741,7 @@ function addHTML() {
       '<label class="field"><span>Video link (optional)</span><input class="inp" data-f="url" type="url" inputmode="url" placeholder="Paste an Instagram or YouTube link" value="' + esc(d.url) + '" autocomplete="off"></label>' +
       (d.err ? '<p class="err" role="alert">' + esc(d.err) + '</p>' : '') +
       '<button class="cta' + (d.busy ? ' busy' : '') + '" data-act="extract"' + (d.busy || !sample ? ' disabled' : '') + '>' + (d.busy ? '<span class="spin"></span> ' + esc(d.progress || 'Reading the recipe…') : 'Sort out ingredients') + '</button>' +
+      (DAILY_MAX - usedToday() <= 5 ? '<p class="hint" style="text-align:center;margin:-4px 0 0">' + (isKo() ? '오늘 남은 정리 ' + Math.max(0, DAILY_MAX - usedToday()) + '번' : Math.max(0, DAILY_MAX - usedToday()) + ' left today') + '</p>' : '') +
       (!sample ? '<p class="hint">Automatic sorting isn\'t available in this view.</p>' : '') +
       '<button class="link" data-act="manual" style="align-self:flex-start">Fill in by hand instead</button>' +
       '</div></div>';
@@ -1890,7 +1906,7 @@ function menuHTML(fresh) {
   }
   if (S.menu === 'confirm-del') return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><h2>Delete this recipe?</h2><p class="hint">It will be removed from your recipe book. This can\'t be undone.</p><div class="acts"><button class="cta alt" data-act="menu-close">Keep</button><button class="cta" data-act="do-del">Delete</button></div></div>';
   if (S.menu === 'confirm-clear') return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><h2>Clear the shopping list?</h2><div class="acts"><button class="cta alt" data-act="menu-close">Cancel</button><button class="cta" data-act="do-clear">Clear</button></div></div>';
-  return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><div class="menu"><button data-act="edit">' + I.pen + 'Edit recipe</button><button class="danger" data-act="ask-del" style="border-bottom:0">' + I.trash + 'Delete recipe</button></div><button class="cta alt" data-act="menu-close" style="width:100%;margin-top:14px">Cancel</button></div>';
+  return '<button class="scrim" data-act="menu-close" aria-label="Close"></button><div class="' + cls + '" role="dialog"><div class="menu"><button data-act="share-recipe">' + I.share + 'Share recipe</button><button data-act="edit">' + I.pen + 'Edit recipe</button><button class="danger" data-act="ask-del" style="border-bottom:0">' + I.trash + 'Delete recipe</button></div><button class="cta alt" data-act="menu-close" style="width:100%;margin-top:14px">Cancel</button></div>';
 }
 function cookDoneHTML(r, fresh) {
   const n = (r.steps || []).length;
@@ -2048,11 +2064,19 @@ function applyExtraction(out) {
   const st = (Array.isArray(out.steps) ? out.steps : []).map((s) => String(s).trim()).filter(Boolean);
   d.stepTokens = st; d.stepsDirty = false; d.steps = st.map(stepPlain).join('\n');
 }
+/* each person can sort out a limited number of recipes per day (protects the AI budget while the app is free) */
+const DAILY_MAX = 20;
+const todayKey = () => { const t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); };
+S.usage = (() => { try { return JSON.parse(localStorage.getItem('rb_usage') || 'null') || {}; } catch (e) { return {}; } })();
+const usedToday = () => (S.usage && S.usage.day === todayKey() ? +S.usage.n || 0 : 0);
+function bumpUsage() { S.usage = { day: todayKey(), n: usedToday() + 1 }; lsSet('usage', JSON.stringify(S.usage)); if (db) writeDoc('meta/usage', S.usage).catch(() => {}); }
 async function extract() {
   const d = S.draft;
   if (!sample) return;
   const useShots = d.mode === 'shots' && d.files.length && canImages;
   if (!useShots && !d.text.trim()) { d.err = d.mode === 'shots' ? 'Choose at least one screenshot first.' : 'Paste the caption or description first.'; render(); return; }
+  if (usedToday() >= DAILY_MAX) { d.err = isKo() ? '레시피 정리는 하루 ' + DAILY_MAX + '번까지 할 수 있어요. 내일 다시 이용해 주세요. 직접 입력은 지금도 할 수 있어요.' : 'You can sort out up to ' + DAILY_MAX + ' recipes a day. Try again tomorrow, or enter this one by hand.'; render(); return; }
+  bumpUsage();
   d.busy = true; d.err = ''; d.progress = ''; render();
   try {
     let out;
@@ -2291,7 +2315,7 @@ document.addEventListener('click', (ev) => {
       if (db) writeDoc('meta/settings', S.settings).catch(() => {});
       if (S.setup.lang === 'en' && was === 'ko') { window.__setLang('en', true); break; }
       window.__setLang(S.setup.lang);
-      S.setup = null; S.view = 'home'; S.anim = 'fade'; render(); break;
+      S.setup = null; S.view = S.shared ? 'shared' : 'home'; S.anim = 'fade'; render(); break;
     }
     case 'set-lang': if (t.dataset.v !== window.__lang()) window.__setLang(t.dataset.v, true); break;
     case 'set-name': {
@@ -2329,6 +2353,9 @@ document.addEventListener('click', (ev) => {
     case 'ing-all': if (S.draft) { const y = window.scrollY; S.draft.ingAll = !S.draft.ingAll; render(); if (!S.draft.ingAll) { const b = app.querySelector('.ing-more'); if (b) b.scrollIntoView({ block: 'center' }); } else window.scrollTo(0, y); } break;
     case 'step-add': if (S.draft) { const l = stepLines(S.draft); if (l[l.length - 1].trim() || l.length === 0) l.push(''); S.draft.steps = l.join('\n'); S.draft.stepsDirty = true; redrawSteps(l.length - 1); } break;
     case 'step-rm': if (S.draft) { const l = stepLines(S.draft); l.splice(+t.dataset.i, 1); S.draft.steps = (l.length ? l : ['']).join('\n'); S.draft.stepsDirty = true; redrawSteps(); } break;
+    case 'share-recipe': { const r = currentRecipe(); closeOverlay(() => { S.menu = null; }); if (r) shareRecipe(r); break; }
+    case 'shared-close': clearShared(); S.view = S.user ? 'home' : 'login'; render(); break;
+    case 'shared-save': if (!S.user) { S.view = 'login'; render(); } else saveShared(); break;
     case 'cover-sheet': S.menu = 'cover'; renderOverlays(); break;
     case 'cover-default': { const d = S.draft; if (!d) break; d.cover = null; d.coverAuto = false; d.coverOff = true; const el = app.querySelector('.coverw'); if (el) el.outerHTML = coverFieldHTML(d); closeOverlay(() => { S.menu = null; }); break; }
     case 'manual': S.draft.step = 'review'; S.draft.err = ''; nav('add', 'push'); break;
@@ -2849,6 +2876,55 @@ async function verifyCode() {
   start(data.session.user);
 }
 
+/* ---------- share a recipe as a link: the recipe itself travels inside the link, nothing is made public ---------- */
+const b64u = (bytes) => { let s = ''; bytes.forEach((b) => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (t) => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+async function packRecipe(r) {
+  const j = JSON.stringify({ v: 1, n: r.name || '', u: r.url || '', s: r.servings || 2, t: r.timeMin || null, g: r.tags || [], i: (r.ingredients || []).map((i) => [i.ko || '', i.de || '', typeof i.qty === 'number' ? i.qty : null, i.unit || '', i.note || '']), st: r.steps || [], k: !!r.stepsTok });
+  const raw = new TextEncoder().encode(j);
+  if (window.CompressionStream) { try { const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return '1' + b64u(new Uint8Array(buf)); } catch (e) {} }
+  return '0' + b64u(raw);
+}
+async function unpackRecipe(code) {
+  let bytes = unb64u(code.slice(1));
+  if (code[0] === '1') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  const o = JSON.parse(new TextDecoder().decode(bytes));
+  return { name: String(o.n || '').slice(0, 120), url: o.u || '', servings: o.s || 2, timeMin: o.t || null, tags: (o.g || []).slice(0, 6), ingredients: (o.i || []).map((a) => ({ ko: a[0] || '', de: a[1] || '', qty: typeof a[2] === 'number' ? a[2] : null, unit: a[3] || '', note: a[4] || '' })), steps: o.st || [], stepsTok: !!o.k };
+}
+async function shareRecipe(r) {
+  const ko = isKo();
+  let url;
+  try { url = location.origin + location.pathname + '#r=' + await packRecipe(r); } catch (e) { toast(ko ? '링크를 만들지 못했어요' : 'Couldn’t make a link'); return; }
+  const text = ko ? 'löffel에서 「' + r.name + '」 레시피를 공유했어요' : r.name + ' — a recipe from löffel';
+  if (navigator.share) { try { await navigator.share({ title: r.name, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast(ko ? '링크를 복사했어요' : 'Link copied'); } catch (e) { window.prompt(ko ? '이 링크를 복사하세요' : 'Copy this link', url); }
+}
+function sharedHTML() {
+  const r = S.shared, ko = isKo();
+  const id = ytId(r.url);
+  const cover = id ? '<img class="sh-cover" src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="">' : '<div class="sh-cover ph dflt' + coverCls(r) + '"></div>';
+  const meta = [r.timeMin ? (ko ? r.timeMin + '분' : r.timeMin + ' min') : '', ko ? r.servings + '인분' : r.servings + ' servings'].filter(Boolean).join(' · ');
+  const ings = r.ingredients.map((i) => '<li><span class="nm">' + nameHTML(i) + '</span><span class="am">' + esc(fmtAmount(i.qty, i.unit, i.note)) + '</span></li>').join('');
+  const steps = r.steps.map((t, k) => '<li><span class="sn">' + (k + 1) + '</span><p>' + esc(r.stepsTok ? stepPlain(t) : t) + '</p></li>').join('');
+  return '<div class="page sh"><div class="topbar"><button class="iconbtn" data-act="shared-close" aria-label="' + (ko ? '닫기' : 'Close') + '">' + I.close + '</button></div>' +
+    '<p class="sh-eye">' + (ko ? '공유받은 레시피' : 'A recipe shared with you') + '</p>' + cover +
+    '<h1 class="sh-name">' + esc(r.name) + '</h1><p class="sh-meta">' + esc(meta) + '</p>' +
+    (r.tags.length ? '<div class="tagrow" style="margin-top:10px">' + r.tags.map((t) => '<span class="chip">' + esc(t) + '</span>').join('') + '</div>' : '') +
+    '<div class="sech" style="margin-top:34px">' + (ko ? '재료' : 'Ingredients') + '</div><ul class="sh-ings">' + ings + '</ul>' +
+    (steps ? '<div class="sech" style="margin-top:34px;border:0;padding-bottom:16px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sh-steps">' + steps + '</ol>' : '') +
+    (r.url ? '<a class="link" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:22px;font-size:14px">' + (ko ? '원본 영상 보기' : 'Watch the original video') + '</a>' : '') +
+    '</div><div class="bar"><button class="cta" data-act="shared-save"' + (S.sharedBusy ? ' disabled' : '') + '>' + (S.user ? (ko ? '내 레시피북에 저장' : 'Save to my recipes') : (ko ? 'löffel 시작하고 저장하기' : 'Start löffel and save')) + '</button></div>';
+}
+async function saveShared() {
+  const r = S.shared; if (!r || !db) return;
+  S.sharedBusy = true; render();
+  try {
+    const ref = db.collection('recipes').doc();
+    await ref.set({ name: r.name, url: r.url, servings: r.servings, timeMin: r.timeMin, tags: r.tags, ingredients: r.ingredients.map((i) => Object.assign({ price: null }, i)), steps: r.steps, stepsTok: r.stepsTok, cover: null, coverOff: false, createdAt: Date.now(), updatedAt: Date.now() });
+    clearShared(); S.detail = ref.id; S.servings = null; nav('detail', 'push'); toast(isKo() ? '내 레시피북에 저장했어요' : 'Saved to your recipes');
+  } catch (e) { S.sharedBusy = false; render(); toast(isKo() ? '저장하지 못했어요. 다시 시도해 주세요.' : 'Couldn’t save. Try again.'); }
+}
+function clearShared() { S.shared = null; S.sharedBusy = false; try { sessionStorage.removeItem('rb_shared'); history.replaceState(null, '', location.pathname); } catch (e) {} }
 async function init() {
   S.view = 'login'; S.login = { step: 'email' };
   if (!window.supabase || !CFG.supabaseUrl || !CFG.supabaseAnonKey) { S.view = 'home'; S.dbState = 'off'; S.loaded = true; render(); return; }
@@ -2864,13 +2940,17 @@ async function init() {
   }
   if (authErr && !session) S.login.err = 'Google sign-in didn\'t finish: ' + authErr.replace(/\+/g, ' ');
   if ((back || authErr) && !session) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  let code = location.hash.indexOf('#r=') === 0 ? location.hash.slice(3) : '';
+  try { if (code) sessionStorage.setItem('rb_shared', code); else code = sessionStorage.getItem('rb_shared') || ''; } catch (e) {}
+  if (code) { try { S.shared = await unpackRecipe(code); } catch (e) { S.shared = null; } }
   if (session && session.user) start(session.user);
-  else if (!S.user) render();
+  else if (!S.user) { if (S.shared) S.view = 'shared'; render(); }
 }
 function start(user) {
   if (S.user) return;
   S.user = user; S.view = 'home'; S.login = null;
   if (lsGet('setup') !== '1') { S.view = 'setup'; S.setup = { lang: window.__lang() === 'ko' || (!(() => { try { return localStorage.getItem('loeffel_lang'); } catch (e) { return 1; } })() && /^ko/i.test(navigator.language || '')) ? 'ko' : 'en', names: (S.settings && S.settings.names) === 'ko' ? 'ko' : 'both', second: (S.settings && S.settings.second) || 'de' }; }
+  if (S.shared && S.view === 'home') S.view = 'shared';
   if (location.search.includes('code=') || location.hash.includes('access_token')) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   db = makeDb(sb, user.id);
   sample = makeSample(sb); canImages = true;
@@ -2884,6 +2964,7 @@ function start(user) {
     soft();
   }, () => { S.loaded = true; S.dbErr = true; clearTimeout(timer); soft(); });
   db.doc('meta/settings').onSnapshot((s) => { const d = s.exists ? s.data() : null; if (d && d.names) { S.settings = { names: d.names, second: d.second || S.settings.second || 'de', owner: d.owner !== undefined ? d.owner : (S.settings.owner || '') }; lsSet('settings2', JSON.stringify(S.settings)); if (S.view === 'detail' || S.view === 'shop') soft(); } }, () => {});
+  db.doc('meta/usage').onSnapshot((s) => { const u = s.exists ? s.data() : null; if (u && u.day === todayKey() && (+u.n || 0) > usedToday()) { S.usage = u; lsSet('usage', JSON.stringify(u)); } }, () => {});
   db.doc('meta/prices').onSnapshot((s) => { const d = s.exists ? s.data() : null; S.prices = (d && d.items) ? Object.assign({}, d.items) : {}; }, () => {});
   db.doc('meta/shopping').onSnapshot((s) => {
     const d = s.exists ? s.data() : null;
