@@ -868,7 +868,7 @@ function runIntro(force) {
     if (ended) return; ended = true; timers.forEach(clearTimeout);
     try { localStorage.setItem('loeffel_intro_v1', '1'); } catch (e) {}
     var col = el.querySelector('.t-col');
-    if (col.animate && !reduce) col.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+    if (col.animate && !reduce) col.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
     el.style.transition = 'opacity .45s ease .2s'; el.style.opacity = '0';
     setTimeout(function () { el.remove(); }, 700);
   };
@@ -878,40 +878,34 @@ function runIntro(force) {
     slots[0].innerHTML = '<span>' + BOOK + '</span>'; slots[1].innerHTML = '<span>' + BASK + '</span>'; slots[2].innerHTML = '<span class="sym">' + SYM + '</span>';
     el.classList.add('still'); at(1800, finish); return;
   }
-  var OUT = 'cubic-bezier(.2,.8,.2,1)', BACK = 'cubic-bezier(.34,1.56,.64,1)';
-  var put = function (slot, html, cls, rot, big) {
-    var old = slot.lastElementChild, n = document.createElement('span');
-    if (cls) n.className = cls; n.innerHTML = html || ''; slot.appendChild(n);
-    n.animate([{ transform: 'scale(.3) rotate(' + (rot - 25) + 'deg)', opacity: 0 }, { offset: .6, transform: 'scale(' + (big || 1.12) + ') rotate(' + rot + 'deg)', opacity: 1 }, { transform: 'scale(1) rotate(' + rot + 'deg)', opacity: 1 }], { duration: 320, easing: OUT, fill: 'forwards' });
-    if (old) { old.animate([{ opacity: 1 }, { transform: 'scale(.55) translateY(-14px)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }); setTimeout(function () { old.remove(); }, 200); }
+  // motion graph from the reference: a hard, fast start (most of the move in the first ~80ms) and a long soft tail
+  var EXPO = 'cubic-bezier(.12,.9,.18,1)';
+  var put = function (slot, html, cls, rot, hold) {
+    // swaps are a straight cut: the old item just goes, the new one snaps in and keeps drifting slowly while it holds
+    var old = slot.lastElementChild; if (old) old.remove();
+    var n = document.createElement('span'); if (cls) n.className = cls; n.innerHTML = html || ''; slot.appendChild(n);
+    n.animate([{ transform: 'scale(.82) rotate(' + (rot - 9) + 'deg)', opacity: 0 }, { offset: .12, opacity: 1 }, { transform: 'scale(1) rotate(' + rot + 'deg)', opacity: 1 }], { duration: 420, easing: EXPO, fill: 'forwards' });
+    if (hold) n.animate([{ translate: '0 0', scale: '1' }, { translate: '0 -2px', scale: '1.035' }], { duration: hold, delay: 120, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
     return n;
   };
   var go = function () {
-    // each line: letters hop up one after another with a small tilt, then the gap opens and the icon pops in
-    // one line every 0.45s; letters land with a springy squash
+    // one line every 0.45s: letters shoot up and ease in for a long time; the gap snaps open the same way
     var T0 = [150, 600, 1050];
     [].forEach.call(rows, function (r, i) {
       var t0 = T0[i], k = 0;
       [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
-        var rot = (k % 2 ? 8 : -8), j = [0, 9, -6, 12, 3, -4][k % 6];
-        c.animate([
-          { opacity: 0, transform: 'translateY(34px) rotate(' + rot + 'deg) scale(.86,1.1)' },
-          { offset: .45, opacity: 1, transform: 'translateY(-7px) rotate(' + (-rot / 3) + 'deg) scale(1.04,.96)' },
-          { offset: .7, transform: 'translateY(2px) rotate(' + (rot / 8) + 'deg) scale(.98,1.03)' },
-          { offset: .86, transform: 'translateY(-1px) scale(1.01,.99)' },
-          { opacity: 1, transform: 'none' }
-        ], { duration: 640, delay: t0 + k * 26 + j, easing: 'cubic-bezier(.25,.9,.35,1)', fill: 'both' });
+        c.animate([{ opacity: 0, transform: 'translateY(30px) rotate(' + (k % 2 ? 5 : -5) + 'deg)' }, { offset: .15, opacity: 1 }, { opacity: 1, transform: 'none' }], { duration: 560, delay: t0 + k * 24, easing: EXPO, fill: 'both' });
         k++;
       });
-      slots[i].animate([{ width: '0px', margin: '0px' }, { offset: .7, width: (i === 2 ? 70 : 55) + 'px', margin: '0 5px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 520, delay: t0 + 170, easing: 'cubic-bezier(.3,1.2,.5,1)', fill: 'both' });
+      slots[i].animate([{ width: '0px', margin: '0px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 480, delay: t0 + 160, easing: EXPO, fill: 'both' });
     });
-    at(T0[0] + 230, function () { put(slots[0], BOOK, '', 0); });
-    at(T0[1] + 230, function () { put(slots[1], BASK, '', 0); });
-    // spoon: food photos flip through, easing off, then the spoon face settles in
-    var t = T0[2] + 300, rots = [-8, 6, -5, 8, -6], gaps = [260, 280, 300, 330, 360];
-    PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j]).style.backgroundImage = 'url(' + u + ')'; }); t += gaps[j]; });
-    at(t, function () { put(slots[2], SYM, 'sym', 0, 1.25); });
-    at(t + 950, finish);
+    at(T0[0] + 190, function () { put(slots[0], BOOK, '', 0); });
+    at(T0[1] + 190, function () { put(slots[1], BASK, '', 0); });
+    // spoon: food photos cut from one to the next, each holding a little longer, then the spoon face
+    var t = T0[2] + 260, rots = [-8, 6, -5, 8, -6], holds = [420, 450, 480, 510, 540];
+    PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j], holds[j]).style.backgroundImage = 'url(' + u + ')'; }); t += holds[j]; });
+    at(t, function () { put(slots[2], SYM, 'sym', 0, 900); });
+    at(t + 1000, finish);
   };
   // wait for the headline font so letters don't jump when it arrives
   var ready = document.fonts && document.fonts.load ? document.fonts.load('40px "Holtwood One SC"') : Promise.resolve();
