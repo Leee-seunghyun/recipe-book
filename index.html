@@ -505,6 +505,8 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .sh-steps li{display:flex;gap:12px;align-items:flex-start}
 .sh-steps .sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .sh-steps p{margin:0;font-size:15px;line-height:1.55}
+.nostore{display:inline-flex;align-items:center;vertical-align:middle;line-height:0}
+.nostore svg{display:block}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -746,7 +748,7 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
     'Search recipes or ingredients':'레시피나 재료 검색','All':'전체','List view':'리스트 보기','Card view':'카드 보기','Add recipe':'레시피 추가','More options':'더보기',
     'Loading your recipes…':'레시피를 불러오는 중…','Loading…':'불러오는 중…','No recipes yet. Paste a reel or YouTube link with its caption, and the ingredients get sorted out for you.':'아직 저장한 레시피가 없어요. 릴스나 유튜브 링크를 설명과 함께 붙여 넣으면 재료를 정리해 드려요.','Add your first recipe':'첫 레시피 추가하기','No recipes match.':'맞는 레시피가 없어요.',
     "Couldn't connect to your recipe book. Check your connection and reload the page.":'레시피 북에 연결하지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.',"Your recipes couldn't be loaded. Close and reopen the page to try again.":'레시피를 불러오지 못했어요. 페이지를 닫았다가 다시 열어 주세요.','Still connecting to your recipe storage…':'레시피 저장소에 연결하는 중…',"This recipe isn't available any more.":'더 이상 볼 수 없는 레시피예요.',
-    'Servings':'인분','Original recipe':'원래 레시피','Fewer servings':'인분 줄이기','More servings':'인분 늘리기','Steps':'조리 순서','Ingredients':'재료','Start cooking':'요리 시작','Add to list':'목록에 담기','Add to shopping list':'장보기 목록에 담기','Added — view shopping list':'담았어요 — 장보기 목록 보기',
+    'Servings':'인분','Original recipe':'원래 레시피','Fewer servings':'인분 줄이기','More servings':'인분 늘리기','Steps':'조리 순서','Ingredients':'재료','Start cooking':'요리 시작','Add to list':'장바구니에 담기','Add to shopping list':'장보기 목록에 담기','Added — view shopping list':'담았어요 — 장보기 목록 보기',
     'No ingredients saved.':'저장된 재료가 없어요.','No steps saved for this recipe. Edit the recipe to add them.':'저장된 조리 순서가 없어요. 레시피를 수정해서 추가해 주세요.','Watch on YouTube':'유튜브에서 보기','Original reel':'원본 릴스','Adjusting amounts in the steps…':'조리 순서의 양을 맞추는 중…',
     'Cooking finished':'요리 완료','Cooking mode':'요리 모드','Go to next step':'다음 단계로','Take a photo':'사진 찍기','Saving photo…':'사진 저장 중…','Take a photo of your dish':'완성한 요리 사진 찍기','Close without a photo':'사진 없이 닫기','Photo saved as the recipe cover':'사진을 레시피 커버로 저장했어요','Enjoy your meal!':'맛있게 드세요!','Added':'담았어요','Continue':'계속',
     'Video link':'영상 링크','Paste an Instagram or YouTube link':'인스타그램이나 유튜브 링크 붙여 넣기','Caption or video description':'캡션 또는 영상 설명','Caption text':'캡션 텍스트','Copy the caption from Instagram, or the description from YouTube, and paste it here.':'인스타그램 캡션이나 유튜브 영상 설명을 복사해서 여기에 붙여 넣어 주세요.',
@@ -760,7 +762,7 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
     "The recipe couldn't be saved. Check your connection and try again.":'레시피를 저장하지 못했어요. 연결을 확인하고 다시 시도해 주세요.',"The recipe couldn't be deleted":'레시피를 삭제하지 못했어요',"The photo couldn't be saved":'사진을 저장하지 못했어요',"That photo couldn't be opened.":'사진을 열 수 없어요.','Storage is full. Delete a few recipes and try again.':'저장 공간이 가득 찼어요. 레시피 몇 개를 삭제하고 다시 시도해 주세요.',"Storage isn't available, so the recipe can't be saved.":'저장소를 쓸 수 없어서 레시피를 저장할 수 없어요.',
     'Ingredient':'재료','Amount':'양','Unit':'단위','Price for this amount (€)':'이 양의 가격 (€)','Leave empty to use a saved price':'비워 두면 저장된 가격을 써요','Store':'마트','Note':'메모','e.g. to taste':'예: 기호에 맞게','Optional':'선택','+ Price':'+ 가격','saved price':'저장된 가격','New entry':'새 항목','Edit entry':'항목 수정',
     'Editing list':'목록 편집 중','Nothing added yet':'아직 담은 재료가 없어요','Edit list':'목록 편집','Remove checked':'체크한 항목 빼기','Select all':'전체 선택','Deselect all':'전체 해제','Move to store':'마트 옮기기','Choose store':'마트 선택','Another store':'다른 마트','No store':'마트 없음','No store set':'마트 미지정','e.g. Viktualienmarkt':'예: Viktualienmarkt','Shopping list cleared':'장보기 목록을 비웠어요',"The list couldn't be saved":'목록을 저장하지 못했어요',
-    'Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.':'레시피를 열고 "목록에 담기"를 눌러 주세요. 재료가 마트별로 묶이고 독일어 이름이 먼저 보여요.','Select items to add':'담을 재료를 선택하세요',
+    'Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.':'레시피를 열고 "장바구니에 담기"를 눌러 주세요. 재료가 마트별로 묶이고 독일어 이름이 먼저 보여요.','Select items to add':'담을 재료를 선택하세요',
     'Save recipes from reels and shorts, and shop for them from one list.':'릴스와 쇼츠의 레시피를 저장하고, 하나의 목록으로 장 보세요.','Continue with Google':'Google로 계속하기','or':'또는','Email':'이메일','Send sign-in code':'로그인 코드 받기','Sending…':'보내는 중…','We sent a sign-in code to':'로그인 코드를 보냈어요:','. It can take a minute to arrive.':'. 도착까지 1분쯤 걸릴 수 있어요.','Code':'코드','Sign in':'로그인','Signing in…':'로그인 중…','Use a different email':'다른 이메일 쓰기','Recipes from any reel or short, kept in one place.':'릴스와 쇼츠의 레시피를 한곳에.',
     "That code didn't work. Check it, or ask for a new one.":'코드가 맞지 않아요. 다시 확인하거나 새 코드를 받아 주세요.',"The code couldn't be sent. Check the address and try again.":'코드를 보내지 못했어요. 이메일 주소를 확인하고 다시 시도해 주세요.','Too many codes asked for. Wait a minute and try again.':'코드를 너무 많이 요청했어요. 잠시 후 다시 시도해 주세요.',"Google sign-in isn't available right now. Use your email instead.":'지금은 Google 로그인을 쓸 수 없어요. 이메일로 로그인해 주세요.',
     'Ingredients come out clean, in English and German.':'재료가 영어와 독일어로 깔끔하게 정리돼요.','One list for every recipe, sorted by the shop you go to.':'모든 레시피를 하나의 목록으로, 가는 마트별로 정리해요.','Step by step, big enough to read from the stove.':'한 단계씩, 가스레인지 앞에서도 잘 보이게.'
@@ -1786,7 +1788,7 @@ function shopHTML() {
     ['All'].concat(names).map((g) => {
       const key = g === 'All' ? 'All' : (g || '__none');
       const open = g === 'All' ? items.filter((i) => !i.done).length : groups[g].filter(([i]) => !i.done).length;
-      return '<button class="tab' + (S.shopStore === key ? ' on' : '') + '" data-act="shop-store" data-s="' + esc(key) + '">' + esc(g === 'All' ? 'All' : (g || 'No store')) + (open ? '<span class="tn">' + open + '</span>' : '') + '</button>';
+      return '<button class="tab' + (S.shopStore === key ? ' on' : '') + '" data-act="shop-store" data-s="' + esc(key) + '">' + (g === 'All' ? esc('All') : g ? esc(g) : '<span class="nostore" role="img" aria-label="No store">' + I.basket(18, 3.4) + '</span>') + (open ? '<span class="tn">' + open + '</span>' : '') + '</button>';
     }).join('') + '</div>' : '';
   const swap = S.shopSwap; S.shopSwap = false;
   const edAnim = S.edAnim || ''; S.edAnim = '';
@@ -1814,7 +1816,7 @@ function shopHTML() {
        : '<div class="eyebrow" style="margin-top:12px"><span id="shopest">' + (est ? 'Est. ' + money(est) : '') + '</span></div>') + statusHTML() + chips +
     (items.length ? '<div id="shopgroups" class="' + (swap ? 'a-swap ' : '') + edAnim + '"' + '>' + shown.map((g) => {
       const sum = groups[g].reduce((a, [i]) => a + (typeof i.price === 'number' ? i.price : 0), 0);
-      return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + esc(g || 'No store set') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
+      return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + (g ? esc(g) : '<span class="nostore" role="img" aria-label="No store set">' + I.basket(24, 3.6) + '</span>') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
         groups[g].map(([i, idx]) => row(i, idx)).join('') + '</div>';
     }).join('') + '</div>'
       : '<div class="empty"><p>Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.</p></div>') +
@@ -2032,7 +2034,7 @@ function buildPrompt(d, nShots) {
     (isKo() ? '- "name": the dish name in Korean (Hangul), as Korean recipes would write it (for example "김치찌개", "두부조림", "크림 파스타"). Translate non-Korean dish names into natural Korean.' : '- "name": the dish name in English letters. Romanize Korean dish names (for example "Kimchi Jjigae", "Dubu Jorim").'),
     '- "servings": integer number of servings the recipe makes. If not stated, estimate from the quantities; default 2.',
     '- "timeMin": total minutes as an integer, or null if unknown.',
-    '- "tags": 1 to 3 short English tags such as Korean, Japanese, Italian, Soup, Noodles, Rice, Side dish, Quick, Vegetarian, Dessert.',
+    (isKo() ? '- "tags": 1 to 3 short Korean tags (Hangul) such as 한식, 일식, 양식, 중식, 국물, 면, 밥, 반찬, 간단, 채식, 디저트, 베이킹.' : '- "tags": 1 to 3 short English tags such as Korean, Japanese, Italian, Soup, Noodles, Rice, Side dish, Quick, Vegetarian, Dessert.'),
     '- "ingredients": every ingredient once. "ko": the Korean name. "de": the name to look for in a German supermarket (for example Lauchzwiebeln, Sojasauce, Schweinebauch, Chiliflocken, Sesamöl). "qty": a number or null. "unit": exactly one of g, ml, tbsp, tsp, cup, pc, clove, stalk, slice, pinch; use pc for whole items (1 onion = 1 pc, half an onion = 0.5 pc); use "" only when qty is null.',
     '- Convert Korean measures: 큰술 / T / 밥숟가락 = tbsp, 작은술 / t / 티스푼 = tsp, 컵 = cup, 두부 1모 = about 300 g, 대파 1대 = 1 stalk, 마늘 1쪽 = 1 clove. For 약간 / 조금 / to taste use qty null and note "to taste". Keep "note" short, or "".',
     '- "steps": the method as short steps in the same language as the source (Korean source gives Korean steps). Use [] if the source has no method.',
@@ -2152,7 +2154,7 @@ async function save() {
 }
 function tagSheetHTML(fresh) {
   const cur = S.tagSheet.tags;
-  const sugg = Array.from(new Set(['Korean', 'Quick', 'Soup', 'Noodles', 'Rice', 'Side dish', 'Dessert', 'Vegetarian'].concat(allTags()))).filter((t) => !cur.includes(t)).slice(0, 12);
+  const sugg = Array.from(new Set((isKo() ? ['한식', '간단', '국물', '면', '밥', '반찬', '디저트', '채식'] : ['Korean', 'Quick', 'Soup', 'Noodles', 'Rice', 'Side dish', 'Dessert', 'Vegetarian']).concat(allTags()))).filter((t) => !cur.includes(t)).slice(0, 12);
   return '<button class="scrim" data-act="sheet-cancel" aria-label="Close"></button><div class="sheet' + (fresh ? ' in' : '') + '" role="dialog" aria-label="Edit tags"><h2>Tags</h2>' +
     '<div class="storechips">' + cur.map((t, k) => '<button class="chip on" data-act="tag-rm" data-i="' + k + '" aria-label="Remove ' + esc(t) + '">' + esc(t) + ' <span style="opacity:.6;margin-left:4px">×</span></button>').join('') +
       (cur.length >= 8 ? '' : S.tagSheet.adding ? '<form id="tagform" class="chipform"><input class="chipinp" id="tag-new" placeholder="New tag" autocomplete="off" maxlength="24" enterkeyhint="done" aria-label="New tag"></form>' : '<button class="chip addchip" data-act="tag-new">+ Add</button>') + '</div>' +
