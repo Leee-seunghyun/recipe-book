@@ -2909,7 +2909,7 @@ function sharedHTML() {
   return '<div class="page sh"><div class="topbar"><button class="iconbtn" data-act="shared-close" aria-label="' + (ko ? '닫기' : 'Close') + '">' + I.close + '</button></div>' +
     '<p class="sh-eye">' + (ko ? '공유받은 레시피' : 'A recipe shared with you') + '</p>' + cover +
     '<h1 class="sh-name">' + esc(r.name) + '</h1><p class="sh-meta">' + esc(meta) + '</p>' +
-    (r.tags.length ? '<div class="tagrow" style="margin-top:10px">' + r.tags.map((t) => '<span class="chip">' + esc(t) + '</span>').join('') + '</div>' : '') +
+    (r.tags.length ? '<div class="tagrow" style="margin-top:10px">' + r.tags.map((t) => '<span class="tagchip" style="height:30px;font-size:13px;cursor:default">' + esc(t) + '</span>').join('') + '</div>' : '') +
     '<div class="sech" style="margin-top:34px">' + (ko ? '재료' : 'Ingredients') + '</div><ul class="sh-ings">' + ings + '</ul>' +
     (steps ? '<div class="sech" style="margin-top:34px;border:0;padding-bottom:16px">' + (ko ? '조리 순서' : 'Steps') + '</div><ol class="sh-steps">' + steps + '</ol>' : '') +
     (r.url ? '<a class="link" href="' + esc(safeUrl(r.url)) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:22px;font-size:14px">' + (ko ? '원본 영상 보기' : 'Watch the original video') + '</a>' : '') +
