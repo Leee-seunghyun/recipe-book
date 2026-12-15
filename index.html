@@ -889,8 +889,8 @@ function runIntro(force) {
     return n;
   };
   var go = function () {
-    // each line starts while the one before is still settling (curves overlap), evenly every 0.31s
-    var T0 = [150, 460, 770];
+    // one line every 0.75s: each line fully settles, then a short pause before the next
+    var T0 = [150, 900, 1650];
     [].forEach.call(rows, function (r, i) {
       var t0 = T0[i], k = 0;
       [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
