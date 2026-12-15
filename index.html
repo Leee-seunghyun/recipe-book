@@ -880,11 +880,11 @@ function runIntro(force) {
   }
   // motion graph from the reference: a hard, fast start (most of the move in the first ~80ms) and a long soft tail
   var EXPO = 'cubic-bezier(.12,.9,.18,1)';
-  var put = function (slot, html, cls, rot, hold) {
+  var put = function (slot, html, cls, rot, hold, dur) {
     // swaps are a straight cut: the old item just goes, the new one snaps in and keeps drifting slowly while it holds
     var old = slot.lastElementChild; if (old) old.remove();
     var n = document.createElement('span'); if (cls) n.className = cls; n.innerHTML = html || ''; slot.appendChild(n);
-    n.animate([{ transform: 'scale(.82) rotate(' + (rot - 9) + 'deg)', opacity: 0 }, { offset: .12, opacity: 1 }, { transform: 'scale(1) rotate(' + rot + 'deg)', opacity: 1 }], { duration: 420, easing: EXPO, fill: 'forwards' });
+    n.animate([{ transform: 'scale(.82) rotate(' + (rot - 9) + 'deg)', opacity: 0 }, { offset: .12, opacity: 1 }, { transform: 'scale(1) rotate(' + rot + 'deg)', opacity: 1 }], { duration: dur || 420, easing: EXPO, fill: 'forwards' });
     if (hold) n.animate([{ translate: '0 0', scale: '1' }, { translate: '0 -2px', scale: '1.035' }], { duration: hold, delay: 120, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
     return n;
   };
@@ -897,14 +897,14 @@ function runIntro(force) {
         c.animate([{ opacity: 0, transform: 'translateY(30px) rotate(' + (k % 2 ? 5 : -5) + 'deg)' }, { offset: .15, opacity: 1 }, { opacity: 1, transform: 'none' }], { duration: 560, delay: t0 + k * 24, easing: EXPO, fill: 'both' });
         k++;
       });
-      slots[i].animate([{ width: '0px', margin: '0px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 480, delay: t0 + 160, easing: EXPO, fill: 'both' });
+      slots[i].animate([{ width: '0px', margin: '0px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 700, delay: t0 + 160, easing: EXPO, fill: 'both' });
     });
-    at(T0[0] + 190, function () { put(slots[0], BOOK, '', 0); });
-    at(T0[1] + 190, function () { put(slots[1], BASK, '', 0); });
+    at(T0[0] + 240, function () { put(slots[0], BOOK, '', 0, 0, 800); });
+    at(T0[1] + 240, function () { put(slots[1], BASK, '', 0, 0, 800); });
     // spoon: food photos cut from one to the next, each holding a little longer, then the spoon face
     var t = T0[2] + 260, rots = [-8, 6, -5, 8, -6], holds = [420, 450, 480, 510, 540];
     PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j], holds[j]).style.backgroundImage = 'url(' + u + ')'; }); t += holds[j]; });
-    at(t, function () { put(slots[2], SYM, 'sym', 0, 900); });
+    at(t, function () { put(slots[2], SYM, 'sym', 0, 900, 800); });
     at(t + 1000, finish);
   };
   // wait for the headline font so letters don't jump when it arrives
