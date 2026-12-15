@@ -1815,7 +1815,7 @@ function shopHTML() {
   return '<div class="page"' + (E ? ' style="padding-bottom:150px"' : '') + '>' + 
     '<div class="topbar">' + LOGO + '<div class="icons">' + (!items.length ? '' : E ? '<button class="txtbtn" data-act="edit-done" style="font-weight:500">Done</button>' : '<button class="iconbtn" data-act="edit-shop" aria-label="Edit list">' + I.pen + '</button>') + '</div></div>' +
     '<h1 class="hl">shopping<br><span class="w">list<span class="ic" style="--o:-7.8px">' + I.basket(49, 4.7) + '</span></span></h1>' +
-    (E ? '<p class="hint" style="margin-top:12px">Drag <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" role="img" aria-label="handle" style="vertical-align:-3px;margin:0 1px"><path d="M5 9h14M5 15h14"/></svg> to move an item. Tap items to select and move several at once.</p>'
+    (E ? '<p class="hint" style="margin-top:12px">' + (isKo() ? '' : 'Drag ') + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" role="img" aria-label="handle" style="vertical-align:-3px;margin:0 1px"><path d="M5 9h14M5 15h14"/></svg> ' + (isKo() ? '를 끌어서 순서를 바꾸고, 항목을 눌러 여러 개를 한 번에 옮길 수 있어요.' : 'to move an item. Tap items to select and move several at once.') + '</p>'
        : '<div class="eyebrow" style="margin-top:12px"><span id="shopest">' + (est ? 'Est. ' + money(est) : '') + '</span></div>') + statusHTML() + chips +
     (items.length ? '<div id="shopgroups" class="' + (swap ? 'a-swap ' : '') + edAnim + '"' + '>' + shown.map((g) => {
       const sum = groups[g].reduce((a, [i]) => a + (typeof i.price === 'number' ? i.price : 0), 0);
@@ -1845,11 +1845,11 @@ function storeSheetHTML(fresh) {
   const its = S.storeSheet.idxs.map((i) => S.shop.items[i]).filter(Boolean); if (!its.length) return '';
   const one = its.length === 1 ? its[0] : null;
   const common = its.every((x) => (x.store || '') === (its[0].store || '')) ? (its[0].store || '') : null;
-  return '<button class="scrim" data-act="sheet-cancel" aria-label="Close"></button><div class="sheet' + (fresh ? ' in' : '') + '" role="dialog" aria-label="Choose store"><h2>' + (one ? 'Where do you buy ' + esc(one.de || one.ko) + '?' : 'Move ' + its.length + ' items to') + '</h2>' +
+  return '<button class="scrim" data-act="sheet-cancel" aria-label="Close"></button><div class="sheet' + (fresh ? ' in' : '') + '" role="dialog" aria-label="Choose store"><h2>' + (one ? (isKo() ? esc(nameParts(one).p) + ', 어디서 사세요?' : 'Where do you buy ' + esc(nameParts(one).p) + '?') : (isKo() ? its.length + '개 항목을 옮길 마트' : 'Move ' + its.length + ' items to')) + '</h2>' +
     '<div class="storechips">' + storeOptions().map((st) => '<button class="chip' + (common === st ? ' on' : '') + '" data-act="pick-store" data-s="' + esc(st) + '">' + esc(st) + '</button>').join('') +
       '<button class="chip' + (common === '' ? ' on' : '') + '" data-act="pick-store" data-s="">' + (isKo() ? '미지정' : 'Unassigned') + '</button>' +
       '<button class="chip add" data-act="store-add">' + (isKo() ? '+ 마트 추가' : '+ Add store') + '</button></div>' +
-    '<p class="hint" style="margin-top:10px">Next time ' + (one ? esc(one.de || one.ko) + ' shows' : 'these show') + ' up in a recipe, this store is filled in for you.</p>' +
+    '<p class="hint" style="margin-top:10px">' + (isKo() ? (one ? '다음에 레시피에 ' + esc(nameParts(one).p) + '이(가) 나오면' : '다음에 이 재료들이 레시피에 나오면') + ' 이 마트가 자동으로 지정돼요.' : 'Next time ' + (one ? esc(nameParts(one).p) + ' shows' : 'these show') + ' up in a recipe, this store is filled in for you.') + '</p>' +
     '<div class="acts"><button class="cta alt" data-act="sheet-cancel">Cancel</button><button class="cta" data-act="save-store">Save</button></div></div>';
 }
 function rememberStores(list, val) {
@@ -1868,7 +1868,7 @@ function applyStore(val) {
     S.storeSheet = null; if (S.shopEdit) S.shopEdit.sel = new Set();
     render();
     idxs.forEach((i) => { const r = app.querySelector('.check[data-idx="' + i + '"]'); if (r) r.classList.add('st'); });
-    toast(n > 1 ? n + ' items moved to ' + (val || 'No store set') : 'Moved to ' + (val || 'No store set'));
+    toast(isKo() ? (val || '미지정') + '(으)로 ' + (n > 1 ? n + '개 ' : '') + '옮겼어요' : (n > 1 ? n + ' items moved to ' : 'Moved to ') + (val || 'Unassigned'));
   });
 }
 function collapseThen(els, done) {
