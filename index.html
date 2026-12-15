@@ -1847,7 +1847,7 @@ function storeSheetHTML(fresh) {
   const its = S.storeSheet.idxs.map((i) => S.shop.items[i]).filter(Boolean); if (!its.length) return '';
   const one = its.length === 1 ? its[0] : null;
   const common = its.every((x) => (x.store || '') === (its[0].store || '')) ? (its[0].store || '') : null;
-  return '<button class="scrim" data-act="sheet-cancel" aria-label="Close"></button><div class="sheet' + (fresh ? ' in' : '') + '" role="dialog" aria-label="Choose store"><h2>' + (one ? (isKo() ? esc(nameParts(one).p) + ', 어디서 사세요?' : 'Where do you buy ' + esc(nameParts(one).p) + '?') : (isKo() ? its.length + '개 항목을 옮길 마트' : 'Move ' + its.length + ' items to')) + '</h2>' +
+  return '<button class="scrim" data-act="sheet-cancel" aria-label="Close"></button><div class="sheet' + (fresh ? ' in' : '') + '" role="dialog" aria-label="Choose store"><h2>' + (isKo() ? '어느 마트에서 구매하시겠어요?' : 'Which store will you buy ' + (one ? 'it' : 'them') + ' at?') + '</h2>' +
     '<div class="storechips">' + storeOptions().map((st) => '<button class="chip' + (common === st ? ' on' : '') + '" data-act="pick-store" data-s="' + esc(st) + '">' + esc(st) + '</button>').join('') +
       '<button class="chip' + (common === '' ? ' on' : '') + '" data-act="pick-store" data-s="">' + (isKo() ? '미지정' : 'Unassigned') + '</button>' +
       '<button class="chip add" data-act="store-add">' + (isKo() ? '+ 마트 추가' : '+ Add store') + '</button></div>' +
