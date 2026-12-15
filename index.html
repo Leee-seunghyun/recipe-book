@@ -1841,6 +1841,8 @@ function storeOptions() {
   S.recipes.forEach((r) => (r.ingredients || []).forEach((i) => i.store && set.add(i.store)));
   return Array.from(set);
 }
+/* Korean particles that depend on the last syllable: 이/가, 으로/로 */
+function josa(w, pair) { const c = String(w || '').trim().slice(-1).charCodeAt(0); const isH = c >= 0xAC00 && c <= 0xD7A3; const jong = isH ? (c - 0xAC00) % 28 : 0; if (pair === '으로') return w + (isH && jong && jong !== 8 ? '으로' : '로'); return w + (isH && jong ? '이' : '가'); }
 function storeSheetHTML(fresh) {
   const its = S.storeSheet.idxs.map((i) => S.shop.items[i]).filter(Boolean); if (!its.length) return '';
   const one = its.length === 1 ? its[0] : null;
@@ -1849,7 +1851,7 @@ function storeSheetHTML(fresh) {
     '<div class="storechips">' + storeOptions().map((st) => '<button class="chip' + (common === st ? ' on' : '') + '" data-act="pick-store" data-s="' + esc(st) + '">' + esc(st) + '</button>').join('') +
       '<button class="chip' + (common === '' ? ' on' : '') + '" data-act="pick-store" data-s="">' + (isKo() ? '미지정' : 'Unassigned') + '</button>' +
       '<button class="chip add" data-act="store-add">' + (isKo() ? '+ 마트 추가' : '+ Add store') + '</button></div>' +
-    '<p class="hint" style="margin-top:10px">' + (isKo() ? (one ? '다음에 레시피에 ' + esc(nameParts(one).p) + '이(가) 나오면' : '다음에 이 재료들이 레시피에 나오면') + ' 이 마트가 자동으로 지정돼요.' : 'Next time ' + (one ? esc(nameParts(one).p) + ' shows' : 'these show') + ' up in a recipe, this store is filled in for you.') + '</p>' +
+    '<p class="hint" style="margin-top:10px">' + (isKo() ? (one ? '다음에 레시피에 ' + esc(josa(nameParts(one).p, '이')) + ' 나오면' : '다음에 이 재료들이 레시피에 나오면') + ' 이 마트가 자동으로 지정돼요.' : 'Next time ' + (one ? esc(nameParts(one).p) + ' shows' : 'these show') + ' up in a recipe, this store is filled in for you.') + '</p>' +
     '<div class="acts"><button class="cta alt" data-act="sheet-cancel">Cancel</button><button class="cta" data-act="save-store">Save</button></div></div>';
 }
 function rememberStores(list, val) {
@@ -1868,7 +1870,7 @@ function applyStore(val) {
     S.storeSheet = null; if (S.shopEdit) S.shopEdit.sel = new Set();
     render();
     idxs.forEach((i) => { const r = app.querySelector('.check[data-idx="' + i + '"]'); if (r) r.classList.add('st'); });
-    toast(isKo() ? (val || '미지정') + '(으)로 ' + (n > 1 ? n + '개 ' : '') + '옮겼어요' : (n > 1 ? n + ' items moved to ' : 'Moved to ') + (val || 'Unassigned'));
+    toast(isKo() ? josa(val || '미지정', '으로') + ' ' + (n > 1 ? n + '개 ' : '') + '옮겼어요' : (n > 1 ? n + ' items moved to ' : 'Moved to ') + (val || 'Unassigned'));
   });
 }
 function collapseThen(els, done) {
