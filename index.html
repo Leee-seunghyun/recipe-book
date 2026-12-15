@@ -889,8 +889,8 @@ function runIntro(force) {
     return n;
   };
   var go = function () {
-    // one line every 0.45s: letters shoot up and ease in for a long time; the gap snaps open the same way
-    var T0 = [150, 600, 1050];
+    // each line starts while the one before is still settling (curves overlap), evenly every 0.31s
+    var T0 = [150, 460, 770];
     [].forEach.call(rows, function (r, i) {
       var t0 = T0[i], k = 0;
       [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
