@@ -508,6 +508,8 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .nostore{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .edit-txt{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
 .nostore svg{display:block}
+.storechips .chip.add{background:transparent;border:1px dashed var(--line);color:var(--sub)}
+.storechips .chip-inp{width:140px;outline:0;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 16px}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
 .morph-ic{position:fixed;z-index:61;width:26px;height:26px;color:#fff;pointer-events:none;will-change:transform}
@@ -1811,7 +1813,7 @@ function shopHTML() {
     return '<div class="check' + (i.done ? ' done' : '') + '" data-idx="' + idx + '"><label><input type="checkbox" data-chk="' + idx + '"' + (i.done ? ' checked' : '') + '>' + name + (typeof i.price === 'number' ? '<span class="pr"><span class="lbl">' + money(i.price) + '</span></span>' : '') + '</label></div>';
   };
   return '<div class="page"' + (E ? ' style="padding-bottom:150px"' : '') + '>' + 
-    '<div class="topbar">' + LOGO + '<div class="icons">' + (!items.length ? '' : E ? '<button class="txtbtn" data-act="edit-done" style="font-weight:500">Done</button>' : '<button class="txtbtn edit-txt" data-act="edit-shop" aria-label="Edit list"><span>' + (isKo() ? '편집' : 'Edit') + '</span>' + I.pen + '</button>') + '</div></div>' +
+    '<div class="topbar">' + LOGO + '<div class="icons">' + (!items.length ? '' : E ? '<button class="txtbtn" data-act="edit-done" style="font-weight:500">Done</button>' : '<button class="iconbtn" data-act="edit-shop" aria-label="Edit list">' + I.pen + '</button>') + '</div></div>' +
     '<h1 class="hl">shopping<br><span class="w">list<span class="ic" style="--o:-7.8px">' + I.basket(49, 4.7) + '</span></span></h1>' +
     (E ? '<p class="hint" style="margin-top:12px">Drag <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" role="img" aria-label="handle" style="vertical-align:-3px;margin:0 1px"><path d="M5 9h14M5 15h14"/></svg> to move an item. Tap items to select and move several at once.</p>'
        : '<div class="eyebrow" style="margin-top:12px"><span id="shopest">' + (est ? 'Est. ' + money(est) : '') + '</span></div>') + statusHTML() + chips +
@@ -1833,7 +1835,7 @@ function updateSelUI() {
   const sa = app.querySelector('[data-act=sel-all]'); if (sa) sa.textContent = vis && S.shopEdit.sel.size >= vis ? 'Deselect all' : 'Select all';
 }
 function storeOptions() {
-  const set = new Set(STORES);
+  const set = new Set();
   Object.values(S.prices).forEach((p) => p && p.store && set.add(p.store));
   S.shop.items.forEach((i) => i.store && set.add(i.store));
   S.recipes.forEach((r) => (r.ingredients || []).forEach((i) => i.store && set.add(i.store)));
@@ -1845,8 +1847,8 @@ function storeSheetHTML(fresh) {
   const common = its.every((x) => (x.store || '') === (its[0].store || '')) ? (its[0].store || '') : null;
   return '<button class="scrim" data-act="sheet-cancel" aria-label="Close"></button><div class="sheet' + (fresh ? ' in' : '') + '" role="dialog" aria-label="Choose store"><h2>' + (one ? 'Where do you buy ' + esc(one.de || one.ko) + '?' : 'Move ' + its.length + ' items to') + '</h2>' +
     '<div class="storechips">' + storeOptions().map((st) => '<button class="chip' + (common === st ? ' on' : '') + '" data-act="pick-store" data-s="' + esc(st) + '">' + esc(st) + '</button>').join('') +
-      '<button class="chip' + (common === '' ? ' on' : '') + '" data-act="pick-store" data-s="">No store</button></div>' +
-    '<label class="field"><span>Another store</span><input class="inp" id="st-custom" placeholder="e.g. Viktualienmarkt" autocomplete="off"></label>' +
+      '<button class="chip' + (common === '' ? ' on' : '') + '" data-act="pick-store" data-s="">' + (isKo() ? '미지정' : 'Unassigned') + '</button>' +
+      '<button class="chip add" data-act="store-add">' + (isKo() ? '+ 마트 추가' : '+ Add store') + '</button></div>' +
     '<p class="hint" style="margin-top:10px">Next time ' + (one ? esc(one.de || one.ko) + ' shows' : 'these show') + ' up in a recipe, this store is filled in for you.</p>' +
     '<div class="acts"><button class="cta alt" data-act="sheet-cancel">Cancel</button><button class="cta" data-act="save-store">Save</button></div></div>';
 }
@@ -1885,7 +1887,7 @@ function sheetHTML(fresh) {
       '<div class="g2"><label class="field"><span>Amount</span><input class="inp" id="sh-qty" inputmode="decimal" value="' + (it.qty === null || it.qty === undefined ? '' : esc(+(+it.qty).toFixed(3))) + '" placeholder="e.g. 300"></label>' +
       '<label class="field"><span>Unit</span><select class="inp" id="sh-unit">' + UNITS.map((u) => '<option value="' + u + '"' + ((it.unit || '') === u ? ' selected' : '') + '>' + (isKo() && u && u !== 'g' && u !== 'ml' ? AMT_KO_UNIT[u].trim() : UNIT_LABEL[u]) + '</option>').join('') + '</select></label></div>' +
       '<div class="g2"><label class="field"><span>Price for this amount (€)</span><input class="inp" id="sh-price" inputmode="decimal" value="' + (typeof it.price === 'number' ? it.price.toFixed(2) : '') + '" placeholder="Leave empty to use a saved price"></label>' +
-      '<label class="field"><span>Store</span><input class="inp" id="sh-store" list="stores" value="' + esc(it.store) + '" autocomplete="off"><datalist id="stores">' + STORES.map((s) => '<option value="' + s + '">').join('') + '</datalist></label></div>' +
+      '<label class="field"><span>Store</span><input class="inp" id="sh-store" list="stores" value="' + esc(it.store) + '" autocomplete="off"><datalist id="stores">' + storeOptions().map((s) => '<option value="' + esc(s) + '">').join('') + '</datalist></label></div>' +
       '<label class="field"><span>Note</span><input class="inp" id="sh-note" value="' + esc(it.note) + '" placeholder="e.g. to taste" autocomplete="off"></label></div>' +
     '<div class="acts">' + (S.sheet.idx >= 0 ? '<button class="cta alt" data-act="sheet-del">Remove</button>' : '') + '<button class="cta" data-act="sheet-done">Done</button></div></div>';
 }
@@ -2397,6 +2399,8 @@ document.addEventListener('click', (ev) => {
       break;
     }
     case 'pick-store': applyStore(t.dataset.s); break;
+    case 'store-add': { const inp = document.createElement('input'); inp.className = 'chip chip-inp'; inp.id = 'st-custom'; inp.autocomplete = 'off'; inp.placeholder = isKo() ? '마트 이름' : 'Store name'; t.replaceWith(inp); inp.focus();
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const v = inp.value.trim(); if (v) applyStore(v); } }); break; }
     case 'save-store': { const v = ((document.getElementById('st-custom') || {}).value || '').trim(); if (v) applyStore(v); else closeOverlay(() => { S.storeSheet = null; }); break; }
     case 'sheet-del': { const ix = S.sheet.idx; closeOverlay(() => { S.sheet = null; S.draft.ingredients.splice(ix, 1); render(); }); break; }
     case 'sheet-done': {
