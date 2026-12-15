@@ -505,7 +505,8 @@ html.dk #app .dflt:not(.alt),.morph-app .dflt:not(.alt){background-color:#F2EEE7
 .sh-steps li{display:flex;gap:12px;align-items:flex-start}
 .sh-steps .sn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .sh-steps p{margin:0;font-size:15px;line-height:1.55}
-.nostore{display:inline-flex;align-items:center;vertical-align:middle;line-height:0}
+.nostore{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.edit-txt{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
 .nostore svg{display:block}
 .add-lead{margin:14px 0 0;max-width:320px}
 .morph-ov{position:fixed;inset:0;z-index:60;pointer-events:none;background:#3A2A21;will-change:clip-path}
@@ -1788,7 +1789,7 @@ function shopHTML() {
     ['All'].concat(names).map((g) => {
       const key = g === 'All' ? 'All' : (g || '__none');
       const open = g === 'All' ? items.filter((i) => !i.done).length : groups[g].filter(([i]) => !i.done).length;
-      return '<button class="tab' + (S.shopStore === key ? ' on' : '') + '" data-act="shop-store" data-s="' + esc(key) + '">' + (g === 'All' ? esc('All') : g ? esc(g) : '<span class="nostore" role="img" aria-label="No store">' + I.basket(18, 3.4) + '</span>') + (open ? '<span class="tn">' + open + '</span>' : '') + '</button>';
+      return '<button class="tab' + (S.shopStore === key ? ' on' : '') + '" data-act="shop-store" data-s="' + esc(key) + '">' + (g === 'All' ? esc('All') : g ? esc(g) : '<span class="nostore">' + (isKo() ? '미지정' : 'Unassigned') + I.basket(16, 3.4) + '</span>') + (open ? '<span class="tn">' + open + '</span>' : '') + '</button>';
     }).join('') + '</div>' : '';
   const swap = S.shopSwap; S.shopSwap = false;
   const edAnim = S.edAnim || ''; S.edAnim = '';
@@ -1810,13 +1811,13 @@ function shopHTML() {
     return '<div class="check' + (i.done ? ' done' : '') + '" data-idx="' + idx + '"><label><input type="checkbox" data-chk="' + idx + '"' + (i.done ? ' checked' : '') + '>' + name + (typeof i.price === 'number' ? '<span class="pr"><span class="lbl">' + money(i.price) + '</span></span>' : '') + '</label></div>';
   };
   return '<div class="page"' + (E ? ' style="padding-bottom:150px"' : '') + '>' + 
-    '<div class="topbar">' + LOGO + '<div class="icons">' + (!items.length ? '' : E ? '<button class="txtbtn" data-act="edit-done" style="font-weight:500">Done</button>' : '<button class="iconbtn" data-act="edit-shop" aria-label="Edit list">' + I.pen + '</button>') + '</div></div>' +
+    '<div class="topbar">' + LOGO + '<div class="icons">' + (!items.length ? '' : E ? '<button class="txtbtn" data-act="edit-done" style="font-weight:500">Done</button>' : '<button class="txtbtn edit-txt" data-act="edit-shop" aria-label="Edit list"><span>' + (isKo() ? '편집' : 'Edit') + '</span>' + I.pen + '</button>') + '</div></div>' +
     '<h1 class="hl">shopping<br><span class="w">list<span class="ic" style="--o:-7.8px">' + I.basket(49, 4.7) + '</span></span></h1>' +
     (E ? '<p class="hint" style="margin-top:12px">Drag <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" role="img" aria-label="handle" style="vertical-align:-3px;margin:0 1px"><path d="M5 9h14M5 15h14"/></svg> to move an item. Tap items to select and move several at once.</p>'
        : '<div class="eyebrow" style="margin-top:12px"><span id="shopest">' + (est ? 'Est. ' + money(est) : '') + '</span></div>') + statusHTML() + chips +
     (items.length ? '<div id="shopgroups" class="' + (swap ? 'a-swap ' : '') + edAnim + '"' + '>' + shown.map((g) => {
       const sum = groups[g].reduce((a, [i]) => a + (typeof i.price === 'number' ? i.price : 0), 0);
-      return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + (g ? esc(g) : '<span class="nostore" role="img" aria-label="No store set">' + I.basket(24, 3.6) + '</span>') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
+      return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + (g ? esc(g) : '<span class="nostore">' + (isKo() ? '미지정' : 'Unassigned') + I.basket(20, 3.6) + '</span>') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
         groups[g].map(([i, idx]) => row(i, idx)).join('') + '</div>';
     }).join('') + '</div>'
       : '<div class="empty"><p>Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.</p></div>') +
