@@ -550,9 +550,9 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
 .lg2 .cta svg{flex:0 0 auto}
 .lg2 .terms{font-size:11px;line-height:1.5;color:var(--sub);text-align:center;margin:0}
 .lg2 .terms button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.lg2.lg-enter .lead,.lg2.lg-enter .lg-bot{animation:lgUp .8s cubic-bezier(.12,.9,.18,1) both}
-.lg2.lg-enter .lead{animation-delay:.25s}.lg2.lg-enter .lg-bot{animation-delay:.12s}
-@keyframes lgUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.lg2.lg-enter .lead,.lg2.lg-enter .lg-bot{animation:lgUp 1.1s both}
+.lg2.lg-enter .lead{animation-delay:.35s}.lg2.lg-enter .lg-bot{animation-delay:.2s}
+@keyframes lgUp{0%{opacity:0;transform:translateY(46px);animation-timing-function:cubic-bezier(.3,0,.2,1)}20%{opacity:1}58%{transform:translateY(-8px);animation-timing-function:cubic-bezier(.45,0,.55,1)}80%{transform:translateY(2.5px);animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:1;transform:none}}
 .lg-mail .hl.md{margin-top:22px}
 .lg-mail .lead{margin:12px 0 28px}
 .lg-mail form{display:flex;flex-direction:column;gap:12px}
@@ -909,8 +909,9 @@ function runIntro(force) {
       target.style.visibility = 'hidden';
       el.style.pointerEvents = 'none'; el.style.boxShadow = 'none';
       el.style.transition = 'background-color .35s ease'; el.style.backgroundColor = 'rgba(250,250,250,0)';
-      col.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.15,1)', fill: 'forwards' });
-      setTimeout(function () { target.style.visibility = ''; el.remove(); }, 820);
+      var T = function (o) { return 'translate(' + dx.toFixed(1) + 'px,' + (dy + o).toFixed(1) + 'px)'; };
+      col.animate([{ transform: 'none', easing: 'cubic-bezier(.5,0,.35,1)' }, { offset: .68, transform: T(-10), easing: 'cubic-bezier(.45,0,.55,1)' }, { offset: .86, transform: T(3), easing: 'cubic-bezier(.45,0,.55,1)' }, { transform: T(0) }], { duration: 1150, fill: 'forwards' });
+      setTimeout(function () { target.style.visibility = ''; el.remove(); }, 1170);
       return;
     }
     if (col.animate && !reduce) col.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
@@ -923,34 +924,70 @@ function runIntro(force) {
     slots[0].innerHTML = '<span>' + BOOK + '</span>'; slots[1].innerHTML = '<span>' + BASK + '</span>'; slots[2].innerHTML = '<span class="sym">' + SYM + '</span>';
     el.classList.add('still'); at(1800, function () { finish(false); }); return;
   }
-  // motion graph from the reference: a hard, fast start (most of the move in the first ~80ms) and a long soft tail
-  var EXPO = 'cubic-bezier(.12,.9,.18,1)';
-  var put = function (slot, html, cls, rot, hold, dur) {
-    // swaps are a straight cut: the old item just goes, the new one snaps in and keeps drifting slowly while it holds
+  // heavy, unhurried springs: ease in and out of every segment, overshoot once, settle with a smaller rebound
+  var EO = 'cubic-bezier(.3,0,.2,1)', EIO = 'cubic-bezier(.45,0,.55,1)';
+  var spring = function (n, frames, dur, delay) {
+    frames.forEach(function (f, i) { if (i < frames.length - 1 && !f.easing) f.easing = i === 0 ? EO : EIO; });
+    return n.animate(frames, { duration: dur, delay: delay || 0, fill: 'both' });
+  };
+  var put = function (slot, html, cls, rot, hold, kind) {
+    // swaps are still a straight cut: the old item goes, the new one lands with weight and keeps drifting while it holds
     var old = slot.lastElementChild; if (old) old.remove();
     var n = document.createElement('span'); if (cls) n.className = cls; n.innerHTML = html || ''; slot.appendChild(n);
-    n.animate([{ transform: 'scale(.82) rotate(' + (rot - 9) + 'deg)', opacity: 0 }, { offset: .12, opacity: 1 }, { transform: 'scale(1) rotate(' + rot + 'deg)', opacity: 1 }], { duration: dur || 420, easing: EXPO, fill: 'forwards' });
-    if (hold) n.animate([{ translate: '0 0', scale: '1' }, { translate: '0 -2px', scale: '1.035' }], { duration: hold, delay: 120, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+    var R = function (d) { return ' rotate(' + (rot + d) + 'deg)'; };
+    if (kind === 'logo') spring(n, [
+      { opacity: 0, transform: 'translateY(-42px) scale(.82)' + R(-10) },
+      { offset: .12, opacity: 1 },
+      { offset: .42, transform: 'translateY(5px) scale(1.14,.86)' + R(0) },
+      { offset: .64, transform: 'translateY(-9px) scale(.95,1.06)' + R(2) },
+      { offset: .83, transform: 'translateY(2px) scale(1.03,.97)' + R(0) },
+      { opacity: 1, transform: 'none' + R(0) }], 1250);
+    else if (kind === 'photo') spring(n, [
+      { opacity: 0, transform: 'scale(.62)' + R(-12) },
+      { offset: .14, opacity: 1 },
+      { offset: .5, transform: 'scale(1.09)' + R(2) },
+      { offset: .78, transform: 'scale(.97)' + R(-1) },
+      { opacity: 1, transform: 'scale(1)' + R(0) }], 720);
+    else spring(n, [
+      { opacity: 0, transform: 'translateY(18px) scale(.3)' + R(-14) },
+      { offset: .1, opacity: 1 },
+      { offset: .42, transform: 'translateY(-6px) scale(1.14)' + R(4) },
+      { offset: .64, transform: 'translateY(2px) scale(.94)' + R(-2) },
+      { offset: .84, transform: 'translateY(0) scale(1.03)' + R(1) },
+      { opacity: 1, transform: 'none' + R(0) }], 1150);
+    if (hold) n.animate([{ translate: '0 0', scale: '1' }, { translate: '0 -2px', scale: '1.035' }], { duration: hold, delay: 200, easing: EIO, fill: 'forwards' });
     return n;
   };
   var go = function () {
-    // one line every 0.75s: each line fully settles, then a short pause before the next
-    var T0 = [150, 900, 1650];
+    // one line every 0.8s; letters rise, overshoot, land with a little squash and rebound once
+    var T0 = [150, 950, 1750];
     [].forEach.call(rows, function (r, i) {
       var t0 = T0[i], k = 0;
       [].forEach.call(r.querySelectorAll('.tw i'), function (c) {
-        c.animate([{ opacity: 0, transform: 'translateY(30px) rotate(' + (k % 2 ? 5 : -5) + 'deg)' }, { offset: .15, opacity: 1 }, { opacity: 1, transform: 'none' }], { duration: 560, delay: t0 + k * 24, easing: EXPO, fill: 'both' });
+        var rot = k % 2 ? 6 : -6;
+        spring(c, [
+          { opacity: 0, transform: 'translateY(44px) rotate(' + rot + 'deg) scale(.94,1.07)' },
+          { offset: .16, opacity: 1 },
+          { offset: .4, transform: 'translateY(-12px) rotate(' + (-rot / 3) + 'deg) scale(1.02,.98)' },
+          { offset: .63, transform: 'translateY(4px) rotate(' + (rot / 8) + 'deg) scale(1.04,.95)' },
+          { offset: .83, transform: 'translateY(-1.5px) scale(.99,1.01)' },
+          { opacity: 1, transform: 'none' }], 1050, t0 + k * 42);
         k++;
       });
-      slots[i].animate([{ width: '0px', margin: '0px' }, { width: (i === 2 ? 64 : 50) + 'px', margin: '0 4px' }], { duration: 700, delay: t0 + 160, easing: EXPO, fill: 'both' });
+      var w = i === 2 ? 64 : 50;
+      spring(slots[i], [
+        { width: '0px', margin: '0px' },
+        { offset: .45, width: (w + 12) + 'px', margin: '0 6px' },
+        { offset: .72, width: (w - 3) + 'px', margin: '0 3.5px' },
+        { width: w + 'px', margin: '0 4px' }], 1000, t0 + 260);
     });
-    at(T0[0] + 240, function () { put(slots[0], BOOK, '', 0, 0, 800); });
-    at(T0[1] + 240, function () { put(slots[1], BASK, '', 0, 0, 800); });
-    // spoon: food photos cut from one to the next, each holding a little longer, then the spoon face
-    var t = T0[2] + 260, rots = [-8, 6, -5, 8, -6], holds = [420, 450, 480, 510, 540];
-    PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j], holds[j]).style.backgroundImage = 'url(' + u + ')'; }); t += holds[j]; });
-    at(t, function () { put(slots[2], SYM, 'sym', 0, 900, 800); });
-    at(t + 1000, function () { finish(true); });
+    at(T0[0] + 340, function () { put(slots[0], BOOK, '', 0, 0); });
+    at(T0[1] + 340, function () { put(slots[1], BASK, '', 0, 0); });
+    // spoon: food photos cut from one to the next, each holding a little longer, then the spoon face drops in
+    var t = T0[2] + 440, rots = [-8, 6, -5, 8, -6], holds = [440, 470, 500, 530, 560];
+    PH.forEach(function (u, j) { at(t, function () { put(slots[2], '', 'ph', rots[j], holds[j], 'photo').style.backgroundImage = 'url(' + u + ')'; }); t += holds[j]; });
+    at(t, function () { put(slots[2], SYM, 'sym', 0, 1000, 'logo'); });
+    at(t + 1400, function () { finish(true); });
   };
   // wait for the headline font so letters don't jump when it arrives
   var ready = document.fonts && document.fonts.load ? document.fonts.load('40px "Holtwood One SC"') : Promise.resolve();
