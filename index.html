@@ -2032,7 +2032,7 @@ function applyExtraction(out) {
   d.stepTokens = st; d.stepsDirty = false; d.steps = st.map(stepPlain).join('\n');
 }
 /* each person can sort out a limited number of recipes per day (protects the AI budget while the app is free) */
-const DAILY_MAX = 20;
+const DAILY_MAX = 10;
 const todayKey = () => { const t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); };
 S.usage = (() => { try { return JSON.parse(localStorage.getItem('rb_usage') || 'null') || {}; } catch (e) { return {}; } })();
 const usedToday = () => (S.usage && S.usage.day === todayKey() ? +S.usage.n || 0 : 0);
@@ -2857,7 +2857,7 @@ function legalHTML() {
     title = '이용약관';
     body = h('1. 서비스') + p('löffel(이하 "서비스")은 영상·SNS에서 본 레시피를 저장하고, 재료를 정리하고, 장보기 목록으로 모아 보는 웹앱이에요. 개인(운영자: Seung)이 운영하며, 현재 무료로 제공돼요.') +
       h('2. 계정') + ul(['Google 계정 또는 이메일 인증 코드로 로그인할 수 있어요.', '계정 정보와 로그인 수단은 본인이 관리해야 해요. 다른 사람의 이메일이나 계정을 쓰면 안 돼요.']) +
-      h('3. AI 정리 기능') + ul(['스크린샷·캡션·링크를 넣으면 AI가 레시피 이름, 재료, 조리 순서를 정리해요.', '공정한 이용을 위해 한 사람당 하루 정리 횟수를 제한해요(현재 하루 20회). 횟수는 바뀔 수 있어요.', 'AI 결과는 틀리거나 빠질 수 있어요. 특히 분량, 조리 온도·시간, 알레르기 유발 재료는 원본 레시피와 꼭 비교해 확인해 주세요.']) +
+      h('3. AI 정리 기능') + ul(['스크린샷·캡션·링크를 넣으면 AI가 레시피 이름, 재료, 조리 순서를 정리해요.', '공정한 이용을 위해 한 사람당 하루 정리 횟수를 제한해요(현재 하루 10회). 횟수는 바뀔 수 있어요.', 'AI 결과는 틀리거나 빠질 수 있어요. 특히 분량, 조리 온도·시간, 알레르기 유발 재료는 원본 레시피와 꼭 비교해 확인해 주세요.']) +
       h('4. 내가 저장한 콘텐츠') + ul(['직접 입력하거나 저장한 레시피·사진·메모의 권리는 이용자에게 있어요. 운영자는 서비스를 제공하는 데 필요한 범위에서만 저장하고 처리해요.', '영상과 원본 레시피의 저작권은 원작자에게 있어요. 저장한 내용은 개인적인 요리와 기록 용도로 써 주세요.', '레시피 공유 링크를 만들면 링크를 가진 누구나 그 레시피 내용을 볼 수 있어요. 공유 전에 내용을 확인해 주세요.']) +
       h('5. 하지 말아야 할 것') + ul(['다른 사람의 권리를 침해하거나 불법적인 콘텐츠를 올리는 것', '자동화된 방법으로 AI 기능을 대량으로 호출하거나 서비스에 과도한 부담을 주는 것', '서비스의 보안을 우회하거나 다른 이용자의 데이터에 접근하려는 것']) +
       h('6. 서비스 변경과 중단') + p('기능은 예고 없이 바뀌거나 추가·종료될 수 있어요. 서비스를 종료할 때는 가능한 한 미리 앱에서 알리고, 저장한 레시피를 확인할 시간을 드릴게요.') +
@@ -2869,7 +2869,7 @@ function legalHTML() {
     title = 'Terms of Use';
     body = h('1. The service') + p('löffel (the "service") is a web app for saving recipes you find in videos and social media, tidying up their ingredients and collecting them into one shopping list. It is run by an individual (operator: Seung) and is currently free.') +
       h('2. Your account') + ul(['You can sign in with a Google account or with a code sent to your email.', 'Keep your sign-in method safe, and only use an email address or account that is yours.']) +
-      h('3. AI tidy-up') + ul(['When you add screenshots, a caption or a link, an AI model writes out the recipe name, ingredients and steps.', 'To keep it fair, the number of tidy-ups per person per day is limited (currently 20). This limit may change.', 'AI results can be wrong or incomplete. Always check amounts, cooking temperatures and times, and allergens against the original recipe.']) +
+      h('3. AI tidy-up') + ul(['When you add screenshots, a caption or a link, an AI model writes out the recipe name, ingredients and steps.', 'To keep it fair, the number of tidy-ups per person per day is limited (currently 10). This limit may change.', 'AI results can be wrong or incomplete. Always check amounts, cooking temperatures and times, and allergens against the original recipe.']) +
       h('4. Your content') + ul(['Recipes, photos and notes you enter or save remain yours. The operator only stores and processes them as needed to run the service.', 'Videos and original recipes belong to their creators. Use what you save for your own cooking and notes.', 'A recipe share link can be opened by anyone who has it. Check what a recipe contains before you share it.']) +
       h('5. Things not to do') + ul(['Upload content that is illegal or infringes on other people\'s rights.', 'Call the AI feature in bulk with automated tools, or put excessive load on the service.', 'Try to bypass the service\'s security or reach other people\'s data.']) +
       h('6. Changes and shutdown') + p('Features may change, be added or be removed without notice. If the service is shut down, notice will be given in the app as early as possible, with time to look through your saved recipes.') +
