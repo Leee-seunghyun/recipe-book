@@ -157,6 +157,7 @@ img.ph{object-fit:cover}
 .cta:disabled{opacity:.45;cursor:default}
 .link{border:0;background:none;padding:0;font-size:14px;text-decoration:underline;color:var(--ink)}
 .count{font-size:11px;background:var(--ink);color:#fff;border-radius:9px;min-width:18px;height:18px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center}
+.add-bar{flex-direction:column;align-items:stretch;gap:8px;border-top:0}.add-bar .cta{width:100%}.add-bar .link{align-self:center;height:40px}.add-bar .hint{text-align:center}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:var(--bg);border-top:1px solid var(--line);padding:12px 22px calc(30px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:5}
 .bar .cta{flex:1}
 .hero{position:relative;height:260px}
@@ -1740,11 +1741,14 @@ function addHTML() {
           : '<p class="hint">Reading screenshots isn\'t available in this view. Paste the caption text instead.</p>')) +
       '<label class="field"><span>Video link (optional)</span><input class="inp" data-f="url" type="url" inputmode="url" placeholder="Paste an Instagram or YouTube link" value="' + esc(d.url) + '" autocomplete="off"></label>' +
       (d.err ? '<p class="err" role="alert">' + esc(d.err) + '</p>' : '') +
+      '</div></div>' +
+      // the main action sits at the bottom of the screen, like the other screens
+      '<div class="bar add-bar">' +
       '<button class="cta' + (d.busy ? ' busy' : '') + '" data-act="extract"' + (d.busy || !sample ? ' disabled' : '') + '>' + (d.busy ? '<span class="spin"></span> ' + esc(d.progress || 'Reading the recipe…') : 'Sort out ingredients') + '</button>' +
-      (DAILY_MAX - usedToday() <= 5 ? '<p class="hint" style="text-align:center;margin:-4px 0 0">' + (isKo() ? '오늘 남은 정리 ' + Math.max(0, DAILY_MAX - usedToday()) + '번' : Math.max(0, DAILY_MAX - usedToday()) + ' left today') + '</p>' : '') +
+      (DAILY_MAX - usedToday() <= 5 ? '<p class="hint" style="text-align:center;margin:0 0 4px">' + (isKo() ? '오늘 남은 정리 ' + Math.max(0, DAILY_MAX - usedToday()) + '번' : Math.max(0, DAILY_MAX - usedToday()) + ' left today') + '</p>' : '') +
       (!sample ? '<p class="hint">Automatic sorting isn\'t available in this view.</p>' : '') +
-      '<button class="link" data-act="manual" style="align-self:flex-start">Fill in by hand instead</button>' +
-      '</div></div>';
+      '<button class="link" data-act="manual">Fill in by hand instead</button>' +
+      '</div>';
   }
   const stg = S.staggerIng; S.staggerIng = false;
   const ingRows = d.ingredients.slice(0, d.ingAll || d.ingredients.length <= ING_PEEK ? undefined : ING_PEEK).map((i, idx) => {
