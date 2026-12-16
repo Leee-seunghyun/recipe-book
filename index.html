@@ -550,9 +550,9 @@ path[d^="M7 26H26.4"]{stroke:currentColor;stroke-width:1.1px;stroke-linejoin:rou
 .lg2 .cta svg{flex:0 0 auto}
 .lg2 .terms{font-size:11px;line-height:1.5;color:var(--sub);text-align:center;margin:0}
 .lg2 .terms button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.lg2.lg-enter .lead,.lg2.lg-enter .lg-bot{animation:lgUp 1.1s both}
-.lg2.lg-enter .lead{animation-delay:.35s}.lg2.lg-enter .lg-bot{animation-delay:.2s}
-@keyframes lgUp{0%{opacity:0;transform:translateY(46px);animation-timing-function:cubic-bezier(.3,0,.2,1)}20%{opacity:1}58%{transform:translateY(-8px);animation-timing-function:cubic-bezier(.45,0,.55,1)}80%{transform:translateY(2.5px);animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:1;transform:none}}
+.lg2.lg-enter .lead,.lg2.lg-enter .lg-bot{animation:lgUp .6s cubic-bezier(.25,.1,.25,1) both}
+.lg2.lg-enter .lead{animation-delay:.55s}.lg2.lg-enter .lg-bot{animation-delay:.65s}
+@keyframes lgUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .lg-mail .hl.md{margin-top:22px}
 .lg-mail .lead{margin:12px 0 28px}
 .lg-mail form{display:flex;flex-direction:column;gap:12px}
@@ -908,10 +908,9 @@ function runIntro(force) {
       var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = b.top - a.top;
       target.style.visibility = 'hidden';
       el.style.pointerEvents = 'none'; el.style.boxShadow = 'none';
-      el.style.transition = 'background-color .35s ease'; el.style.backgroundColor = 'rgba(250,250,250,0)';
-      var T = function (o) { return 'translate(' + dx.toFixed(1) + 'px,' + (dy + o).toFixed(1) + 'px)'; };
-      col.animate([{ transform: 'none', easing: 'cubic-bezier(.5,0,.35,1)' }, { offset: .68, transform: T(-10), easing: 'cubic-bezier(.45,0,.55,1)' }, { offset: .86, transform: T(3), easing: 'cubic-bezier(.45,0,.55,1)' }, { transform: T(0) }], { duration: 1150, fill: 'forwards' });
-      setTimeout(function () { target.style.visibility = ''; el.remove(); }, 1170);
+      el.style.transition = 'background-color .3s ease .55s'; el.style.backgroundColor = 'rgba(250,250,250,0)';
+      col.animate([{ transform: 'none' }, { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)' }], { duration: 850, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      setTimeout(function () { target.style.visibility = ''; el.remove(); }, 870);
       return;
     }
     if (col.animate && !reduce) col.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-36px)' }], { duration: 420, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
