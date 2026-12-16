@@ -1790,7 +1790,7 @@ function shopHTML() {
     ['All'].concat(names).map((g) => {
       const key = g === 'All' ? 'All' : (g || '__none');
       const open = g === 'All' ? items.filter((i) => !i.done).length : groups[g].filter(([i]) => !i.done).length;
-      return '<button class="tab' + (S.shopStore === key ? ' on' : '') + '" data-act="shop-store" data-s="' + esc(key) + '">' + (g === 'All' ? esc('All') : g ? esc(g) : '<span class="nostore">' + (isKo() ? '미지정' : 'Unassigned') + I.basket(16, 3.4) + '</span>') + (open ? '<span class="tn">' + open + '</span>' : '') + '</button>';
+      return '<button class="tab' + (S.shopStore === key ? ' on' : '') + '" data-act="shop-store" data-s="' + esc(key) + '">' + (g === 'All' ? esc('All') : g ? esc(g) : '<span class="nostore">' + (isKo() ? '미지정' : 'Unassigned') + '</span>') + (open ? '<span class="tn">' + open + '</span>' : '') + '</button>';
     }).join('') + '</div>' : '';
   const swap = S.shopSwap; S.shopSwap = false;
   const edAnim = S.edAnim || ''; S.edAnim = '';
@@ -1818,7 +1818,7 @@ function shopHTML() {
        : '<div class="eyebrow" style="margin-top:12px"><span id="shopest">' + (est ? 'Est. ' + money(est) : '') + '</span></div>') + statusHTML() + chips +
     (items.length ? '<div id="shopgroups" class="' + (swap ? 'a-swap ' : '') + edAnim + '"' + '>' + shown.map((g) => {
       const sum = groups[g].reduce((a, [i]) => a + (typeof i.price === 'number' ? i.price : 0), 0);
-      return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + (g ? esc(g) : '<span class="nostore">' + (isKo() ? '미지정' : 'Unassigned') + I.basket(20, 3.6) + '</span>') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
+      return '<div class="grp" data-store="' + esc(g || '__none') + '"><div class="store"><b>' + (g ? esc(g) : '<span class="nostore">' + (isKo() ? '미지정' : 'Unassigned') + '</span>') + '</b><span class="eyebrow">' + (sum && !E ? money(sum) : E ? groups[g].length + (groups[g].length > 1 ? ' items' : ' item') : '') + '</span></div>' +
         groups[g].map(([i, idx]) => row(i, idx)).join('') + '</div>';
     }).join('') + '</div>'
       : '<div class="empty"><p>Open a recipe and tap "Add to list". Ingredients are grouped by store, with German names first.</p></div>') +
